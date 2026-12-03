@@ -1054,7 +1054,7 @@ html.mirror .pm-scrim,html.mirror .pm-side,html.mirror .pm-notch{display:none!im
 html.mirror .pm-wrap{position:absolute;inset:0;padding:0;display:block;overflow:hidden;pointer-events:auto}
 html.mirror .pm-wrap .phone{zoom:1;width:100%;height:100%;padding:0;border-radius:0;box-shadow:none;background:#fff}
 html.mirror .scr{border-radius:0;height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
-html.mirror .pm-sb{display:none!important}
+html.mirror .pm-sb{display:none!important}html.mirror{--pq-sbh:0px}html.mirror .scr.hd-flat>.rb-hd,html.mirror .scr.hd-flat .dh-stk,html.mirror .ck-stk{top:0!important}/* no mock status bar on a real phone, so pinned headers sit at the very top */
 html.mirror .ck-stk{top:0!important}
 .mir-wait{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center;font-family:var(--font-body);color:#555;background:#fff}
 .mir-wait b{font-size:17px;color:#222}.mir-wait span{font-size:14px}
@@ -1364,7 +1364,7 @@ video.cam-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-
 .hm-main .hm-ico{width:24px;height:24px;color:#222}.hm-main .hm-on{background:#00654f;padding:8px 16px;font:500 12px/16px var(--font-body);border-radius:100px}
 .hm-tasks{margin-top:auto}
 .hm-main .hm-h,.hm-hrow .hm-h{margin:0 0 16px;font:700 16px/20px var(--font-body);color:#222}
-.hm-main .hm-grid{display:flex;flex-wrap:wrap;gap:24px;padding:0}/* cards read in order; the section still sits at the bottom and grows upward */
+.hm-main .hm-grid{display:flex;flex-wrap:wrap-reverse;gap:24px;padding:0}/* cards read in order; the section still sits at the bottom and grows upward */
 .hm-main .hm-card{flex:0 0 calc(50% - 12px);width:calc(50% - 12px);min-width:0;overflow:hidden;height:160px;min-height:0;box-sizing:border-box;padding:20px 24px;border-radius:12px;background:#f7f7f7;gap:0}
 .hm-main .hm-card .hm-stk,.hm-main .hm-card .ic{height:60px;margin:0 0 12px}
 .hm-main .hm-stk i{width:44px;height:44px;margin-left:-14px}.hm-main .hm-stk i:first-child{margin-left:0}.hm-main .hm-stk img{width:36px;height:36px}.hm-main .hm-stk i.more{border-color:#f7f7f7}
@@ -1390,6 +1390,8 @@ html,body{overflow-x:clip}
 .hm-main .hm-stk i .mi{width:28px;height:28px;font-size:14px;opacity:1;box-shadow:none}
 .hm-main .hm-stk i .mi img{width:16px;height:16px}
 .hm-main .hm-stk i.more{font:700 12px/1 var(--font-body);color:#222;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hm-main .hm-stk i{padding:0}.hm-main .hm-stk i.more{box-shadow:inset 0 0 0 1px #E2E2E2;font-size:11.5px;letter-spacing:-.02em}/* same 32px footprint as the module icons: no outer shadow making it look bigger */
+.hm-main .hm-stk i .mi{display:flex;align-items:center;justify-content:center;line-height:1;margin:0}.hm-main .hm-stk i .mi>*{display:block}
 
 /* builder canvas */
 .cvs{position:relative;width:100vw;margin:-28px calc(50% - 50vw) 0;overflow:hidden;background:var(--t-bg);touch-action:none;border-bottom:1px solid color-mix(in srgb,var(--proj,#fff) 18%,transparent)}
@@ -1629,6 +1631,72 @@ body.fd-dragging,body.fd-dragging *{cursor:grabbing!important}
 .cv-rail .hand.collapsed .mini,.cv-rail .hand.collapsed .back+.mini{margin-top:-134px}
 #cvs .cv-rail{bottom:auto;padding:10px 4px 4px 10px;border-radius:16px;background:#0B1030;border:1px solid color-mix(in srgb,var(--proj) 45%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.5);z-index:9}/* a drop-down panel under + Modules */
 #cvs .cv-rail:has(.hand.collapsed){display:none}
+
+/* home only: a floating dark dock (Yuzen Profiles 3430:45890). 36px from the sides and bottom, 48px tabs 48px apart; the open tab is full white, the others dimmed */
+.hm-tabs.hm-dockw{height:auto;padding:24px 36px 36px;margin-top:-24px;background:linear-gradient(rgba(255,255,255,0),#fff 40%);box-shadow:none;display:block;pointer-events:none}
+.hm-dock{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:48px;padding:16px 0;border-radius:100px;background:#222;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.hm-dockw .hm-dock span{flex:0 0 48px;height:48px;padding:0;gap:4px;justify-content:center;color:rgba(255,255,255,.55);transition:color .15s}
+.scr:has(.hm-dockw) .hm-main{min-height:592px}/* the dock is 32px taller than the old tab bar; the shortcuts' first row still peeks above it */
+.hm-dockw .hm-dock span.on{color:#fff}.hm-dockw .hm-dock span.on::before{display:none}
+
+.hm-dockw[data-dock^="g"]{background:transparent}
+.hm-dockw[data-dock="gdark"] .hm-dock{background:rgba(30,30,30,.62);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.18)}
+
+/* Glass dark, 3D: a frosted body lit from above (top sheen + bright rim fading down), a dark lower lip, and a raised glass capsule behind the open tab */
+.hm-dockw[data-dock="gdark"] .hm-dock{position:relative;isolation:isolate;background:linear-gradient(180deg,rgba(62,62,68,.72),rgba(14,14,18,.86));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.45),inset 0 -8px 16px rgba(0,0,0,.18),0 14px 32px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.18)}
+.hm-dockw[data-dock="gdark"] .hm-dock::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(120% 70% at 50% -20%,rgba(255,255,255,.2),rgba(255,255,255,0) 60%)}
+.hm-dockw[data-dock="gdark"] .hm-dock::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 45%,rgba(255,255,255,.16));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hm-dockw[data-dock="gdark"] .hm-dock span{isolation:isolate;color:rgba(255,255,255,.5)}
+.hm-dockw[data-dock="gdark"] .hm-dock span svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.hm-dockw[data-dock="gdark"] .hm-dock span.on{color:#fff}
+.hm-dockw[data-dock="gdark"] .hm-dock span.on::after{content:"";position:absolute;inset:-8px -14px;border-radius:100px;z-index:-1;pointer-events:none;
+ background:radial-gradient(90% 60% at 50% 0%,rgba(255,255,255,.26),rgba(255,255,255,0) 70%),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.22),inset 0 -2px 4px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.25)}
+
+/* list header matches the task header (rb-hd): 72px tall, 16px sides, 40px tap targets, 16px bold display title; no subheading, same height */
+.pq-bar{min-height:72px;box-sizing:border-box;padding:12px 16px;gap:8px;border-bottom:0;box-shadow:0 1px 0 #e8e8e8}
+.pq-bar>.pq-ib{width:40px;height:40px;flex:none;padding:0}.pq-bar>.pq-ib svg{width:24px;height:24px}
+.pq-bar b{font:700 16px/24px var(--font-display);color:#222}
+
+/* Glass dark, quieter (per reference): flat smoked glass, hairline rim, no sheen; the open tab is a soft lighter capsule, labels stay white */
+.hm-dockw[data-dock="gdark"] .hm-dock{background:rgba(38,38,40,.72);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.hm-dockw[data-dock="gdark"] .hm-dock::before{display:none}
+.hm-dockw[data-dock="gdark"] .hm-dock::after{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}
+.hm-dockw[data-dock="gdark"] .hm-dock span{color:rgba(255,255,255,.88)}
+.hm-dockw[data-dock="gdark"] .hm-dock span svg{filter:none}
+.hm-dockw[data-dock="gdark"] .hm-dock span.on{color:#fff}
+.hm-dockw[data-dock="gdark"] .hm-dock span.on::after{inset:-10px -22px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+
+/* dock sits 24px off the bottom in the mock; on a real phone 16px above the home-indicator safe area */
+.hm-tabs.hm-dockw{padding-bottom:24px}html.mirror .hm-tabs.hm-dockw{padding-bottom:16px}
+
+/* dock v2: wider (16px from the screen sides), three equal columns; the open tab's capsule fills its column, 6px from the dock's top, bottom and outer edge; 68px tall */
+.hm-tabs.hm-dockw{padding-left:16px;padding-right:16px}
+.hm-dockw .hm-dock{gap:0;padding:6px}
+.hm-dockw .hm-dock span{flex:1 1 0;min-width:0;height:56px}
+.hm-dockw .hm-dock span i{margin:0}
+.hm-dockw[data-dock="gdark"] .hm-dock span.on::after{inset:0}
+
+/* text block centred on the bike image so space above and below is even; wait time sits on the subheading's line (14/20 grey, offset by the title's 24px line) */
+.pq-row{align-items:center}.pq-row .r{align-self:center;margin:0;padding:24px 0 0;font:500 14px/20px var(--font-body);color:#919191;white-space:nowrap}
+
+/* wait-time strip → metric card at the end of the list */
+.pq-avg{position:relative;display:block;transition:padding .35s cubic-bezier(.22,.61,.36,1)}
+.pq-avg .pq-avl,.pq-avg .pq-avv{transition:font-size .35s cubic-bezier(.22,.61,.36,1),line-height .35s cubic-bezier(.22,.61,.36,1),color .35s}
+.pq-avg .pq-avv{font-weight:inherit}
+.pq-avg .pq-perf{position:absolute;top:16px;right:16px;border:0;background:none;padding:0;font:500 14px/20px var(--font-body);color:#222;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .25s,transform .35s}
+.pq-avg.big{padding:16px 16px 20px}
+.pq-avg.big .pq-avl{display:block;font:500 14px/20px var(--font-body);color:#777}.pq-avg.big .pq-avc{display:none}
+.pq-avg.big .pq-avv{display:block;margin-top:4px;font:700 32px/40px var(--font-display);color:#222;letter-spacing:-.01em}
+.pq-avg.big .pq-perf{opacity:1;pointer-events:auto;transform:none;transition-delay:.12s}
+
+.pq-fab{transition:bottom .35s cubic-bezier(.22,.61,.36,1)}.scr:has(.pq-avg.big) .pq-fab{bottom:121px}.scr:has(.pq-foot .ov-mini):has(.pq-avg.big) .pq-fab{bottom:219px}/* the scan button rides up with the metric card */
+
+/* the main block tracks the viewport height so the first shortcut row is always cut in half by the dock's top edge:
+   main + 36 (gap) + 20 (title) + 16 (gap) + 44 (half a tile) = dock top. Deck mock: status bar 34 + dock 68 + 24 off the bottom; real phone: no status bar, 16 off the bottom */
+.scr:has(.hm-dockw) .hm-main{min-height:calc(100% - 242px)}
+html.mirror .scr:has(.hm-dockw) .hm-main{min-height:calc(100% - 200px)}
 </style><style>/* installed-app overrides: the deck's phone fills the real screen */
 html.ops,html.ops body{margin:0;height:100%;background:#fff;overflow:hidden;padding:0!important}
 html.ops body>*:not(#phone):not(#opspick):not(#toast):not(script):not(style){display:none!important}
@@ -1637,12 +1705,16 @@ html.ops .pm-scrim,html.ops .pm-side,html.ops .pm-notch{display:none!important}
 html.ops .pm-wrap{position:absolute;inset:0;padding:0;display:block;overflow:hidden;pointer-events:auto}
 html.ops .pm-wrap .phone{zoom:1;width:100%;height:100%;padding:0;border-radius:0;box-shadow:none;background:#fff}
 html.ops .scr{border-radius:0;height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
-html.ops .pm-sb{display:none!important}
+html.ops .pm-sb{display:none!important}html.ops{--pq-sbh:0px}html.ops .scr.hd-flat>.rb-hd,html.ops .scr.hd-flat .dh-stk,html.ops .ck-stk{top:0!important}
 html.ops .ck-stk{top:0!important}
 html.ops .hm-shift{position:relative}
-.html-ops-x{}html.ops .hm-shift{flex-wrap:wrap;row-gap:0;padding-right:34px}html.ops .hm-shift>span:nth-child(2){flex:1;min-width:0}
-.ops-where{flex-basis:100%;padding-left:40px;margin-top:-2px;font:500 12px var(--font-body);color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ops-chev{position:absolute;right:14px;top:14px;font-size:20px;color:#999;line-height:1}
+html.ops .hm-main .hm-shift{display:flex;align-items:center;gap:12px;height:auto;min-height:56px;padding:8px 12px 8px 16px}
+html.ops .hm-shift .hm-ico{flex:none;display:flex;align-items:center}
+.ops-tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.ops-tx b{font:500 16px/22px var(--font-body);color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ops-where{font:500 12px/16px var(--font-body);color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ops .hm-shift .hm-on{flex:none;margin-left:0}
+.ops-chev{flex:none;font-size:20px;line-height:1;color:#999;margin-left:-2px}
 #opspick{position:fixed;inset:0;z-index:200}
 .ops-bd{position:absolute;inset:0;background:rgba(0,0,0,.5)}
 .ops-sh{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#222;border-radius:20px 20px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;font-family:var(--font-body)}
@@ -1655,6 +1727,8 @@ html.ops .hm-shift{position:relative}
 /* no fake status bar in the app: sticky headers sit at the top, the fold slides the full header away */
 html.ops .scr.hd-flat>.rb-hd,html.ops .scr.hd-flat .dh-stk{top:0}
 html.ops .scr.dh-hid .dh-stk{top:-72px}
+html.ops .hm-tabs.hm-dockw{padding-bottom:16px}
+html.ops .scr:has(.hm-dockw) .hm-main{min-height:calc(100% - 200px)}
 </style>
 
 <header class="bar-top">
@@ -2984,15 +3058,17 @@ function alldMScreen(){var mi=P.alldM|0,m=AL_MECH[mi],o=alldBikes(mi),dv=functio
     dv('Assigned',o.asg.length)+(o.asg.length?o.asg.map(function(b,q){return alldBRow(b,b.now?'Just assigned':'Next '+(q+1))}).join(''):'<p class="alld-none">No bikes waiting</p>');
   return sbHTML()+alldBar(alNm(m),m[4]+' \u2022 '+m[5])+'<div class="alld-list">'+body+'</div>'}
 function homeScreen(){
-  var pools=P.pools.map(function(pl,i){return '<button type="button" class="hm-card" data-pa="pool" data-i="'+i+'">'+hmStack(pl)+'<b>'+hmCount(pl)+'</b><small>'+esc(pl.title)+'</small></button>'}).join('');
-  if(alldOn())pools+=alldCard();
+  var cards=P.pools.map(function(pl,i){return '<button type="button" class="hm-card" data-pa="pool" data-i="'+i+'">'+hmStack(pl)+'<b>'+hmCount(pl)+'</b><small>'+esc(pl.title)+'</small></button>'});
+  if(alldOn())cards.push(alldCard());
+  /* the grid fills from the bottom (wrap-reverse): the first two pools make the bottom row, an odd one out sits alone on top */
+  var pools=cards.join('');
   var sc=[['YCS Swapping',PQI.spare],['MRE verification',PQI.bike],['Bike Unlock',PQI.cmd],['Bike deployment',HM_IC.lane],['MRE Verification',HM_IC.walk],['Deploy battery on Bike',HM_IC.moped]];
   /* the main section fills the screen with My Tasks sitting at its bottom; the first row of shortcuts peeks above the tabs, the rest scroll */
   return sbHTML()+'<div class="hm-main"><div class="hm-shift"><span class="hm-ico">'+HM_IC.pace+'</span><span>'+esc(P.role)+'</span><span class="hm-on">On Duty</span></div>'+
    '<section class="hm-tasks"><h4 class="hm-h">My Tasks</h4>'+(pools?'<div class="hm-grid">'+pools+'</div>':'<p class="hm-empty">No task pool is assigned to this profile yet.</p>')+'</section></div>'+
    '<div class="hm-hrow"><h4 class="hm-h">Workbench shortcuts</h4><span>View all</span></div>'+
    '<div class="hm-short">'+sc.map(function(x){return '<span><i>'+x[1]+'</i>'+esc(x[0])+'</span>'}).join('')+'</div>'+
-   '<nav class="hm-tabs" aria-label="App tabs"><span class="on">'+HM_IC.home+'<i>Home</i></span><span>'+HM_IC.perf+'<i>Performance</i></span><span>'+HM_IC.prof+'<i>Profile</i></span></nav>';
+   '<nav class="hm-tabs hm-dockw" data-dock="gdark" aria-label="App tabs"><div class="hm-dock"><span class="on" aria-current="page">'+HM_IC.home+'<i>Home</i></span><span>'+HM_IC.perf+'<i>Performance</i></span><span>'+HM_IC.prof+'<i>Profile</i></span></div></nav>';
 }
 
 /* what was done on a finished job: tasks, who, when and how long (placeholder times until real timestamps are recorded) */
@@ -3059,13 +3135,13 @@ function poolList0(){
       return '<div class="dn-log"'+(r.real?' data-pa="donejob" data-no="'+r.no+'" role="button" tabindex="0"':'')+'><span class="dn-when"><b>'+esc(r.at)+'</b><small>'+(r.mins?'in '+r.mins+(r.mins===1?' min':' mins'):'in under a minute')+'</small></span><span class="dn-bike"><b>'+r.no+'</b><small>'+r.m+'</small></span></div>'}).join('')/* a work log: when it finished and how long it took lead; which bike follows on the right */+'</div>':'<p class="pq-none">Nothing done yet this shift.</p>';
   }else body=rows.length?rows.map(function(r){
     var low=r.b!=null&&r.b<20;
-    return '<button type="button" class="pq-row'+(r.hl?' hl':'')+'" data-pa="bike" data-no="'+r.no+'">'+bikeIc(r.m)+'<span class="l"><b>'+r.no+'</b><small>'+r.m+(r.b!=null?' • <em'+(r.b===''?' class="na" title="Could not connect to the bike"':low?' class="red"':'')+'>'+(r.b===''?'--':r.b)+'%</em>':'')+(r.sub?' • '+esc(r.sub):'')+'</small></span><span class="r">'+esc(r.r)+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span></button>'}).join(''):'<p class="pq-none">Nothing matches this filter.</p>';
+    return '<button type="button" class="pq-row'+(r.hl?' hl':'')+'" data-pa="bike" data-no="'+r.no+'">'+bikeIc(r.m)+'<span class="l"><b>'+r.no+'</b><small>'+r.m+(r.b!=null?' • <em'+(r.b===''?' class="na" title="Could not connect to the bike"':low?' class="red"':'')+'>'+(r.b===''?'--':r.b)+'%</em>':'')+'</small></span><span class="r">'+esc(r.r)+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span></button>'}).join(''):'<p class="pq-none">Nothing matches this filter.</p>';
   /* unallocated bikes: the open pool, folded under the list; a mechanic can pick one up from here too */
   if(false&&tab!=='fin'&&pl.kind!=='pool'&&pl.kind!=='assess'){/* removed from the bike list on request; kept switched off in case it comes back */var un=POOL_DATA.pool.rows.filter(function(r){return !P.fin[r.no]&&!pOn(r.no)}),uo=!!P.unx;
     if(un.length)body+='<div class="un-acc'+(uo?' on':'')+'"><div class="pq-rw"><button type="button" class="pq-row un-hd" data-pa="unx" aria-expanded="'+uo+'"><span class="l px2-hd"><span class="px2-n mute">'+un.length+'</span><b>Unallocated bikes</b></span><span class="r" aria-hidden="true">'+(uo?'\u2303':'\u2304')+'</span></button></div>'+
-      (uo?'<div class="un-list">'+un.map(function(r){return '<button type="button" class="pq-row" data-pa="ubike" data-no="'+r.no+'">'+bikeIc(r.m)+'<span class="l"><b>'+r.no+'</b><small>'+r.m+(r.b!=null?' \u2022 <em'+(r.b===''?' class="na"':r.b<20?' class="red"':'')+'>'+(r.b===''?'--':r.b)+'%</em>':'')+(r.sub?' \u2022 '+esc(r.sub):'')+'</small></span><span class="r">'+esc(r.r)+'</span></button>'}).join('')+'</div>':'')+'</div>'}
+      (uo?'<div class="un-list">'+un.map(function(r){return '<button type="button" class="pq-row" data-pa="ubike" data-no="'+r.no+'">'+bikeIc(r.m)+'<span class="l"><b>'+r.no+'</b><small>'+r.m+(r.b!=null?' \u2022 <em'+(r.b===''?' class="na"':r.b<20?' class="red"':'')+'>'+(r.b===''?'--':r.b)+'%</em>':'')+'</small></span><span class="r">'+esc(r.r)+'</span></button>'}).join('')+'</div>':'')+'</div>'}
   h+='<div class="pq-rows">'+body+'</div>';
-  var foot=(P.ongoing?'<button type="button" class="ov-mini" data-pa="resume" style="--pct:'+(P.mini?P.mini.pct:ovPct())+'%" aria-label="Resume '+esc(P.ongoing.no)+'"><span class="ov-mbar" aria-hidden="true"><i></i></span>'+(bikeIcKey(P.ongoing.m)?'<span class="ov-mbk" aria-hidden="true"><img src="'+BIKE_IC[bikeIcKey(P.ongoing.m)]+'" alt=""></span>':'')+'<span class="ov-mtx"><span class="l1">'+P.ongoing.no+'<span class="md"> &bull; '+P.ongoing.m+'</span></span><span class="l2"'+(P.t0?' data-tmr':'')+'>'+(P.t0?tmrTxt(P.t0):esc(P.mini?P.mini.step:d.status))+'</span></span><span class="ov-mex" aria-hidden="true">'+OV.icExpand+'</span></button>':'')+'<div class="pq-avg">'+(d.avgL||'Avg. wait time')+': '+d.avg+'</div>';
+  var foot=(P.ongoing?'<button type="button" class="ov-mini" data-pa="resume" style="--pct:'+(P.mini?P.mini.pct:ovPct())+'%" aria-label="Resume '+esc(P.ongoing.no)+'"><span class="ov-mbar" aria-hidden="true"><i></i></span>'+(bikeIcKey(P.ongoing.m)?'<span class="ov-mbk" aria-hidden="true"><img src="'+BIKE_IC[bikeIcKey(P.ongoing.m)]+'" alt=""></span>':'')+'<span class="ov-mtx"><span class="l1">'+P.ongoing.no+'<span class="md"> &bull; '+P.ongoing.m+'</span></span><span class="l2"'+(P.t0?' data-tmr':'')+'>'+(P.t0?tmrTxt(P.t0):esc(P.mini?P.mini.step:d.status))+'</span></span><span class="ov-mex" aria-hidden="true">'+OV.icExpand+'</span></button>':'')+'<div class="pq-avg"><span class="pq-avl">'+(d.avgL||'Avg. wait time')+'<span class="pq-avc">:</span></span> <b class="pq-avv">'+d.avg+'</b><button type="button" class="pq-perf" data-pa="perf" tabindex="-1">Performance \u203a</button></div>';
   return '<div class="pq-stkw">'+sbHTML()+'</div>'+h+(tab!=='fin'?'<button type="button" class="pq-fab" data-pa="scan"'+(P.ongoing?' disabled aria-label="Finish or resume the ongoing task to scan another bike"':' aria-label="Scan a bike to start a task"')+'>'+PQI.scan+'</button>':'')+'<div class="pq-foot">'+foot+'</div>';
 }
 function playProfile(pid,gid,scope){
@@ -3574,6 +3650,7 @@ document.addEventListener('click',function(e){
    case 'ovpartiax':P.partStep=2;P.partAck=false;P.partTok=(P.partTok||0)+1;break;
    case 'ovpartgo':{P.partOpen=false;P.partStep=1;P.partAck=false;P.partMiss={};P.optOpen=false;P.mini=null;if(P.cmd)P.cmd.open=false;P.t0=0;if(P.pools&&P.ongoing){jobLog();P.fin[P.ongoing.no]=P.pools[P.pool].gid;P.ongoing=null;P.st={};resetBike()}P.cur=null;P.scr='list';toast('Task ended');break}
    case 'swok':P.dlg=null;P.swTo=null;break;
+   case 'perf':toast('Performance opens here');break;
    case 'swres':P.dlg=null;P.swTo=null;scFireRoot('resume');return;
    case 'swgo':{var to=P.swTo;P.dlg=null;P.swTo=null;P.optOpen=false;P.mini=null;if(P.cmd)P.cmd.open=false;P.moreOpen=false;var bsk=P.bs;P.ongoing=null;P.t0=0;P.st={};P.cur=null;P.note='';resetBike();P.bs=bsk;if(to)scFireRoot(to.pa,to.no?{no:to.no,sw:'1'}:{sw:'1'});return}
    case 'ovdiscardgo':{P.dlg=null;P.optOpen=false;P.mini=null;if(P.cmd)P.cmd.open=false;P.moreOpen=false;P.ongoing=null;P.t0=0;P.st={};P.cur=null;P.note='';resetBike();P.scr='list';toast('Task discarded');break}
@@ -5685,7 +5762,9 @@ phoneRender=function(){
   _pr();
   var h=document.querySelector('#phone .hm-shift');
   if(h&&window.OPS_SEL&&!h.dataset.ops){h.dataset.ops='1';h.setAttribute('role','button');h.setAttribute('tabindex','0');h.style.cursor='pointer';
-    h.innerHTML=h.innerHTML.replace('On Duty','On Duty')+'<span class="ops-where">'+esc(ycName(OPS_SEL.yc))+'</span><span class="ops-chev">›</span>'}
+    /* icon | role over the YC | On Duty | chevron, all centred on one line */
+    var ic=h.querySelector('.hm-ico'),nm=h.children[1],on=h.querySelector('.hm-on');
+    h.innerHTML=(ic?ic.outerHTML:'')+'<span class="ops-tx"><b>'+(nm?nm.innerHTML:'')+'</b><small class="ops-where">'+esc(ycName(OPS_SEL.yc))+'</small></span>'+(on?on.outerHTML:'')+'<span class="ops-chev" aria-hidden="true">›</span>'}
 };
 function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function openPicker(){
@@ -5724,4 +5803,10 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 })();
 
 })();
+
+/* list pages: reaching the end of the list pulls the wait-time strip up into a metric card (big value + Performance link); scrolling back up folds it */
+document.addEventListener('scroll',function(e){var sc=e.target;if(!sc||!sc.classList||!sc.classList.contains('scr'))return;var a=sc.querySelector('.pq-foot .pq-avg');if(!a)return;
+  var dist=sc.scrollHeight-sc.scrollTop-sc.clientHeight,big=a.classList.contains('big');
+  if(!big&&dist<=2&&sc.scrollTop>0){a.classList.add('big');var t0=performance.now();(function pin(){sc.scrollTop=sc.scrollHeight;if(performance.now()-t0<420)requestAnimationFrame(pin)})()}
+  else if(big&&dist>48)a.classList.remove('big')},true);
 </script>
