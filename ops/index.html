@@ -1639,6 +1639,7 @@ html,body{overflow-x:clip}
 .dn-when{display:flex;flex-direction:column;gap:2px;min-width:0}.dn-when b{font:500 16px/24px var(--font-body);color:#222}.dn-when small{font:400 14px/20px var(--font-body);color:#919191}
 .dn-bike{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}.dn-bike b{font:500 14px/20px var(--font-body);color:#555}.dn-bike small{font:400 12.5px/16px var(--font-body);color:#919191}
 .dn-row{cursor:default}.dn-row[data-pa]{cursor:pointer}.dn-row .r{white-space:nowrap}
+.av3 #phone em.nob{font-style:normal;color:#7A8090}
 .pq-row em.na{color:#9AA0AE;font-style:normal}
 .pq-row .r{align-self:flex-end;font:400 12px/1.35 var(--font-body);color:#8a8a8a;padding-bottom:1px}/* wait time: small grey, bottom-aligned with the subheading */.pq-row .r small{display:none}
 .ck-sec-h{margin:28px 0 14px;padding:0;text-align:left;align-self:stretch;font:700 20px/1.25 var(--font-display);color:#16182E}/* one checklist: its name heads the list; several: the tabs name them */
@@ -2099,6 +2100,22 @@ body.rt-dragging,body.rt-dragging *{cursor:ns-resize!important;user-select:none}
 .av3 #phone .rb-hd .v3ring.v3r0 .v3bk,.av3 #phone .rb-hd .v3ring.v3r0 .v3bk img{width:48px;height:48px}
 .av3 #phone .rb-hd .v3ring.v3in .v3bk img{animation:v3shr .38s cubic-bezier(.22,.61,.36,1) both}.av3 #phone .rb-hd .v3ring.v3in svg{animation:v3rfade .38s ease both}
 @keyframes v3shr{from{transform:scale(1.2)}}@keyframes v3rfade{from{opacity:0}}
+/* V3: the button that moves you on (Next / Finish) stays pinned just above the section dock */
+.av3 #phone .scr:has(>.dt-bar) .ck-ft,.av3 #phone .scr:has(>.dt-bar) .fr-ft:has(.ck-end){position:sticky;bottom:84px;z-index:4;background:linear-gradient(rgba(255,255,255,0),#fff 22px);padding-top:22px}
+/* V3 checklist: "Checked" accordion */
+.av3 #phone .ckd{margin:12px 0 4px;flex:none}
+.av3 #phone .ckd-h{display:flex;align-items:center;gap:10px;width:100%;background:#F4F5F8;border:0;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;color:#222}
+.av3 #phone .ckd-h b{font:600 15px var(--font-body)}
+.av3 #phone .ckd-n{min-width:24px;height:24px;padding:0 8px;border-radius:99px;background:#DCEFE8;color:#00654F;font:700 12px var(--font-body);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.av3 #phone .ckd-f{font:600 12px var(--font-body);color:#B5432A;background:#FBE9E4;border-radius:99px;padding:3px 9px}
+.av3 #phone .ckd-chev{margin-left:auto;width:9px;height:9px;border-right:2px solid #666;border-bottom:2px solid #666;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.av3 #phone .ckd.on .ckd-chev{transform:translateY(2px) rotate(-135deg)}
+.av3 #phone .ckd-l{display:flex;flex-direction:column;margin-top:4px;animation:ckdIn .22s ease-out}
+.av3 #phone .ckd-l>.fr.ck-fr{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+.av3 #phone .ckd-l>.fr.ck-fr::after{left:16px;right:16px}
+.av3 #phone .ckd-l>.ck-swp{margin-top:12px}
+.av3 #phone .ckd-all{margin:8px 0 0;color:#00654F;font:600 14px var(--font-body);text-align:center}
+@keyframes ckdIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 /* V3 Performance */
 .av3 #phone .pf-stats{display:flex;gap:8px;padding:16px;flex:none}
 .av3 #phone .pf-stats span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;background:#F3F5F9}
@@ -3612,7 +3629,7 @@ function bkSheet(){if(APPV!==3||!P||!P.bk)return '';var b=P.bk,pl=P.pools&&P.poo
   var scan=b.ok?'':busy?'<div class="bk-sb bk-busy"><div class="bk-bx" role="note"><span class="bk-bi" aria-hidden="true">'+IC_PAUSE+'</span><span class="bk-bt"><b>Task ongoing on '+esc(P.ongoing.no)+'</b><span>End it to start work on this bike</span></span></div></div></div>':'<div class="bk-sb"><p class="sc-sl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/></svg>Scan bike</p><button type="button" class="sc-cam bk-cam" data-pa="bkscan" data-v="ok" aria-label="Scan '+r.no+' (tap to simulate a scan)"><span class="sc-cr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sc-pl"></span></button></div>';
   var sl=!b.ok?'':'<div class="bk-ft"><div class="sl-tr'+(b.ok?'':' off')+'" data-no="'+r.no+'" role="slider" tabindex="0" aria-label="Slide to start task" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"'+(b.ok?'':' aria-disabled="true"')+'><span class="sl-tx">'+(b.ok?'Start task':'Scan the bike to start')+'</span><span class="sl-kn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/><path d="M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>';
   return '<div class="px-bd" data-pa="bkx"></div><div class="ck-sheet px-fs af bk-sh" data-dx="bkx" role="dialog" aria-modal="true" aria-label="Start task on '+r.no+'"><span class="px-grab" aria-hidden="true"></span><div class="bk-sc" data-dxs>'+
-    '<div class="bk-top">'+bikeIc(r.m)+'<span class="l"><b>'+r.no+(function(){try{BK_SRC=bkSrcList();return bkSrcTag(r).replace('class="pq-src','class="pq-src pq-src-hd')}catch(e){return ''}})()+'</b><small>'+r.m+(r.b!=null?' • <em'+(r.b===''?' class="na"':low?' class="red"':'')+'>'+(r.b===''?'--':r.b)+'%</em>':'')+'</small></span>'+(b.ok?'<span class="bk-okc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Scanned</span>':'')+'</div>'+/* no wait time here: it belongs to the queue, not the start sheet */
+    '<div class="bk-top">'+bikeIc(r.m)+'<span class="l"><b>'+r.no+(function(){try{BK_SRC=bkSrcList();return bkSrcTag(r).replace('class="pq-src','class="pq-src pq-src-hd')}catch(e){return ''}})()+'</b><small>'+r.m+(bkNoBat(r,P.pools&&P.pools[P.pool])?' • <em class="nob">No battery</em>':r.b!=null?' • <em'+(r.b===''?' class="na"':low?' class="red"':'')+'>'+(r.b===''?'--':r.b)+'%</em>':'')+'</small></span>'+(b.ok?'<span class="bk-okc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Scanned</span>':'')+'</div>'+/* no wait time here: it belongs to the queue, not the start sheet */
     scan+'<p class="bk-wt"><span class="bk-n">'+req.length+'</span>Work to be done</p><div class="pc-list bk-list">'+rows+'</div></div>'+sl+'</div>'}
 /* the start slider: drag the knob to the end to start; let go early and it springs back */
 (function(){var d=null;
@@ -3639,6 +3656,8 @@ function bkSrcList(){var pl=P.pools&&P.pools[P.pool],all=[],wired=[],wf=null;try
 var BK_SRC=[];/* filled per list by poolList0 */
 /* sample data: which of the pool's triggers a bike came from, stable per bike number */
 function bkSrc(r){var L=BK_SRC.length?BK_SRC:bkSrcList();return r.src||L[pxHash(String(r.no))%L.length][0]}
+/* V3: many bikes lose their battery at assessment; past the assessment pool those rows say "No battery" instead of a %. Live repair bikes mostly keep theirs (sample data, stable per bike) */
+function bkNoBat(r,pl){if(APPV!==3||r.b==null||!pl||pl.kind==='assess'||/assess/i.test(pl.title||''))return false;var h=pxHash(String(r.no)+'bat')%100;return bkSrc(r)==='live'?h<15:h<55}
 function bkSrcTag(r){var k=bkSrc(r),x=BK_SRC.filter(function(q){return q[0]===k})[0];return x?'<i class="pq-src s-'+k+'">'+esc(x[1])+'</i>':''}
 /* the ongoing bike's source tag, carried into the task header and the paused card */
 function bkSrcOngoing(){var r=P.ongoing;if(!r||!P.pools||P.pool<0)return '';try{BK_SRC=bkSrcList();return bkSrcTag(r).replace('class="pq-src','class="pq-src pq-src-hd')}catch(e){return ''}}
@@ -3670,7 +3689,7 @@ function poolList0(){
       return '<div class="dn-log"'+(r.real?' data-pa="donejob" data-no="'+r.no+'" role="button" tabindex="0"':'')+'><span class="dn-when"><b>'+esc(r.at)+'</b><small>'+(r.mins?'in '+r.mins+(r.mins===1?' min':' mins'):'in under a minute')+'</small></span><span class="dn-bike"><b>'+r.no+'</b><small>'+r.m+'</small></span></div>'}).join('')/* a work log: when it finished and how long it took lead; which bike follows on the right */+'</div>':'<p class="pq-none">Nothing done yet this shift.</p>';
   }else body=rows.length?rows.map(function(r){
     var low=r.b!=null&&r.b<20;
-    return '<button type="button" class="pq-row'+(r.hl?' hl':'')+'" data-pa="bike" data-no="'+r.no+'">'+bikeIc(r.m)+'<span class="l"><b>'+r.no+(APPV===3&&!srcOne?bkSrcTag(r):'')+'</b><small>'+r.m+(r.b!=null?' • <em'+(r.b===''?' class="na" title="Could not connect to the bike"':low?' class="red"':'')+'>'+(r.b===''?'--':r.b)+'%</em>':'')+'</small></span><span class="r">'+esc(r.r)+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span></button>'}).join(''):'<p class="pq-none">Nothing matches this filter.</p>';
+    return '<button type="button" class="pq-row'+(r.hl?' hl':'')+'" data-pa="bike" data-no="'+r.no+'">'+bikeIc(r.m)+'<span class="l"><b>'+r.no+(APPV===3&&!srcOne?bkSrcTag(r):'')+'</b><small>'+r.m+(bkNoBat(r,P.pools&&P.pools[P.pool])?' • <em class="nob">No battery</em>':r.b!=null?' • <em'+(r.b===''?' class="na" title="Could not connect to the bike"':low?' class="red"':'')+'>'+(r.b===''?'--':r.b)+'%</em>':'')+'</small></span><span class="r">'+esc(r.r)+(r.s?'<small>'+esc(r.s)+'</small>':'')+'</span></button>'}).join(''):'<p class="pq-none">Nothing matches this filter.</p>';
   /* unallocated bikes: the open pool, folded under the list; a mechanic can pick one up from here too */
   if(false&&tab!=='fin'&&pl.kind!=='pool'&&pl.kind!=='assess'){/* removed from the bike list on request; kept switched off in case it comes back */var un=POOL_DATA.pool.rows.filter(function(r){return !P.fin[r.no]&&!pOn(r.no)}),uo=!!P.unx;
     if(un.length)body+='<div class="un-acc'+(uo?' on':'')+'"><div class="pq-rw"><button type="button" class="pq-row un-hd" data-pa="unx" aria-expanded="'+uo+'"><span class="l px2-hd"><span class="px2-n mute">'+un.length+'</span><b>Unallocated bikes</b></span><span class="r" aria-hidden="true">'+(uo?'\u2303':'\u2304')+'</span></button></div>'+
@@ -4598,6 +4617,7 @@ document.addEventListener('click',function(e){
    case 'ckopen':{if(c.module==='checklist'){var qo=ckS(c),to=el.dataset.t||(ckTypes(c).filter(function(x){return ckPend(x[0],qo.m[x[0]])>0})[0]||ckTypes(c)[0]||[])[0];if(to)qo.act=to}P.scr='job';P.resetScroll=true;break}
    case 'cktab':ckS(c).act=el.dataset.t;P.resetScroll=true;break;
    case 'cknext':{var qn=ckS(c),tn=qn.act,idn=ckTypes(c).map(function(x){return x[0]}),inx=idn.indexOf(tn);if(ckPend(tn,qn.m[tn])&&kon(c,'markall')){CK_ITEMS[tn].forEach(function(_,k){if(qn.m[tn][k]==null)qn.m[tn][k]='g'});qn.cur[tn]=-1}if(!ckPend(tn,qn.m[tn])&&inx>=0&&inx<idn.length-1){qn.act=idn[inx+1];P.resetScroll=true}break}
+   case 'ckdone':{var q=ckS(c);q.dOpen=q.dOpen||{};var wasOn=q.dOpen[q.act]||(q.cur[q.act]>=0&&q.m[q.act]&&/[gf]/.test(q.m[q.act][q.cur[q.act]]||''));q.dOpen[q.act]=!wasOn;if(wasOn)ckAdv(q,q.act,-1);break}
    case 'ckcur':{var q=ckS(c);q.cur[q.act]=i;ckRevealSoon();break}
    case 'ckskip':{var q2=ckS(c),t2=q2.act;q2.m[t2][q2.cur[t2]]='s';ckAdv(q2,t2,q2.cur[t2]);ckRevealSoon();break}
    case 'ckmark':{var q3=ckS(c),t3=q3.act,i3=q3.cur[t3];if(v==='f'&&kon(c,'details')){var pd=q3.det[t3]&&q3.det[t3][i3];q3.sheet={t:t3,i:i3,sel:pd?[].concat(pd):[]}}else{q3.m[t3][i3]=v;ckAdv(q3,t3,i3);ckRevealSoon()}break}
@@ -4679,7 +4699,9 @@ function ckScreen(c){
   {
     var items=CK_ITEMS[t],m=s.m[t],cur=s.cur[t];
     if(cur===undefined){ckAdv(s,t,-1);cur=s.cur[t]}
-    items.forEach(function(it,i){var v=m[i];
+    /* V3: checked items (done or faulty) leave the list and stack in a "Checked" accordion under the pending ones; open it to review or re-mark any of them */
+    var v3d=APPV===3,dn='',dc=0,df=0,curAc=v3d&&cur>=0&&(m[cur]==='g'||m[cur]==='f');
+    items.forEach(function(it,i){var v=m[i],b0=body.length,into=v3d&&(v==='g'||v==='f');
       if(i===cur){
         var rv=function(k,txt){return '<div class="ck-rv '+k+'" aria-hidden="true"><span><i>'+(k==='g'?'\u2713':'\u2715')+'</i>'+esc(txt)+'</span></div>'};
         var ad=v==='g'||v==='f',adx=v==='f'&&s.det[t]&&[].concat(s.det[t][i]||[])[0]==='Missing'?'Missing':v==='f'?'Faulty':CK_DONE[t];/* already acted on: the card keeps the list's look */
@@ -4690,7 +4712,11 @@ function ckScreen(c){
         var ac=v==='g'||v==='f';/* acted rows: status moves to the right as a pill, the row takes a tint */
         body+='<button type="button" class="fr ck-fr'+(ac?' ck-acted '+v:'')+'" data-pa="ckcur" data-i="'+i+'"><span class="fr-th'+(miss?' d':'')+'">'+th+'</span><span class="fr-tx'+(v==='s'?' rt':'')+'"><span><b>'+esc(it[0])+'</b>'+(APPV===3&&why===it[1]?'':'<small>'+esc(why)+'</small>')+'</span>'+(v==='s'?'<small class="fr-ret">Skipped</small>':'')+'</span>'+(ac?ckPill(v,v==='g'?CK_DONE[t]:miss?'Missing':'Faulty'):'')+'</button>';
       }
+      if(into){dn+=body.slice(b0);body=body.slice(0,b0);dc++;if(v==='f')df++}
     });
+    if(v3d&&dc){var dOpen=(s.dOpen&&s.dOpen[t])||curAc;
+      if(dc===items.length)body+='<p class="ckd-all">All '+dc+' items checked</p>';
+      body+='<div class="ckd'+(dOpen?' on':'')+'"><button type="button" class="ckd-h" data-pa="ckdone" aria-expanded="'+(dOpen?'true':'false')+'"><span class="ckd-n">'+dc+'</span><b>Checked</b>'+(df?'<small class="ckd-f">'+df+' faulty</small>':'')+'<i class="ckd-chev" aria-hidden="true"></i></button>'+(dOpen?'<div class="ckd-l">'+dn+'</div>':'')+'</div>'}
   }
   var sheet='';
   if(s.sheet&&s.sheet.t===t&&!isPen){var sel=s.sheet.sel||[],ms=sel[0]==='Missing',cn=CK_ITEMS[t][s.sheet.i][0];var cit=CK_ITEMS[t][s.sheet.i],cth=ckThumb(cit);cth=cth.charAt(0)==='<'?cth:'<span class="fr-ini">'+cth+'</span>';
@@ -6658,7 +6684,7 @@ function openPicker(){
 }
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#phone .hm-shift');if(h&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='15b8260e1c9a',pendingUI=false;
+var OPS_BUILD='da3050adb72d',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
@@ -6675,6 +6701,35 @@ setInterval(function(){if(!document.hidden)check()},60000);
 setInterval(function(){if(pendingUI&&atHome()){pendingUI=false;goBuild(newBuild)}},1500);
 setInterval(function(){if(pendingReload&&P&&P.scr==='home'&&!document.getElementById('opspick')){pendingReload=false;load(window.OPS_SEL)}},1500);
 fetchCfg(true).then(function(c){applyCfg(c);start()}).catch(function(){document.getElementById('phone').innerHTML='<div class="ops-err"><b>Can’t load the flows</b><p>Check your connection and open the app again.</p></div>'});
+/* system back button / gesture = the app's own back. One history entry sits above the app; each back pops it, we run the page's back and put it back.
+   Order: the profile picker, then the topmost open sheet or dialog, then the page header's back / close / minimise. On home, a second back within 2s leaves the app. */
+(function(){
+  var armed=false,gest=false,exitAt=0;
+  function arm(g){try{history.pushState({opsBack:1},'');armed=true;gest=!!g}catch(e){}}
+  /* Chrome skips history entries added without a tap, so (re)arm on the next touch too */
+  document.addEventListener('pointerdown',function(){if(!armed||!gest)arm(true)},true);
+  function vis(el){return !!(el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')}
+  function pick(root,sel,last){var l=[].slice.call(root.querySelectorAll(sel)).filter(vis);return l.length?(last?l[l.length-1]:l[0]):null}
+  function toast2(t){var o=document.getElementById('ops-btoast');if(!o){o=document.createElement('div');o.id='ops-btoast';o.style.cssText='position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(20,20,24,.9);color:#fff;font:500 14px system-ui,sans-serif;padding:10px 16px;border-radius:99px;z-index:99999;pointer-events:none;transition:opacity .2s';document.body.appendChild(o)}o.textContent=t;o.style.opacity='1';clearTimeout(o._t);o._t=setTimeout(function(){o.style.opacity='0'},1800)}
+  function fire(pa){var ph=document.getElementById('phone');if(!ph)return;var b=document.createElement('button');b.type='button';b.setAttribute('data-pa',pa);b.style.display='none';ph.appendChild(b);b.click();b.remove()}
+  function goBack(){
+    var op=document.getElementById('opspick');if(op){op.remove();return true}
+    var ph=document.getElementById('phone');if(!ph||!P)return false;
+    var sh=pick(ph,'[data-pa$="sheetx"],[data-pa$="dlgx"],[data-pa="pqsortx"],[data-pa="cksheetx"],[class*="-bd"][data-pa],.ck-sheet [data-pa$="x"],[role="dialog"] [aria-label="Close"]',true);
+    if(sh){sh.click();return true}
+    var hd=pick(ph,'[aria-label="Back"],[aria-label="Minimise task"],[aria-label="Close"],[data-pa="perfx"],[data-pa="scx"],[data-pa="scback"],[data-pa="donejobx"]',false);
+    if(hd){hd.click();return true}
+    if(P.scr&&P.scr!=='home'){fire(P.scr==='dash'&&P.pools&&P.mode==='profile'?'ovmin':'back');return true}/* pages with no header back (V3 task home) */
+    return false;
+  }
+  window.addEventListener('popstate',function(){
+    armed=false;
+    if(goBack()){arm(false);return}
+    if(Date.now()-exitAt<2000){try{if(history.state&&history.state.opsBack)history.back()}catch(e){}return}/* second back on home: let the app close */
+    exitAt=Date.now();toast2('Press back again to exit');arm(false);
+  });
+  arm(false);
+})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 
