@@ -461,6 +461,7 @@ main{max-width:1360px;margin:0 auto;padding-top:28px}
 .ov-ess{position:relative;z-index:1;padding:0 0 24px;margin:0 -16px -16px;flex:1}
 .scr.ess-on{background:linear-gradient(#e8e8f9 0,#e8e8f9 40px,#fff 40px) no-repeat,#fff}.scr.ess-on .pm-hd{position:relative;z-index:2;background:transparent}.scr.ess-on .pm-body{position:static;padding-top:0}
 .ess-hero{position:absolute;left:0;right:0;top:0;aspect-ratio:780/840;z-index:0;pointer-events:none}.ess-hero img{position:absolute;display:block}
+.pc-th.v3t{background:#EDF2FA}.pc-th.v3t img{width:80%;height:80%;object-fit:contain}
 .bk-sh{display:flex!important;flex-direction:column;max-height:92%!important;min-height:0!important;padding:0!important}
 #phone .bk-sh>.bk-sc{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important}.bk-sc{overflow-y:auto;overscroll-behavior:contain;padding-top:12px}
 .bk-top{display:flex;align-items:center;gap:8px;padding:8px 16px 16px;color:#222}
@@ -469,6 +470,7 @@ main{max-width:1360px;margin:0 auto;padding-top:28px}
 .bk-top .r{font-size:14px;color:#888}
 .bk-okc{display:inline-flex;align-items:center;gap:4px;padding:6px 10px 6px 8px;border-radius:999px;background:#E6F6EC;color:#1B7A43;font:600 13px/16px var(--font-body);animation:bkIn .3s ease}.bk-okc svg{width:16px;height:16px}
 @keyframes bkIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.bk-sb{padding:0 16px 20px;display:flex;flex-direction:column;align-items:center}.bk-sb .sc-sl{margin-bottom:12px}#phone .bk-sb .bk-cam{width:240px;height:192px;margin:0}
 .bk-scan{margin:0 16px 20px;padding:20px 16px 14px;border-radius:20px;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
 .bk-scan>b{font:600 17px/22px var(--font-display)}.bk-scan>small{font-size:13px;color:rgba(255,255,255,.7);max-width:260px}
 .bk-vf{position:relative;width:176px;height:176px;margin:16px 0 4px;border:0;border-radius:16px;background:linear-gradient(160deg,#1d1d1d,#2b2b2b);cursor:pointer;overflow:visible}
@@ -3505,12 +3507,14 @@ function pqSort(rows,k){var bat=function(r){return r.b===''||r.b==null?null:+r.b
   var p=pqMins(a.r),q=pqMins(b.r);return k==='w-desc'?q-p:p-q})}
 
 /* V3: tapping a bike in the list opens a start sheet: the bike on top, a scanner to confirm it is the right bike, then a summary of the work to be done (the End task rows). Once the scan matches, the scanner folds away and the slider unlocks; sliding it opens the RnM dashboard. Until then the sheet slides down to close. */
+/* task thumbnail in the End task and start-sheet rows: V3 uses the light task-grid icons on their pale tile */
+function pcTh(k){var v3=APPV===3&&TK_APP_V3[k.module],a=TK_ART[k.module];if(v3)return '<span class="pc-th v3t"><img src="'+v3+'" alt=""></span>';return '<span class="pc-th" style="background:'+(a?a.tint:'#EEF0F5')+'">'+(a?'<img src="'+a.img+'" alt="">':'')+'</span>'}
 function bkSheet(){if(APPV!==3||!P||!P.bk)return '';var b=P.bk,pl=P.pools&&P.pools[P.pool],r=pl&&POOL_DATA[pl.kind].rows.filter(function(x){return x.no===b.no})[0];if(!r)return '';
   var low=r.b!=null&&r.b<20,req=(P.cards||[]).filter(function(k){return !k.demand&&k.module!=='partex'});
   var st=P.st,px=P.pxs,pm=P.partMiss,rows;P.st={};P.pxs=null;P.partMiss={};/* a fresh bike: read the pending counts off a clean run, then put the ongoing task's state back */
-  try{rows=req.map(function(k){var a=TK_ART[k.module];return '<div class="pc-row"><span class="pc-th" style="background:'+(a?a.tint:'#EEF0F5')+'">'+(a?'<img src="'+a.img+'" alt="">':'')+'</span><span class="pc-tx"><b>'+esc(tkLabelX(k))+'</b></span><span class="pc-rt">'+esc(pcPend(k))+'</span></div>'}).join('')}finally{P.st=st;P.pxs=px;P.partMiss=pm}
-  var scan=b.ok?'':'<div class="bk-scan"><b>Scan the bike</b><small>Scan the QR on '+r.no+'’s stem to confirm it’s the right bike</small><button type="button" class="bk-vf" data-pa="bkscan" data-v="ok" aria-label="Scan '+r.no+' (tap to simulate)"><i></i><i></i><i></i><i></i><span class="bk-ln" aria-hidden="true"></span></button><p class="bk-err" role="alert">'+(b.bad?'This QR is for a different bike. Scan '+r.no+'.':'')+'</p><p class="bk-demo">Tap the frame to scan · <button type="button" data-pa="bkscan" data-v="bad">try a wrong bike</button></p></div>';
-  var sl='<div class="bk-ft"><div class="sl-tr'+(b.ok?'':' off')+'" data-no="'+r.no+'" role="slider" tabindex="0" aria-label="Slide to start task" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"'+(b.ok?'':' aria-disabled="true"')+'><span class="sl-tx">'+(b.ok?'Start task':'Scan the bike to start')+'</span><span class="sl-kn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/><path d="M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>';
+  try{rows=req.map(function(k){return '<div class="pc-row">'+pcTh(k)+'<span class="pc-tx"><b>'+esc(tkLabelX(k))+'</b></span><span class="pc-rt">'+esc(pcPend(k))+'</span></div>'}).join('')}finally{P.st=st;P.pxs=px;P.partMiss=pm}
+  var scan=b.ok?'':'<div class="bk-sb"><p class="sc-sl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/></svg>Scan bike</p><button type="button" class="sc-cam bk-cam" data-pa="bkscan" data-v="ok" aria-label="Scan '+r.no+' (tap to simulate a scan)"><span class="sc-cr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sc-pl"></span></button></div>';
+  var sl=!b.ok?'':'<div class="bk-ft"><div class="sl-tr'+(b.ok?'':' off')+'" data-no="'+r.no+'" role="slider" tabindex="0" aria-label="Slide to start task" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"'+(b.ok?'':' aria-disabled="true"')+'><span class="sl-tx">'+(b.ok?'Start task':'Scan the bike to start')+'</span><span class="sl-kn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/><path d="M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>';
   return '<div class="px-bd" data-pa="bkx"></div><div class="ck-sheet px-fs af bk-sh" data-dx="bkx" role="dialog" aria-modal="true" aria-label="Start task on '+r.no+'"><span class="px-grab" aria-hidden="true"></span><div class="bk-sc" data-dxs>'+
     '<div class="bk-top">'+bikeIc(r.m)+'<span class="l"><b>'+r.no+'</b><small>'+r.m+(r.b!=null?' • <em'+(r.b===''?' class="na"':low?' class="red"':'')+'>'+(r.b===''?'--':r.b)+'%</em>':'')+'</small></span>'+(b.ok?'<span class="bk-okc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Scanned</span>':'<span class="r">'+esc(r.r)+'</span>')+'</div>'+
     scan+'<p class="bk-wt"><span class="bk-n">'+req.length+'</span>Work to be done</p><div class="pc-list bk-list">'+rows+'</div></div>'+sl+'</div>'}
@@ -3652,8 +3656,8 @@ function ovPartWait(){var mk=P.partMiss||{},n=Object.keys(mk).filter(function(k)
   return '<div class="px-bd"></div><div class="ck-sheet px-fs af pc-sh pc-wait" role="dialog" aria-modal="true" aria-label="Waiting for IA"><span class="px-grab" aria-hidden="true"></span><div class="pcw-body"><span class="pcw-ic'+(ok?' ok':'')+'" aria-hidden="true">'+(ok?'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<i></i>')+'</span><p class="pc-t">'+(ok?'IA confirmed':'Waiting for IA')+'</p><p class="pc-d" role="status">'+(ok?'This task is closed now.':'We notified the IA about '+n+(n===1?' missing part':' missing parts')+'. You can close the task once they confirm.')+'</p></div>'+(ok?'<div class="af-bar"><button type="button" class="go" data-pa="ovpartgo">Okay</button></div>':'<div class="af-bar pcw-hold" aria-hidden="true"><button type="button" class="go" tabindex="-1">Okay</button></div>')+'</div>'}/* while waiting there is nothing to do: the bar keeps its height so the sheet doesn't jump when Okay appears */
 function ovPart(){if(P.partStep===3)return ovPartWait();var req=(P.cards||[]).filter(function(k){return !k.demand}),open=req.filter(function(k){return !pst(k.id).done&&!pst(k.id).part});
   var sc=open.filter(function(k){return k.module==='partex'})[0],scOpen=sc?scParts(sc).filter(function(q){return !q.rec}):[],others=open.filter(function(k){return k.module!=='partex'}),step2=!!((P.partStep===2||!others.length)&&sc&&scOpen.length);/* once the rest are closed partially, only the Sparecard is asked about */
-  var row=function(k){var a=TK_ART[k.module];
-    return '<div class="pc-row"><span class="pc-th" style="background:'+(a?a.tint:'#EEF0F5')+'">'+(a?'<img src="'+a.img+'" alt="">':'')+'</span><span class="pc-tx"><b>'+esc(tkLabelX(k))+'</b></span><span class="pc-rt">'+esc(pcPend(k))+'</span></div>'};/* what is open sits on the right */
+  var row=function(k){
+    return '<div class="pc-row">'+pcTh(k)+'<span class="pc-tx"><b>'+esc(tkLabelX(k))+'</b></span><span class="pc-rt">'+esc(pcPend(k))+'</span></div>'};/* what is open sits on the right */
   var mk=P.partMiss=P.partMiss||{},key=function(q){return q.n+'|'+q.k+(q.v||'')},allMiss=scOpen.every(function(q){return mk[key(q)]});
   var prow=function(q){var on=!!mk[key(q)];return '<button type="button" class="pc-row pc-part'+(on?' on':'')+'" data-pa="ovpartmiss" data-v="'+esc(key(q))+'" aria-pressed="'+on+'" aria-label="'+esc(pbase(q.n))+': mark as missing"><span class="fr-th">'+frThumb(q.n)+(FR_BADGE[q.st.k]||'')+'</span><span class="pc-tx"><b>'+pnm(q.n,null)+'</b><small>'+esc(q.st.sub||'')+'</small></span><i class="pc-mk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>'};/* tap anywhere on the row to mark it missing *//* each part not returned must be marked missing before the job can close partially */
   var list=step2?row(sc)+'<p class="pc-sub pc-cols"><span>Not returned yet</span><span>Mark as missing</span></p>'+scOpen.map(prow).join(''):open.filter(function(k){return k.module!=='partex'}).map(row).join('');
@@ -6490,10 +6494,13 @@ function openPicker(){
 }
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#phone .hm-shift');if(h&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='ace5f459d87a',pendingUI=false;
+var OPS_BUILD='1ae76c0a9891',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
-function checkBuild(){fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(b){b=b.trim();if(!b||b===OPS_BUILD)return;if(atHome())location.reload();else pendingUI=true}).catch(function(){})}
+/* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
+var newBuild='';
+function goBuild(b){try{var k='ops-bld-try',t=JSON.parse(sessionStorage.getItem(k)||'{}');if(t.b===b&&Date.now()-t.at<120000)return;sessionStorage.setItem(k,JSON.stringify({b:b,at:Date.now()}))}catch(x){}location.replace(location.pathname+'?b='+encodeURIComponent(b)+location.hash)}
+function checkBuild(){fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(b){b=b.trim();if(!b||b===OPS_BUILD)return;newBuild=b;if(atHome())goBuild(b);else pendingUI=true}).catch(function(){})}
 function check(){checkBuild();
   fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=v.trim();if(!v||v===cfgVer)return;
     fetchCfg().then(function(c){applyCfg(c);if(P&&P.scr==='home'&&!document.getElementById('opspick'))load(window.OPS_SEL);else pendingReload=true})}).catch(function(){});
@@ -6501,7 +6508,7 @@ function check(){checkBuild();
 document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
 setInterval(function(){if(!document.hidden)check()},60000);
 /* back to home picks up anything published while a task was open */
-setInterval(function(){if(pendingUI&&atHome()){pendingUI=false;location.reload()}},1500);
+setInterval(function(){if(pendingUI&&atHome()){pendingUI=false;goBuild(newBuild)}},1500);
 setInterval(function(){if(pendingReload&&P&&P.scr==='home'&&!document.getElementById('opspick')){pendingReload=false;load(window.OPS_SEL)}},1500);
 fetchCfg(true).then(function(c){applyCfg(c);start()}).catch(function(){document.getElementById('phone').innerHTML='<div class="ops-err"><b>Can’t load the flows</b><p>Check your connection and open the app again.</p></div>'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
