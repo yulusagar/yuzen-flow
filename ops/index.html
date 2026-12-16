@@ -6420,7 +6420,7 @@ function elHistory(c,s){var L=elHistList(c,s),g=true;/* 10 Dec: always grouped b
   var by={},order=[];L.forEach(function(o){if(!by[o.n]){by[o.n]=[];order.push(o.n)}by[o.n].push(o)});
   order.sort(function(a,b){return by[b].length-by[a].length||by[a][0].h-by[b][0].h});
   return tg+order.map(function(n){var xs=by[n],op=!!(s.hop&&s.hop[n]);
-    return '<section class="el-acc'+(op?' open':'')+'"><button type="button" class="el-ah" data-pa="elacc" data-v="'+esc(n)+'" aria-expanded="'+op+'"><span class="el-lt"><b>'+esc(n)+'</b><small>Last '+esc(elWhen(xs[0].h))+'</small></span><em class="el-cn">'+xs.length+(xs.length===1?' time':' times')+'</em>'+biIc(BI.chev)+'</button>'+(op?'<div class="el-ab">'+xs.map(item).join('')+'</div>':'')+'</section>'}).join('')}
+    return '<section class="el-acc'+(op?' open':'')+'"><button type="button" class="el-ah" data-pa="elacc" data-v="'+esc(n)+'" aria-expanded="'+op+'"><span class="el-lt"><b>'+esc(n)+'</b>'+(function(){var k=ELEC.map(function(e){return e[0]}).indexOf(n);return k>=0?'<small>'+esc(EL_CAT[k])+'</small>':''})()+'</span><em class="el-cn">'+xs.length+(xs.length===1?' time':' times')+'</em>'+biIc(BI.chev)+'</button>'+(op?'<div class="el-ab">'+xs.map(item).join('')+'</div>':'')+'</section>'}).join('')}
 function el2Screen(c){var s=elS(c);elAuto(c,s);if(s.dbx!=null&&kon(c,'resolve'))return el2Debug(c,s);if(s.ea)return elAddScreen(c,s);
   elNew(c,s);var nl=elOpenN(s),open=elDet(s).filter(function(i){return !s.r[i]&&!(s.un&&s.un[i])}).length;
   var tabs='<div class="pq-tabs el-tabs" role="tablist">'+[['live','Live',nl],['hist','History',null]].map(function(t){return '<button type="button" role="tab" aria-selected="'+(s.etab===t[0])+'" class="'+(s.etab===t[0]?'on':'')+'" data-pa="eltab" data-v="'+t[0]+'">'+t[1]+(t[2]!=null?' <i>'+t[2]+'</i>':'')+'</button>'}).join('')+'</div>';
@@ -7456,7 +7456,7 @@ function openPicker(){
 }
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#phone .hm-shift');if(h&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='d4190be22443',pendingUI=false;
+var OPS_BUILD='e5555d998856',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
