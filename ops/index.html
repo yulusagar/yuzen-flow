@@ -6412,7 +6412,7 @@ var EL_TI_RUN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" w
 var EL_TI_ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function elActs(c,s){var rc=kon(c,'recheck'),live=elDet(s).some(function(i){return !s.r[i]}),h='';
   if(rc)h+='<button type="button" class="af-tl el-tr" data-pa="elrerun"'+(s.run?' disabled':'')+'><span class="af-tl-b"><i style="width:'+(s.run||0)*10+'%"></i>'+(typeof EL_RUN_IC!=='undefined'?'<img class="el-tic" src="'+EL_RUN_IC+'" alt="">':EL_TI_RUN)+'</span><span class="af-tl-l">'+(s.run?'Checking… '+s.run*10+'%':'Run electrical check')+'</span></button>';
-  if(live)h+='<button type="button" class="af-tl el-ta" data-pa="ela"><span class="af-tl-b">'+(TK_APP_V3.faults?'<img class="el-tic" src="'+TK_APP_V3.faults+'" alt="">':EL_TI_ADD)+'</span><span class="af-tl-l">Add faults</span></button>';
+  if(live)h+='<button type="button" class="af-tl el-ta" data-pa="ela"><span class="af-tl-b">'+EL_TI_ADD+'</span><span class="af-tl-l">Add faults</span></button>';
   return h?'<div class="af-tls el-acts">'+h+'</div>':''}
 function elRunBtn(c,s){return kon(c,'recheck')?'<button type="button" class="el-run" data-pa="elrerun"'+(s.run?' disabled':'')+'><i style="width:'+(s.run||0)*10+'%"></i><em class="el-rnic" aria-hidden="true">'+(typeof EL_RUN_IC!=='undefined'?'<img src="'+EL_RUN_IC+'" alt="">':EL_IC_RCK)+'</em><span><b>'+(s.run?'Running electrical check…':'Run electrical check')+'</b></span></button>':''}
 function elHistList(c,s){var L=EL_HIST.map(function(x){return {n:x[0],code:x[1],h:x[2]}});/* past faults, plus the ones resolved in this task (just now) */
@@ -7463,7 +7463,7 @@ function openPicker(){
 }
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#phone .hm-shift');if(h&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='934671d01a3a',pendingUI=false;
+var OPS_BUILD='15ce29a4bece',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
