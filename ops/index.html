@@ -1619,7 +1619,7 @@ video.cam-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-
 .el-log,.el-ab{display:flex;flex-direction:column}
 .el-li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid #f0f0f0}.el-ab .el-li{padding-left:32px}
 .el-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#b0b0b0;margin-top:8px}.el-dot.live{background:#c13515}
-.el-lt{flex:1;min-width:0}.el-lt b{display:block;font:500 16px/24px var(--font-body);color:#222}.el-lt small{display:block;font:500 14px/20px var(--font-body);color:#919191}.el-lt small.el-lv{color:#c13515}.el-row .el-lt small{padding-left:16px}.el-rt{flex:none;align-self:flex-start;font:500 14px/24px var(--font-body);color:#919191}
+.el-lt{flex:1;min-width:0}.el-lt b{display:block;font:500 16px/24px var(--font-body);color:#222}.el-lt small{display:block;font:500 14px/20px var(--font-body);color:#919191}.el-lt small.el-lv{color:#c13515}.el-row .el-lt small{padding-left:16px}.el-row .el-lt small.el-cg{padding-left:0}.el-rt{flex:none;align-self:flex-start;font:500 14px/24px var(--font-body);color:#919191}
 .el-acc{border-bottom:1px solid #f0f0f0}.el-ah{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;background:none;text-align:left;cursor:pointer}.el-ah svg{width:24px;height:24px;fill:#919191;flex:none;transition:transform .2s}.el-acc.open .el-ah svg{transform:rotate(180deg)}
 .el-cn{flex:none;font:700 12px/16px var(--font-body);font-style:normal;color:#003ce6;background:rgba(0,60,230,.12);border-radius:12px;padding:4px 10px}
 .el-k{font:500 14px/20px var(--font-body);color:#717171;background:#f7f7f7;border-radius:16px;padding:4px 10px}
@@ -2301,7 +2301,7 @@ body.rt-dragging,body.rt-dragging *{cursor:ns-resize!important;user-select:none}
 .v3t.r{background:#FFE5E3;color:#D92D20}.v3t.a{background:#FFF1D6;color:#8A5A00}
 /* V3 bike source tags */
 .pq-src{display:inline-block;vertical-align:2px;margin-left:8px;padding:0 7px;height:18px;border-radius:6px;font:600 11px/18px var(--font-body);font-style:normal;letter-spacing:.01em}
-.pq-src.s-swap{background:#E6EEFF;color:#1F4FD8}.pq-src.s-live{background:#E2F5EC;color:#0B7A55}.pq-src.s-wh{background:#F1E9FF;color:#6B3FC4}.pq-src.s-plan{background:#FFF1D6;color:#8A5A00}
+.pq-src,.pq-src.s-swap,.pq-src.s-live,.pq-src.s-wh,.pq-src.s-plan{background:#E9E9EC;color:#333}/* source chips are neutral grey on every list and the task header */
 .pq-bar b.pq-bt2{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.pq-hsrc{display:block;line-height:0}.pq-hsrc .pq-src{margin-left:0;vertical-align:0}
 /* V3 start sheet and End task lists: roomier rows, icons at full size with no tile */
 .av3 :is(#phone,#ckinline) .pc-list .pc-row{gap:16px;padding:14px 0}.av3 :is(#phone,#ckinline) .pc-list .pc-th,.av3 :is(#phone,#ckinline) .pc-list .pc-th.v3t{width:52px;height:52px;background:none;border-radius:0}.av3 :is(#phone,#ckinline) .pc-list .pc-th img,.av3 :is(#phone,#ckinline) .pc-list .pc-th.v3t img{width:52px;height:52px}
@@ -6375,7 +6375,7 @@ function elCheckParts(c,s){var x=pxS(c),rp=Object.keys(s.eaf||{}).filter(functio
 function elFreq(i){return EL_HIST.filter(function(x){return x[0]===ELEC[i][0]&&x[2]<=168}).length+1}
 function elRow(c,s,i){var e=ELEC[i],r=s.r[i],op=kon(c,'resolve')&&!r,n=elFreq(i);
   /* the row never changes with what is marked in the debug flow: how often the fault came up this week on the left, when it was raised on the right */
-  return '<button type="button" class="el-row'+(r?' done':'')+'" data-ei="'+i+'"'+(op?' data-pa="'+(kon(c,'debug')?'eldbg':'elsh')+'" data-i="'+i+'"':' disabled')+(r?' aria-label="'+esc(e[0])+', resolved"':'')+'><span class="el-lt"><b>'+esc(e[0])+'</b></span><span class="el-rt">'+(r?'<small class="el-rs">Resolved</small>':'')+'</span></button>'}/* 15 Dec: a row opens its debug flow directly, no sheet; resolved rows are struck off *//* 10 Dec: no dot, no 7-day count, no time; when the check ran sits in the Run electrical check button. No chevron: the row opens its sheet */
+  return '<button type="button" class="el-row'+(r?' done':'')+'" data-ei="'+i+'"'+(op?' data-pa="'+(kon(c,'debug')?'eldbg':'elsh')+'" data-i="'+i+'"':' disabled')+(r?' aria-label="'+esc(e[0])+', resolved"':'')+'><span class="el-lt"><b>'+esc(e[0])+'</b><small class="el-cg">'+esc(EL_CAT[i])+'</small></span><span class="el-rt">'+(r?'<small class="el-rs">Resolved</small>':'')+'</span></button>'}/* 15 Dec: a row opens its debug flow directly, no sheet; resolved rows are struck off *//* 10 Dec: no dot, no 7-day count, no time; when the check ran sits in the Run electrical check button. No chevron: the row opens its sheet */
 var EL_IC_RCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20q-3.35 0-5.675-2.325T4 12t2.325-5.675T12 4q1.725 0 3.3.712T18 6.75V4h2v7h-7V9h4.2q-.8-1.4-2.187-2.2T12 6Q9.5 6 7.75 7.75T6 12t1.75 4.25T12 18q1.925 0 3.475-1.1T17.65 14h2.1q-.7 2.65-2.85 4.325T12 20" fill="#222"/></svg>';
 var EL_IC_DBG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#222" d="M20 8h-2.81a5.98 5.98 0 0 0-1.82-1.96L17 4.41 15.59 3l-2.17 2.17a6.02 6.02 0 0 0-2.83 0L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81a5.99 5.99 0 0 0 10.38 0H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8Zm-6 8h-4v-2h4v2Zm0-4h-4v-2h4v2Z"/></svg>';
 var EL_IC_INFO='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#222" d="M11 17h2v-6h-2zm1-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20"/></svg>';
@@ -6389,7 +6389,7 @@ function elSheet(c,s){var i=s.esh2;if(i==null||s.r[i])return '';var e=ELEC[i],un
 function elNew(c,s){var d=elDet(s);if(s.newHit||d.indexOf(EL_NEW)>=0)return;if(!d.some(function(i){return s.r[i]}))return;s.newHit=1;d.push(EL_NEW);P.frT={msg:'New fault detected: '+ELEC[EL_NEW][0],ic:'inv'};frToastTimer()}
 function elLive(c,s){/* 15 Dec: every fault detected this session, in the order found; a resolved one stays, struck off. Reset list (⋮) clears the struck ones and runs the check again */
   var det=elDet(s),live=det.filter(function(i){return !s.r[i]});
-  var grp=EL_CATS.map(function(k){var ix=det.filter(function(i){return EL_CAT[i]===k});return ix.length?'<div class="fr-div el-cat" role="heading" aria-level="3"><span>'+k+'</span></div>'+ix.map(function(i){return elRow(c,s,i)}).join(''):''}).join('');/* 15 Dec: grouped by the handbook's categories */
+  var grp=EL_CATS.map(function(k){var ix=det.filter(function(i){return EL_CAT[i]===k});return ix.map(function(i){return elRow(c,s,i)}).join('')}).join('');/* 16 Dec: still ordered by the handbook's categories, but no section headings: the category is each row's subheading */
   return det.length?grp+(live.length?elAddBtn(c,s):''):'<div class="sc-empty el-empty">'+(TK_APP_V3.electrical?'<img class="sc-ei" src="'+TK_APP_V3.electrical+'" alt="">':'')+'<b>No live electrical faults</b></div>'}/* 10 Dec: like the empty sparecard: grey picture + heading only */
 /* ───────── Add fault (10 Dec): electrical parts that could cause the live faults, the union of each fault's probable parts. Marked faults land in Resolve faults ───────── */
 var EL_AP=[["Battery", [0, 1, 2, 5, 7, 14, 15, 16, 17]], ["Battery connector", [0, 1, 5, 7, 14]], ["30A fuse", [0, 2]], ["Throttle", [0, 3]], ["Display unit", [3]], ["MCU", [0, 2, 3, 4, 5, 6, 7, 8, 9, 11, 15]], ["Motor", [0, 4, 9, 10, 11, 12, 13]], ["Motor connector", [4, 9, 10, 11]], ["IoT unit", [6]], ["Harness", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]];/* 15 Dec: Add faults lists the handbook parts linked to the live faults */
@@ -7456,7 +7456,7 @@ function openPicker(){
 }
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#phone .hm-shift');if(h&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='140dab90fc3e',pendingUI=false;
+var OPS_BUILD='4837c29e5e07',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
