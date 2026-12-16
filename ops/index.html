@@ -1361,7 +1361,7 @@ html.mirror .ck-stk{top:0!important}
 .hm-tabs span.dis,.pq-perf.dis{opacity:.4;cursor:default;pointer-events:none}
 /* 14 Dec: request button on each Request spare row; turns into Request sent */
 :is(#phone,#ckinline) .rq-btn{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1.5px solid #003ce6;background:#fff;color:#003ce6;font:600 14px/20px var(--font-body);cursor:pointer;white-space:nowrap;box-sizing:border-box}
-:is(#phone,#ckinline) .rq-btn.sent{border-color:transparent;background:#E6F4EC;color:#1F7A4D;cursor:default;padding:0 12px}
+:is(#phone,#ckinline) .rq-list .fr{position:relative}:is(#phone,#ckinline) .rq-list .fr>:is(.rq-btn,.rq-cart){position:absolute;right:16px;bottom:16px;margin:0}/* 16 Dec: row CTAs sit bottom-right */:is(#phone,#ckinline) .rq-btn.sent{border-color:transparent;background:#E6F4EC;color:#1F7A4D;cursor:default;padding:0 12px}
 :is(#phone,#ckinline) .rq-btn.sent svg{width:16px;height:16px;flex:0 0 16px}
 
 .rq-sr{padding:8px 16px;border-bottom:1px solid #e8e8e8;background:#fff}
@@ -4750,7 +4750,7 @@ document.addEventListener('click',function(e){
    case 'elaprq':{var sq2=elS(c).eas;if(sq2)sq2.rq=!sq2.rq;break}
    case 'elapr':{var sq=elS(c).eas;if(!sq)break;var qi=sq.r.indexOf(v);if(qi>=0)sq.r.splice(qi,1);else sq.r.push(v);break}
    case 'elapx':{elS(c).eas=null;break}
-   case 'elapgo':{var sg9=elS(c),ag=sg9.eas;if(!ag)break;elAfSet(sg9,ag.n,ag.r);var fcq=P.cards.filter(isRes)[0];if(fcq&&ag.r.length&&pxStock(ag.n)){var pq=pxP(pxS(fcq),ag.n);if(!pq.req&&!(pq.recv>0)&&!pq.inst)pq.wantSpare=!!ag.rq}/* 16 Dec: a fault marked here asks for its spare unless unticked */sg9.eas=null;break}
+   case 'elapgo':{var sg9=elS(c),ag=sg9.eas;if(!ag)break;elAfSet(sg9,ag.n,ag.r);var fcq=P.cards.filter(isRes)[0];if(fcq&&ag.r.length&&pxStock(ag.n)){var pq=pxP(pxS(fcq),ag.n);if(!pq.req&&!(pq.recv>0)&&!pq.inst){pq.wantSpare=!!ag.rq;if(ag.rq){pq.rs=ag.r.slice();pq.reqQ=1;pq.req=true;pxAsk(pq);P.frT={msg:pbase(ag.n)+' marked faulty & requested',ic:'ok',nu:1};frToastTimer()}}}/* 16 Dec: a fault marked here sends the spare request at once, unless unticked */sg9.eas=null;break}
    case 'elun':{var e3=elS(c);e3.un=e3.un||{};e3.un[i]=!e3.un[i];if(!e3.un[i])delete e3.un[i];break}
    case 'elrck':{var e4=elS(c);if(e4.rck!=null)break;e4.esh2=null;e4.rck=i;setTimeout(function(){if(!P)return;e4.rck=null;elAuto(c,e4);P.frT={msg:e4.r[i]?ELEC[i][0]+' resolved after recheck':ELEC[i][0]+' is still live',ic:e4.r[i]?'ok':'inv'};frToastTimer();phoneRender()},1500);break}
    case 'eltab':{elS(c).etab=v;break}
@@ -7491,7 +7491,7 @@ function openPicker(){
 }
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#phone .hm-shift');if(h&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='e6dd469f05ee',pendingUI=false;
+var OPS_BUILD='e4809d804159',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
