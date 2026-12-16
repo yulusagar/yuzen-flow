@@ -515,7 +515,7 @@ main{max-width:1360px;margin:0 auto;padding-top:28px}
 .bk-top{display:flex;align-items:center;gap:8px;padding:8px 16px 16px;color:#222}
 .bk-top .pq-bk{width:76px;height:76px;margin:-6px 0 -6px -4px;flex:none}
 .bk-top .l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.bk-top .l b{font:600 20px/26px var(--font-display);color:#14172B}.bk-top .l small{font-size:14px;color:#888}.bk-top em{font-style:normal}.bk-top em.red{color:#B3412A}
-.bk-top .r{font-size:14px;color:#888}
+.bk-top .r{font-size:14px;color:#888}.bk-top .bs-sic{flex:none;width:56px;height:56px;border-radius:16px;background:#F1F2F4;display:grid;place-items:center;margin-right:4px}.bk-top .bs-sic svg{width:28px;height:28px}.bs-sh2 .bk-sb{padding-bottom:8px}.bs-err{margin:12px 0 0;font:500 14px/20px var(--font-body);color:#B3261E}.bs-demo2{margin:12px 0 4px;text-align:center;font:400 13px/18px var(--font-body);color:#919191}.bs-demo2 button{border:0;background:none;padding:0;font:inherit;color:#555;text-decoration:underline;cursor:pointer}
 .bk-okc{display:inline-flex;align-items:center;gap:4px;padding:6px 10px 6px 8px;border-radius:999px;background:#E6F6EC;color:#1B7A43;font:600 13px/16px var(--font-body);animation:bkIn .3s ease}.bk-okc svg{width:16px;height:16px}
 @keyframes bkIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 .bk-bx{box-sizing:border-box;border-radius:16px;background:#F3F4F7;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;color:#5B5F6E;font:400 13px/18px var(--font-body)}.bk-bt{display:flex;flex-direction:column;gap:2px;min-width:0}.bk-bx b{color:#222;font:700 15px/20px var(--font-body)}.bk-bi{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;box-shadow:0 1px 3px rgba(20,23,43,.12)}.bk-bi svg{width:20px;height:20px}
@@ -3832,7 +3832,15 @@ function pqSort(rows,k){var bat=function(r){return r.b===''||r.b==null?null:+r.b
 /* V3: tapping a bike in the list opens a start sheet: the bike on top, a scanner to confirm it is the right bike, then a summary of the work to be done (the End task rows). Once the scan matches, the scanner folds away and the slider unlocks; sliding it opens the RnM dashboard. Until then the sheet slides down to close. */
 /* task thumbnail in the End task and start-sheet rows: V3 uses the light task-grid icons on their pale tile */
 function pcTh(k){var v3=APPV===3&&TK_APP_V3[k.module],a=TK_ART[k.module];if(v3)return '<span class="pc-th v3t"><img src="'+v3+'" alt=""></span>';return '<span class="pc-th" style="background:'+(a?a.tint:'#EEF0F5')+'">'+(a?'<img src="'+a.img+'" alt="">':'')+'</span>'}
-function bkSheet(){if(APPV!==3||!P||!P.bk)return '';var b=P.bk,pl=P.pools&&P.pools[P.pool],r=pl&&poolD(pl).rows.filter(function(x){return x.no===b.no})[0];if(!r)return '';
+function bkRow(no){var pl=P.pools&&P.pools[P.pool],a=(pl?poolD(pl).rows:[]).concat((POOL_DATA.pool&&POOL_DATA.pool.rows)||[]);return a.filter(function(x){return x.no===no})[0]||null}
+/* 16 Dec: the list's scan button opens a sheet like the start sheet, with 'Scan bike' in place of the bike. A good scan turns it into that bike's start sheet, already scanned */
+function bsSheet(){if(APPV!==3||!P||!P.bks)return '';var bad=P.bks.bad,SC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  return '<div class="px-bd" data-pa="bksx"></div><div class="ck-sheet px-fs af bk-sh bs-sh2" data-dx="bksx" role="dialog" aria-modal="true" aria-label="Scan bike"><span class="px-grab" aria-hidden="true"></span><div class="bk-sc">'+
+    '<div class="bk-top"><span class="bs-sic" aria-hidden="true">'+SC+'</span><span class="l"><b>Scan bike</b><small>Point at the QR on the bike’s stem</small></span></div>'+
+    '<div class="bk-sb"><button type="button" class="sc-cam bk-cam" data-pa="bksok" aria-label="Scan a bike (tap to simulate a scan)"><span class="sc-cr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sc-pl"></span></button>'+
+    (bad?'<p class="bs-err" role="alert">'+(bad==='qr'?'Not a valid bike QR. Scan the QR on the bike’s stem.':'No bike to start. Every bike in this list is done.')+'</p>':'')+
+    '<p class="bs-demo2">Tap the frame to scan · <button type="button" data-pa="bksbad">try an invalid QR</button></p></div></div></div>'}
+function bkSheet(){if(APPV!==3||!P||!P.bk)return '';var b=P.bk,pl=P.pools&&P.pools[P.pool],r=bkRow(b.no);if(!r)return '';
   var low=r.b!=null&&r.b<20,req=(P.cards||[]).filter(function(k){return !k.demand&&k.module!=='partex'});
   var st=P.st,px=P.pxs,pm=P.partMiss,rows;P.st={};P.cfrac={};P.pxs=null;P.partMiss={};/* a fresh bike: read the pending counts off a clean run, then put the ongoing task's state back */
   try{rows=req.map(function(k){return '<div class="pc-row">'+pcTh(k)+'<span class="pc-tx"><b>'+esc(tkLabelX(k))+'</b></span><span class="pc-rt">'+esc(pcPend(k))+'</span></div>'}).join('')}finally{P.st=st;P.pxs=px;P.partMiss=pm}
@@ -3872,7 +3880,7 @@ function bkNoBat(r,pl){if(APPV!==3||r.b==null||!pl||pl.kind==='assess'||/assess/
 function bkSrcTag(r){var k=bkSrc(r),x=BK_SRC.filter(function(q){return q[0]===k})[0];return x?'<i class="pq-src s-'+k+'">'+esc(x[1])+'</i>':''}
 /* the ongoing bike's source tag, carried into the task header and the paused card */
 function bkSrcOngoing(){var r=P.ongoing;if(!r||!P.pools||P.pool<0)return '';try{BK_SRC=bkSrcList();return bkSrcTag(r).replace('class="pq-src','class="pq-src pq-src-hd')}catch(e){return ''}}
-function poolList(){return poolList0()+pqSortSheet()+bkSheet()}
+function poolList(){return poolList0()+pqSortSheet()+bkSheet()+bsSheet()}
 /* 15 Dec: one rule for every listing page: the search icon shows only when the list holds more than 10 items */
 function SRCH_ON(n){return n>10}
 document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='pqsearch'||!P)return;P.pq=t.value;var at=t.selectionStart;phoneRender();var i=document.getElementById('pqsearch');if(i){i.focus();try{i.setSelectionRange(at,at)}catch(x){}}});
@@ -4554,8 +4562,11 @@ document.addEventListener('click',function(e){
    case 'ubike':if(P.ongoing&&P.ongoing.no!==el.dataset.no&&!el.dataset.sw){P.swTo={pa:'ubike',no:el.dataset.no};P.dlg='switch';break}
    {var ur=POOL_DATA.pool.rows.filter(function(r){return r.no===el.dataset.no})[0];if(ur){setBike(ur);if(!P.ongoing||P.ongoing.no!==ur.no){P.st={};P.cfrac={};P.note='';P.t0=Date.now();P.tp=0;P.mini=null}P.ongoing=ur;P.scr='dash';P.tab='work'}break}
    case 'bike':if(APPV===3&&!el.dataset.go&&!el.dataset.sw){P.bk={no:el.dataset.no};break}if(el.dataset.go)P.bk=null;if(P.ongoing&&P.ongoing.no!==el.dataset.no&&!el.dataset.sw){P.swTo={pa:'bike',no:el.dataset.no};P.dlg='switch';break}
-   {var pl1=P.pools[P.pool],rw=poolD(pl1).rows.filter(function(r){return r.no===el.dataset.no})[0];if(rw){setBike(rw);if(!P.ongoing||P.ongoing.no!==rw.no){P.st={};P.cfrac={};P.note='';P.t0=Date.now();P.tp=0;P.mini=null}P.ongoing=rw;P.scr='dash';P.tab='work'}break}
-   case 'scan':P.bs=null;P.scr='bscan';break;
+   {var rw=bkRow(el.dataset.no);if(rw){setBike(rw);if(!P.ongoing||P.ongoing.no!==rw.no){P.st={};P.cfrac={};P.note='';P.t0=Date.now();P.tp=0;P.mini=null}P.ongoing=rw;P.scr='dash';P.tab='work'}break}
+   case 'scan':if(APPV===3){P.bk=null;P.bks={};break}P.bs=null;P.scr='bscan';break;
+   case 'bksx':P.bks=null;break;
+   case 'bksbad':if(P.bks)P.bks.bad='qr';break;
+   case 'bksok':{var pl0=P.pools[P.pool],own=poolD(pl0).rows.filter(function(r){return !P.fin[r.no]})[0],ty=window.SC_TYPED&&bkRow(String(window.SC_TYPED).replace(/\s+/g,'')),brw=ty||own||bsPick();/* a typed number picks that bike */if(!brw){if(P.bks)P.bks.bad='none';break}P.bks=null;P.bk={no:brw.no,ok:true};break}
    case 'bkx':P.bk=null;break;
    case 'bkscan':if(P.ongoing&&P.bk&&P.ongoing.no!==P.bk.no)break;if(P.bk){P.bk.bad=v==='bad';P.bk.ok=v==='ok'}break;
    case 'bsx':P.bs=null;P.scr='list';break;
