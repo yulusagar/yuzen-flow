@@ -1355,6 +1355,7 @@ html.mirror .ck-stk{top:0!important}
 .phone .sc-err.out{animation:scErrOut .25s ease-in both}
 @keyframes scErrIn{from{transform:translateY(-12px)}to{transform:none}}@keyframes scErrOut{to{opacity:0;transform:translateY(-12px)}}
 .pm-sim{margin-top:4px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.pm-rel .pm-crow{display:flex;align-items:center;gap:16px}.pm-rel .grow{flex:1;min-width:0;font-weight:600}.pm-rel .grow small{display:block;margin-top:4px;font-size:12px;line-height:16px;font-weight:500;color:#A3A9D6}.pm-rel .seg{flex:none;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}.pm-rel .seg button{padding:4px 12px;font-size:12.5px;white-space:nowrap;color:#C7CBF0}.pm-rel .seg button[aria-pressed="true"]{color:var(--accent-ink)}.pm-rel .seg button:disabled{opacity:.4;cursor:default}
 .pm-sim h4{margin:0 0 2px;font:700 12px/16px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:#A3A9D6}
 .pm-sim .pm-wrapb{flex:none;width:auto;margin:0;padding:0 14px;height:32px;justify-content:center}.pm-sim .pm-wrapb[disabled]{opacity:.45;cursor:default}.pm-sim .pm-wraps{display:block;margin-top:6px;font-size:12px;line-height:16px;color:#A3A9D6}
 .pm-sim .grow small{display:block;margin-top:2px;font-size:12px;line-height:16px;color:#A3A9D6}
@@ -1415,7 +1416,7 @@ html.mirror .ck-stk{top:0!important}
 .af-bar .ca{background:#fff;border:2px dashed #b0b0b0;color:#222!important}
 .af-bar .go{background:#003ce6;border:2px solid #003ce6;color:#fff!important}.af-bar .go:disabled{opacity:.4;cursor:default}
 /* Resolve: faulty part sheet */
-.el-add-b .fr.mk,.fr.st-fault{background:linear-gradient(90deg,rgba(181,67,42,0) 30%,rgba(181,67,42,.08) 100%),#fff}.fr.st-fixed,.fr.st-false{background:linear-gradient(90deg,rgba(0,60,230,0) 30%,rgba(0,60,230,.07) 100%),#fff}.fr.st-new{background:linear-gradient(90deg,rgba(196,146,20,0) 30%,rgba(196,146,20,.11) 100%),#fff}/* 16 Dec: row tint by state: red fault, blue fixed / false issue, gold replaced */.el-dbg .fr-tx small.el-mkr{color:#B5432A;font-weight:500;margin-top:6px}.fr .fr-cv{position:absolute;top:15px;right:12px;width:24px;height:24px;pointer-events:none}.fr:has(>.fr-cv)>.fr-tx{padding-right:24px}.tg-opt:not(.on) .tg-hint{display:none}/* 16 Dec: the optional-tag accordion shows its hint only when open */.rq-list .rq-sub{margin:0;padding:16px 16px 4px;font:600 13px/18px var(--font-body);color:#717171}.rs-req{display:flex;align-items:center;gap:8px;width:100%;height:56px;box-sizing:border-box;padding:0 16px;border:0;border-top:1px solid #e8e8e8;background:#f7f7f7;font:700 16px/24px var(--font-body);color:#222!important;text-align:left;cursor:pointer}
+.el-add-b .fr.mk,.fr.st-fault{background:linear-gradient(90deg,rgba(181,67,42,0) 30%,rgba(181,67,42,.08) 100%),#fff}.fr.st-fixed,.fr.st-false{background:linear-gradient(90deg,rgba(0,60,230,0) 30%,rgba(0,60,230,.07) 100%),#fff}.fr.st-new{background:linear-gradient(90deg,rgba(196,146,20,0) 30%,rgba(196,146,20,.11) 100%),#fff}/* 16 Dec: row tint by state: red fault, blue fixed / false issue, gold replaced */.el-dbg .fr-tx small.el-mkr{color:#B5432A;font-weight:500;margin-top:6px}.fr .fr-cv{position:absolute;top:15px;right:12px;width:24px;height:24px;pointer-events:none}.fr:has(>.fr-cv)>.fr-tx{padding-right:24px}.tg-opt:not(.on) .tg-hint{display:none}.tg-row.tg-opt{height:auto;padding:20px 24px;align-items:center}.tg-row.tg-opt>svg:first-child{margin-top:0}/* 16 Dec: icon, title and chevron on one centre line *//* 16 Dec: the optional-tag accordion shows its hint only when open */.rq-list .rq-sub{margin:0;padding:16px 16px 4px;font:600 13px/18px var(--font-body);color:#717171}.rs-req{display:flex;align-items:center;gap:8px;width:100%;height:56px;box-sizing:border-box;padding:0 16px;border:0;border-top:1px solid #e8e8e8;background:#f7f7f7;font:700 16px/24px var(--font-body);color:#222!important;text-align:left;cursor:pointer}
 .rs-req svg{width:24px;height:24px;flex:none}.rs-req:disabled{cursor:default}
 .sc-sb{padding:24px 24px 16px;border-top:1px solid #e8e8e8;background:#fff}
 .sc-sl{display:flex;align-items:center;gap:16px;margin:0 0 16px;font:700 16px/24px var(--font-body);color:#222}.sc-sl svg{width:24px;height:24px;flex:none}
@@ -1816,7 +1817,7 @@ html,body{overflow-x:clip}
 .av3 :is(#phone,#ckinline) em.nob{font-style:normal;color:#7A8090}
 .pq-row em.na{color:#9AA0AE;font-style:normal}
 .pq-row .r{align-self:flex-end;font:400 12px/1.35 var(--font-body);color:#8a8a8a;padding-bottom:1px}/* wait time: small grey, bottom-aligned with the subheading */.pq-row .r small{display:none}
-.ck-sec-h{margin:28px 0 14px;padding:0;text-align:left;align-self:stretch;font:700 20px/1.25 var(--font-display);color:#16182E}/* one checklist: its name heads the list; several: the tabs name them */
+.ck-sec-h{margin:28px 0 14px;padding:0;text-align:left;align-self:stretch;font:700 20px/1.25 var(--font-display);color:#16182E}.ck-body>.ck-sec-h:first-child{margin-top:0;margin-bottom:16px}/* one checklist: its name heads the list; several: the tabs name them */
 .pc-hd{display:flex;align-items:center;gap:12px;margin:26px 20px 12px}.pc-ic{flex:none;width:40px;height:40px;border-radius:50%;background:#EEF0F5;color:#222;display:flex;align-items:center;justify-content:center}.pc-ic svg{width:22px;height:22px}
 .pc-wait .pcw-body{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 24px 16px}.pc-wait .pc-t,.pc-wait .pc-d{margin:0!important}.pc-wait .pc-t{margin-top:16px!important}.pc-wait .pc-d{margin-top:6px!important;max-width:280px}
 .pcw-hold{border-top-color:transparent!important;box-shadow:none!important}.pcw-hold button{visibility:hidden}
@@ -2423,16 +2424,85 @@ body.rt-dragging,body.rt-dragging *{cursor:ns-resize!important;user-select:none}
 
 
 .av3 :is(#phone,#ckinline) .dt-dock .dt-pill{background:rgba(0,60,230,.07);box-shadow:inset 0 0 0 1px rgba(0,60,230,.08)}
+
+/* ===== 17 Dec · Yulu design-system spacing (tokens/spacing.md): every padding, margin and gap on the 4/8/16/24/36/48/64 scale, off-scale values rounded UP; 24px screen sides; section heading → cards 24. Negative / auto / % offsets are positioning, not spacing, and stay. ===== */
+.av3 :is(#phone,#ckinline) .ck-body{padding:24px}
+.av3 :is(#phone,#ckinline) .ck-body>.ck-sec-h:first-child{margin-top:0;margin-bottom:24px}
+.av2 .ck-body>.fr.ck-fr,.av3 :is(#phone,#ckinline) .ckd-l>.fr.ck-fr{width:calc(100% + 48px);margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}
+.av3 :is(#phone,#ckinline) .dt-bar{padding:0 24px 16px}
+.av3 :is(#phone,#ckinline) .pc-list{padding:0 24px 8px}
+.av3 :is(#phone,#ckinline) .bk-list.pc-list{padding:0 24px 16px}
+.av3 :is(#phone,#ckinline) .pc-list .pc-row{padding:16px 0}
+.av3 :is(#phone,#ckinline) .pm-body{padding:4px 24px 16px;gap:16px}
+.av3 :is(#phone,#ckinline) .pq-avg{padding:16px 24px}
+.av3 :is(#phone,#ckinline) .pq-bar{padding:16px 24px}
+.av3 :is(#phone,#ckinline) .rb-hd,.av3 :is(#phone,#ckinline) .fr-hd{padding:16px 24px!important}
+.av3 :is(#phone,#ckinline) .bk-top{padding:8px 24px 16px}
+.av3 :is(#phone,#ckinline) .bk-sb{padding:0 24px 24px}
+.av3 :is(#phone,#ckinline) .bk-wt{padding:8px 24px 4px}
+.av3 :is(#phone,#ckinline) .bk-top .l{gap:4px}
+.av3 :is(#phone,#ckinline) .bk-sb .sc-sl{margin-bottom:16px}
+.av3 :is(#phone,#ckinline) .pq-row{width:calc(100% - 48px);margin:0 24px}
+.av3 :is(#phone,#ckinline) .pq-chips{padding:16px 24px}
+.av3 :is(#phone,#ckinline) .pq-chips button{padding:8px 16px}
+.av3 :is(#phone,#ckinline) .pq-chips .pq-sort{padding:8px 16px;gap:8px}
+.av3 :is(#phone,#ckinline) .pq-chips button.ic{padding:0}
+.av3 :is(#phone,#ckinline) .pq-src{padding:0 8px}
+.av3 :is(#phone,#ckinline) .bk-n{padding:0 8px}
+.av3 :is(#phone,#ckinline) .v3t{gap:4px}
+.av3 :is(#phone,#ckinline) .ckd{margin:16px 0 4px}
+.av3 :is(#phone,#ckinline) .ckd-h{gap:16px;padding:16px}
+.av3 :is(#phone,#ckinline) .ckd-f{padding:4px 16px}
+.av3 :is(#phone,#ckinline) .pmc-act{gap:16px}
+.av3 :is(#phone,#ckinline) .pmc .pmc-img{margin-top:16px}
+.av3 :is(#phone,#ckinline) .pmc .pmc-img .pmc-d{padding:48px 16px 16px}
+.av3 :is(#phone,#ckinline) .pmc-act button,.av3 :is(#phone,#ckinline) .pq-fab{padding:4px 8px}
+.av3 :is(#phone,#ckinline) .ck-ft{padding-top:16px}
+.av3 :is(#phone,#ckinline) .scr:has(> .dt-bar) .ck-ft:has(.ck-end:not(:disabled)),.av3 :is(#phone,#ckinline) .scr:has(> .dt-bar) .fr-ft:has(.ck-end:not(:disabled)){padding-top:24px}
+.av3 :is(#phone,#ckinline) .rb-hd .v3ring .v3cl>.v3ti{width:32px;height:32px;margin:4px}
+.av3 :is(#phone,#ckinline) .v3bc .bc-s{margin:0 8px}
+.av3 :is(#phone,#ckinline) .dt-dock{padding:8px}
+.av3 :is(#phone,#ckinline) .dt-dock .dt-tab span{padding:0 8px}
+.av3 :is(#phone,#ckinline) .ta-grid{row-gap:24px}
+.av3 :is(#phone,#ckinline) .ta-grid .ta-hd{margin-bottom:0}
+.av3 :is(#phone,#ckinline) .ta-bd{padding:0 8px}
+.av3 :is(#phone,#ckinline) .sc-man{left:16px;right:16px;bottom:16px;padding:0 8px 0 16px}
+.av3 :is(#phone,#ckinline) .sl-tx{padding-left:48px}
+.av3 :is(#phone,#ckinline) .af-bar{padding:16px 24px}
+.av3 :is(#phone,#ckinline) .hm-tabs{gap:48px}
+.av3 :is(#phone,#ckinline) .hm-main .hm-card{height:auto;min-height:160px;padding:24px}
+.av3 :is(#phone,#ckinline) .hm-main .hm-card .hm-stk{margin:16px 0 36px}
+.av3 :is(#phone,#ckinline) .hm-short{padding:16px 24px 36px}
+html.ops .av3 :is(#phone,#ckinline) .hm-main .hm-shift{gap:16px;padding:8px 16px}
+html.ops .ops-tx{gap:4px}
+.av3 :is(#phone,#ckinline) .dt-dock .dt-tab[data-v="work"] span{padding:0 16px}
+.av3 :is(#phone,#ckinline) .dt-dock[style*="--n:4"] .dt-tab span{padding:0 4px!important}
+.av3 :is(#phone,#ckinline) .dt-split .dt-tk1 .dt-tab span{padding:0 8px}
+html.ops body .hm-main .hm-shift{gap:16px;padding:8px 16px}
+.av3 :is(#phone,#ckinline) .bk-sc{padding-top:16px}
+/* 17 Dec 2026: release switch. The header's centre column holds the section tabs and the Version 1 / Version 2 switch */
+.bar-top .bar-in .bar-mid{justify-self:center;align-self:end;display:flex;align-items:center;gap:24px}
+.bar-mid .rel-sw{flex:none;margin-bottom:8px}
+.bar-mid .rel-sw button{padding:4px 12px;font-size:12.5px;white-space:nowrap}
+@media (max-width:820px){.bar-top .bar-in .bar-mid{grid-column:1/-1;grid-row:2;justify-self:stretch;flex-wrap:wrap;gap:8px 16px}}
+.ov-dlg .rel-l{display:flex;flex-direction:column;gap:8px;margin:16px 0 0;font:600 12px var(--font-body);color:#666;text-align:left}
+.ov-dlg .rel-sel{font:500 15px var(--font-body);padding:12px 8px;border:1px solid #D5D8E2;border-radius:12px;background:#fff;color:#222}
 </style>
 
 <header class="bar-top">
   <div class="bar-in">
     <div class="brand"><span class="hx"><i>y</i></span><div><b>Ops control deck</b><span>Modules, workflows, YC flows</span></div></div>
+  <div class="bar-mid">
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" type="button" data-act="tab" data-tab="library" id="t-library">Library</button>
     <button class="tab" role="tab" type="button" data-act="tab" data-tab="builder" id="t-builder">Workflow builder</button>
     <button class="tab" role="tab" type="button" data-act="tab" data-tab="yc" id="t-yc">YC flows</button>
   </nav>
+  <div class="seg rel-sw" role="group" aria-label="App version">
+    <button type="button" data-act="rel" data-v="1" aria-pressed="false" title="The app as it stood on 17 Dec 2026">Version 1</button>
+    <button type="button" data-act="rel" data-v="2" aria-pressed="true" title="Version 1 plus every change logged since">Version 2</button>
+  </div>
+  </div>
     <div class="bar-ctl">
     <div class="ctl">Skin
       <div class="seg" role="group" aria-label="Skin">
@@ -3440,6 +3510,7 @@ document.addEventListener('click',function(e){
   if(el.tagName==='INPUT'||el.tagName==='SELECT')return;
   switch(a){
    case 'tab':setTab(el.dataset.tab);break;
+   case 'rel':setRel(el.dataset.v);break;
    case 'skin':S.skin=el.dataset.v;try{localStorage.setItem('ocd-skin2',S.skin)}catch(x){}render();break;
    case 'lens':S.lens=el.dataset.v;render();break;
    case 'open':S.drawer=el.dataset.m;render();/* the screen has no header of its own (the section title names it), so it is always open */var ah=document.querySelector('.drawer .acc-h[aria-expanded=false]');if(ah)ah.click();break;
@@ -3562,6 +3633,7 @@ document.addEventListener('change',function(e){
   else if(a==='wfname'){S.draft.name=el.value.trim()||'Untitled draft';render()}
   else if(a==='knobsel'){var kc2=findCard(curWf(scope),S.sel.cid);if(kc2){var kk2=MOD[kc2.c.module].knobs.filter(function(q){return q.id===el.dataset.k})[0];setPend(kc2.c,kk2,el.value);render()}}
   else if(a==='gsel'){var g2=el.dataset.g;S.gc[g2][el.dataset.k]=el.value;if(P&&P.inline&&P.cards[0].module===g2)P.cards[0].knobs[el.dataset.k]=el.value;render()}
+  else if(a==='relsel'){setRel(el.value)}
   else if(a==='pksel'){var pc2=pFind(el.dataset.cid);if(pc2){pc2.knobs=pc2.knobs||{};pc2.knobs[el.dataset.k]=el.value;phoneRender()}}
   else if(a==='gpsel'){P.cards[0].knobs[el.dataset.k]=el.value;phoneRender()}
   else if(a==='pensel'){S.pn.photo=el.value;if(P&&P.inline&&P.cards[0].module==='penalty')P.cards[0].knobs.photo=el.value;render()}
@@ -4118,9 +4190,10 @@ var OV_WHEEL='<svg class="glyph wl" viewBox="0 0 24 24" aria-hidden="true"><path
 function scFireRoot(a,d){var r=document.querySelector(':is(#phone,#ckinline) .scr')||document.body;var b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.pa=a;Object.keys(d||{}).forEach(function(k){b.dataset[k]=d[k]});r.appendChild(b);b.click();if(b.parentNode)b.parentNode.removeChild(b)}
 /* another task picked while one is ongoing: say so; starting the new one discards everything marked on the ongoing task */
 function swDlg(){var on=(P.ongoing&&P.ongoing.no)||BIKE.no;return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg" role="alertdialog" aria-modal="true" aria-labelledby="swdt"><p class="ov-dt" id="swdt">Ongoing task</p><p class="ov-db">You have an ongoing task on <strong>'+esc(on)+'</strong>. End it first to start another task.</p><div class="ov-da"><button type="button" class="ov-p" data-pa="swok">Okay</button></div></section>'}/* info only: one task at a time, no switching from here */
-function avDlg(){var o2=function(n,t,d){return '<button type="button" class="av-o'+(DT_MODE===n?' on':'')+'" data-pa="dtmode" data-v="'+n+'"><b>'+t+'</b><small>'+d+'</small></button>'},o=function(n,t,d){return '<button type="button" class="av-o'+(APPV===n?' on':'')+'" data-pa="appv" data-v="'+n+'"><b>'+t+'</b><small>'+d+'</small></button>'};return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg" role="dialog" aria-modal="true" aria-labelledby="avdt"><p class="ov-dt" id="avdt">Testing</p></section>'}/* 15 Dec: the simulate switches moved to the side panel (simPanel) */
+function avDlg(){return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg rel-dlg" role="dialog" aria-modal="true" aria-labelledby="avdt"><p class="ov-dt" id="avdt">App version</p><p class="ov-db">Version 1 is the app as it stood on '+REL_V1+'. Version 2 has every change made since.</p><label class="rel-l">Version<select class="rel-sel" data-act="relsel">'+[1,2].map(function(v){return '<option value="'+v+'"'+(v===REL?' selected':'')+'>'+esc(relLbl(v))+'</option>'}).join('')+'</select></label><div class="ov-da"><button type="button" class="ov-p" data-pa="ovdlgx">Done</button></div></section>'}/* 15 Dec: the simulate switches moved to the side panel (simPanel) */
 function offSim(){try{return localStorage.getItem('ops-offsim')==='1'}catch(e){return false}}
 function wrongSim(){try{return localStorage.getItem('ops-wrongsim')==='1'}catch(e){return false}}
+function relPanel(){return '<div class="pm-ctl pm-rel"><div class="pm-crow"><span class="grow">Version<small>'+(relLock()?'This screen is only in Version 2':esc(relLbl(REL)))+'</small></span><div class="seg rel-sw" role="group" aria-label="App version">'+[1,2].map(function(v){return '<button type="button" data-act="rel" data-v="'+v+'" aria-pressed="'+(v===REL)+'"'+(relLock()?' disabled':'')+'>Version '+v+'</button>'}).join('')+'</div></div></div>'}/* 17 Dec: the release switch beside the phone (the header is dimmed while a profile plays) */
 function simPanel(){var row=function(pa,l,on,sub){return '<div class="pm-crow"><span class="grow">'+l+(sub?'<small>'+sub+'</small>':'')+'</span><button type="button" class="switch" role="switch" aria-checked="'+on+'" aria-label="'+l+'" data-pa="'+pa+'"></button></div>'};
   return '<div class="pm-ctl pm-sim"><h4>Testing</h4>'+row('offsim','Simulate no internet',offSim(),'Submitting fails with the offline message')+row('wrongsim','Simulate wrong scans',wrongSim(),'Every scan reads as a wrong tag or QR')+(function(){var j=P&&P.scr==='job'&&pcard(),d=P&&P.scr==='dash';return '<div class="pm-crow"><span class="grow">'+(j?'Finish this task':d?'Finish all tasks':'Finish task')+'<small>'+(j?'Does every step the way a person would, ready to submit':d?'Runs every task with its real steps and settles the sparecard':'Open a task, or the bike’s task home, to use this')+'</small></span><button type="button" class="btn pm-wrapb" data-pa="simwrap"'+(j||d?'':' disabled')+'>Finish</button></div>'})()+'</div>'}
 function ovDlg(){return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg" role="alertdialog" aria-modal="true" aria-labelledby="ovdt"><p class="ov-dt" id="ovdt">Discard this task?</p><p class="ov-db">Your progress on <strong>'+esc((P.ongoing&&P.ongoing.no)||BIKE.no)+'</strong> will be lost. The bike goes back on the list for anyone to pick up.</p><div class="ov-da"><button type="button" class="ov-p" data-pa="ovdiscardgo">Discard task</button><button type="button" class="ov-s" data-pa="ovdlgx">Cancel</button></div></section>'}
@@ -4130,6 +4203,16 @@ var ESS_BG={city:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgA
 var ESS_LOOK='light',/* light is final (v767); the dark 'fluid' look stays in the CSS if ever wanted back */ESS_CUT=null,ESS_CUTING=false;
 /* App versions. Version 1 = the app as it stood on 4 Dec (deck v737). Version 2 = everything from 6 Dec on: the experiments branch. Anything new goes behind APPV>=2 so Version 1 stays as it was */
 var APPV=3;/* v829: Version 3 is the only version. V1/V2 live on in archive/deck-v828-all-versions.html (for documentation); their code paths stay here, unreachable *//* V3 (from 8 Dec) = V2 + whatever is dictated for V3: put V3-only changes behind APPV===3 / html.av3. V2 checks are written APPV>=2 so V3 inherits all of V2 *//* V2 is the default everywhere (deck + phone app) since v771; V1 only when picked in the App version dialog. New key so old saved '1's don't pin anyone to V1 */function avCls(){document.documentElement.classList.toggle('av2',APPV>=2);document.documentElement.classList.toggle('av3',APPV===3)}avCls();/* V2+ styles hang off html.av2 (V3 too); V3-only styles off html.av3 */
+/* ── 17 Dec 2026: RELEASES. Version 1 = the app frozen on 17 Dec 2026 (copy in versions/v1-2026-12-17/). Every later change is Version 2 only, never both:
+   CSS: start the selector with html.rel2     JS: if(REL>1){…}     then one line in versions/CHANGELOG.md.
+   A screen that exists only in Version 2 adds its P.scr to REL_V2_ONLY: the switch is disabled there. Not APPV (old flag, fixed at 3). */
+var REL_V1='17 Dec 2026',REL_V2_ONLY={};
+var REL=(function(){try{if(localStorage.getItem('ops-rel')==='1')return 1}catch(e){}return 2})();
+function relLock(){return !!(P&&REL_V2_ONLY[P.scr])}
+function relLbl(v){return v===1?'Version 1 · '+REL_V1:'Version 2 · latest'}
+function relCls(){document.documentElement.classList.toggle('rel2',REL>1);document.querySelectorAll('[data-act="rel"]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.v===REL))})}
+function setRel(v){v=+v===1?1:2;if(v===REL||relLock())return;REL=v;try{localStorage.setItem('ops-rel',String(v))}catch(e){}relCls();render();if(P&&!P.inline)phoneRender();toast(relLbl(v))}
+relCls();
 function essLk(){return APPV>=2?ESS_LOOK:'orig'}
 (function(){var st=document.createElement('style');document.head.appendChild(st);var urls={city:ESS_BG.city,fluid:ESS_BG.fluid,light:ESS_BG.fluid};
   var paint=function(){var css='';Object.keys(urls).forEach(function(k){if(k==='light'){css+='.scr.ess-on.lk-light{background:radial-gradient(ellipse 80% 34% at 50% 27%,rgba(255,255,255,.7),rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(246,247,252,.80) 0%,rgba(246,247,252,.84) 45%,rgba(246,247,252,.93) 100%),url('+urls[k]+') center/cover no-repeat,#F4F5FA!important}';return}css+='.scr.ess-on.lk-'+k+'{background:'+(k==='fluid'?'radial-gradient(ellipse 75% 32% at 50% 27%,rgba(5,8,26,.55),rgba(5,8,26,0) 100%),':'')+'linear-gradient(180deg,rgba(5,8,26,.10) 0%,rgba(5,8,26,.30) 42%,rgba(5,8,26,.72) 100%),url('+urls[k]+') center/cover no-repeat,#070B1F!important}'});st.textContent=css};paint();
@@ -4486,7 +4569,7 @@ function phoneRender(){setTimeout(function(){try{dtFlow()}catch(e){}},0);try{scA
   var smO=smSnap(L);var old=L.querySelector('.scr'),st=old?old.scrollTop:0,orl=L.querySelector('.rq-rail'),rly=orl?orl.scrollTop:0,same=old&&old.dataset.k===P.scr&&!P.resetScroll;P.resetScroll=false;
   var idx=P.scr==='job'?3:['home','list','dash','job','done'].indexOf(P.scr);
   var side='<div class="pm-side"><h3>'+(P.mode==='module'?esc(MOD[P.cards[0].module].name):P.all?esc(P.wf||'Workflow'):esc(P.role))+'</h3><p>'+(P.mode==='module'?'This is how the module runs on a phone, using the knobs set on its card. Bike, connectivity and codes are sample data.':P.all?'The flow you built, on one phone, from home through every card in table order. Sample data only.':'The journey this profile takes, from home to task completion, for the tasks assigned to it on this table. Sample data only.')+'</p>'+
-   ctlPanel()+simPanel()+
+   relPanel()+ctlPanel()+simPanel()+
    '<div style="display:flex;gap:8px"><button type="button" class="btn" data-pa="restart">Restart</button><button type="button" class="btn" data-pa="close">Close</button></div></div>';
   var scrCls='scr'+(P.scr==='dash'&&P.tab==='ess'?' ess-on'+(essLk()!=='orig'?' lkg lk-'+ESS_LOOK:''):'')+(P.scr==='dash'&&P.tab!=='ess'?' hd-flat'+(P.tab==='work'&&P.dhHid?' dh-hid':''):'')+(P.scr==='job'&&P.cur&&(rowFlow(pcard())||pcard().module==='partex')?' ck'+(pcard().module==='device'?' cm':''):'')+(P.mode==='profile'&&P.pools&&(P.scr==='home'||P.scr==='list')?' pq':'');
   if(P.inline){L.innerHTML='<div class="phone"><div class="pm-notch"></div><div class="'+scrCls+'" data-k="'+P.scr+'">'+phoneScreen()+'</div>'+phoneOv()+'</div><button type="button" class="btn" data-pa="restart">Restart</button>';if(same)L.querySelector('.scr').scrollTop=st;pinSheet(L.querySelector('.scr'));smApply(L,smO);try{fabMove()}catch(e){}try{essLayout()}catch(e){}try{obPin()}catch(e){}return}/* 10 Dec: the card preview runs the same post-render steps as the full phone */
@@ -7465,12 +7548,12 @@ phoneRender=function(){
   if(h&&window.OPS_SEL&&!h.dataset.ops){h.dataset.ops='1';h.setAttribute('role','button');h.setAttribute('tabindex','0');h.style.cursor='pointer';
     /* icon | role over the YC | On Duty | chevron, all centred on one line */
     var ic=h.querySelector('.hm-ico'),nm=h.children[1],on=h.querySelector('.hm-on');
-    h.innerHTML=(ic?ic.outerHTML:'')+'<span class="ops-tx"><b>'+(nm?nm.innerHTML:'')+'</b><small class="ops-where">'+esc(ycName(OPS_SEL.yc))+'</small></span>'+(on?on.outerHTML:'')+'<span class="ops-chev" aria-hidden="true">›</span>'}
+    h.innerHTML=(ic?ic.outerHTML:'')+'<span class="ops-tx"><b>'+(nm?nm.innerHTML:'')+'</b><small class="ops-where">'+esc(ycName(OPS_SEL.yc))+' · Version '+REL+'</small></span>'+(on?on.outerHTML:'')+'<span class="ops-chev" aria-hidden="true">›</span>'}
 };
 function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function openPicker(){
   var cur=window.OPS_SEL||{yc:DEF,pid:'si'},inf=cur.yc===DEF?null:ycInfo(cur.yc);
-  var st=inf?{city:inf.city.id,cluster:inf.cluster.id,yc:cur.yc,pid:cur.pid}:{city:DEF,cluster:DEF,yc:DEF,pid:cur.pid};var av0=(function(){try{var v=localStorage.getItem('ops-ver');return v==='1'||v==='3'?v:'2'}catch(e){return '2'}})();st.appv=av0;try{st.offsim=localStorage.getItem('ops-offsim')==='1'?'1':'0'}catch(e){st.offsim='0'}
+  var st=inf?{city:inf.city.id,cluster:inf.cluster.id,yc:cur.yc,pid:cur.pid}:{city:DEF,cluster:DEF,yc:DEF,pid:cur.pid};var av0=(function(){try{var v=localStorage.getItem('ops-ver');return v==='1'||v==='3'?v:'2'}catch(e){return '2'}})();st.appv=av0;st.rel=String(REL);try{st.offsim=localStorage.getItem('ops-offsim')==='1'?'1':'0'}catch(e){st.offsim='0'}
   var d=document.createElement('div');d.id='opspick';document.body.appendChild(d);
   function cityO(){return CITIES.filter(function(c){return c.id===st.city})[0]}
   function clusO(){return cityO().clusters.filter(function(k){return k.id===st.cluster})[0]||cityO().clusters[0]}
@@ -7480,10 +7563,10 @@ function openPicker(){
     var sel=function(id,label,items,val){return '<label>'+label+'<select data-k="'+id+'">'+items.map(function(i){return '<option value="'+esc2(i[0])+'"'+(i[0]===val?' selected':'')+'>'+esc2(i[1])+'</option>'}).join('')+'</select></label>'};
     d.innerHTML='<div class="ops-bd"></div><div class="ops-sh" role="dialog" aria-label="Choose profile"><span class="ops-grab"></span><div class="ops-hd"><b>Switch profile</b><button type="button" class="ops-def"'+(isD?' disabled':'')+'>View default</button></div><small>See the app as this person sees it at this YC.</small>'+
       sel('city','City',[[DEF,'Default']].concat(CITIES.map(function(c){return [c.id,c.name]})),st.city)+sel('cluster','Cluster',isD?[[DEF,'Default']]:ct.clusters.map(function(k){return [k.id,k.name]}),st.cluster)+
-      sel('yc','YC',isD?[[DEF,'Default']]:cl.ycs.map(function(y){return [y,ycName(y)]}),st.yc)+sel('pid','Profile',ps.map(function(p){return [p.id,p.n]}),st.pid)+sel('offsim','Internet (testing)',[['0','Normal'],['1','Simulate no internet']],st.offsim)+
+      sel('yc','YC',isD?[[DEF,'Default']]:cl.ycs.map(function(y){return [y,ycName(y)]}),st.yc)+sel('pid','Profile',ps.map(function(p){return [p.id,p.n]}),st.pid)+sel('rel','Version',[['1',relLbl(1)],['2',relLbl(2)]],st.rel)+sel('offsim','Internet (testing)',[['0','Normal'],['1','Simulate no internet']],st.offsim)+
       '<button type="button" class="ops-go"'+(st.pid?'':' disabled')+'>Load</button></div>';
   }
-  d.addEventListener('change',function(e){var k=e.target.getAttribute('data-k');if(!k)return;st[k]=e.target.value;if(k==='offsim'){try{localStorage.setItem('ops-offsim',st.offsim)}catch(x){}}/* applies at once: submits check it live */if(k==='city'&&st.city!==DEF)st.cluster=cityO().clusters[0].id;paint()});
+  d.addEventListener('change',function(e){var k=e.target.getAttribute('data-k');if(!k)return;st[k]=e.target.value;if(k==='offsim'){try{localStorage.setItem('ops-offsim',st.offsim)}catch(x){}}if(k==='rel')setRel(st.rel);/* switches at once, on the screen behind the sheet *//* applies at once: submits check it live */if(k==='city'&&st.city!==DEF)st.cluster=cityO().clusters[0].id;paint()});
   d.addEventListener('click',function(e){if(e.target.classList.contains('ops-bd')){d.remove();return}
     if(e.target.classList.contains('ops-def')){st.city=DEF;st.cluster=DEF;st.yc=DEF;paint();return}/* back to the Default view; pick a profile, then Load */
     if(e.target.classList.contains('ops-go')&&st.pid){d.remove();if(st.appv!==av0){try{localStorage.setItem('ops-ver',st.appv)}catch(x){}lsSet(SEL_KEY,{yc:st.yc,pid:st.pid});location.reload();return}load({yc:st.yc,pid:st.pid})}/* a version change reloads: the deck reads its version once at start */});
@@ -7491,7 +7574,7 @@ function openPicker(){
 }
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#phone .hm-shift');if(h&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='0aaa95dd0f34',pendingUI=false;
+var OPS_BUILD='716571343091',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
