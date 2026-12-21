@@ -1,0 +1,1149 @@
+{
+ "title": "Listing pages · V3",
+ "rel": 2,
+ "recipes": {
+  "pool0": [
+   {
+    "click": "[data-pa=\"pool\"][data-i=\"0\"]",
+    "after": 1300
+   }
+  ],
+  "pool1": [
+   {
+    "click": "[data-pa=\"pool\"][data-i=\"1\"]",
+    "after": 1300
+   }
+  ],
+  "pool2": [
+   {
+    "click": "[data-pa=\"pool\"][data-i=\"2\"]",
+    "after": 1300
+   }
+  ],
+  "qcSearch": [
+   {
+    "use": "pool1"
+   },
+   {
+    "click": "[data-pa=\"pqsrch\"]",
+    "after": 700
+   },
+   {
+    "type": "50834",
+    "into": "#pqsearch",
+    "after": 900
+   }
+  ],
+  "qcNone": [
+   {
+    "use": "pool1"
+   },
+   {
+    "click": "[data-pa=\"pqsrch\"]",
+    "after": 700
+   },
+   {
+    "type": "999",
+    "into": "#pqsearch",
+    "after": 900
+   }
+  ],
+  "qcSortW": [
+   {
+    "use": "pool1"
+   },
+   {
+    "click": "[data-pa=\"pqsorto\"]",
+    "after": 1100
+   },
+   {
+    "click": "[data-pa=\"pqord\"][data-k=\"w\"]",
+    "after": 700
+   }
+  ],
+  "qcChip": [
+   {
+    "use": "pool1"
+   },
+   {
+    "click": "[data-pa=\"psrc\"]",
+    "after": 900
+   }
+  ],
+  "qcEnd": [
+   {
+    "use": "pool1"
+   },
+   {
+    "eval": "const sc=document.querySelector('#phone .scr');sc.scrollTop=sc.scrollHeight;",
+    "after": 900
+   }
+  ],
+  "qcSort": [
+   {
+    "use": "pool1"
+   },
+   {
+    "click": "[data-pa=\"pqsorto\"]",
+    "after": 1100
+   }
+  ],
+  "lpPh": [
+   {
+    "eval": "const D=document,ph=D.querySelector('#phone')||D.body,keep=false;\nconst txt=(el,t)=>{if(!el)return;for(const n of el.childNodes)if(n.nodeType===3&&n.textContent.trim()){n.textContent=t;return}};\nph.querySelectorAll('.pq-hn').forEach(e=>e.textContent='<n>');\nif(!keep)ph.querySelectorAll('.pq-ht').forEach(e=>txt(e,'<Task pool name>'));\nph.querySelectorAll('.pq-src').forEach(e=>e.textContent='<Source>');\nph.querySelectorAll('.pq-row').forEach(r=>{const b=r.querySelector('.l b');txt(b,'<Bike number>');const sm=r.querySelector('.l small');if(b)b.style.whiteSpace='nowrap';if(sm){sm.style.whiteSpace='nowrap';sm.style.overflow='hidden';sm.style.textOverflow='ellipsis'}const rc=r.querySelector('.r');if(rc)rc.style.flex='none';if(sm){txt(sm,'<Model> • ');const em=sm.querySelector('em');if(em&&!em.classList.contains('nob')&&!em.classList.contains('na'))em.textContent='<Battery>%'}const rr=r.querySelector('.r');if(rr)txt(rr,'<Wait time>')});\nph.querySelectorAll('[data-pa=\"psrc\"]').forEach(e=>e.textContent='<Source> • <n>');\nph.querySelectorAll('[data-pa=\"pchip\"]').forEach(e=>e.textContent='<Status> • <n>');\nph.querySelectorAll('.pq-avl').forEach(e=>txt(e,'<Average time label>'));ph.querySelectorAll('.pq-avv').forEach(e=>e.textContent='<Average time>');\nconst si=ph.querySelector('#pqsearch');if(si&&si.value)si.value='<Search text>';\nph.querySelectorAll('.pq-none').forEach(e=>{if(/match/.test(e.textContent))e.textContent='No bikes match “<Search text>”.'});",
+    "after": 150
+   }
+  ],
+  "lpPhRows": [
+   {
+    "eval": "const D=document,ph=D.querySelector('#phone')||D.body,keep=true;\nconst txt=(el,t)=>{if(!el)return;for(const n of el.childNodes)if(n.nodeType===3&&n.textContent.trim()){n.textContent=t;return}};\nph.querySelectorAll('.pq-hn').forEach(e=>e.textContent='<n>');\nif(!keep)ph.querySelectorAll('.pq-ht').forEach(e=>txt(e,'<Task pool name>'));\nph.querySelectorAll('.pq-src').forEach(e=>e.textContent='<Source>');\nph.querySelectorAll('.pq-row').forEach(r=>{const b=r.querySelector('.l b');txt(b,'<Bike number>');const sm=r.querySelector('.l small');if(b)b.style.whiteSpace='nowrap';if(sm){sm.style.whiteSpace='nowrap';sm.style.overflow='hidden';sm.style.textOverflow='ellipsis'}const rc=r.querySelector('.r');if(rc)rc.style.flex='none';if(sm){txt(sm,'<Model> • ');const em=sm.querySelector('em');if(em&&!em.classList.contains('nob')&&!em.classList.contains('na'))em.textContent='<Battery>%'}const rr=r.querySelector('.r');if(rr)txt(rr,'<Wait time>')});\nph.querySelectorAll('[data-pa=\"psrc\"]').forEach(e=>e.textContent='<Source> • <n>');\nph.querySelectorAll('[data-pa=\"pchip\"]').forEach(e=>e.textContent='<Status> • <n>');\nph.querySelectorAll('.pq-avl').forEach(e=>txt(e,'<Average time label>'));ph.querySelectorAll('.pq-avv').forEach(e=>e.textContent='<Average time>');\nconst si=ph.querySelector('#pqsearch');if(si&&si.value)si.value='<Search text>';\nph.querySelectorAll('.pq-none').forEach(e=>{if(/match/.test(e.textContent))e.textContent='No bikes match “<Search text>”.'});",
+    "after": 150
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "gsi",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 6712,
+   "w": 1610,
+   "text": "Service advisor\n3 listing pages",
+   "h": 1244
+  },
+  {
+   "id": "gsa",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 5348,
+   "w": 1300,
+   "text": "Shift incharge\n1 listing page",
+   "h": 1244
+  },
+  {
+   "id": "gmc",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 3984,
+   "w": 1300,
+   "text": "Mechanic\n1 listing page",
+   "h": 1244
+  },
+  {
+   "id": "gbc",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 2620,
+   "w": 1300,
+   "text": "Captain\n2 listing pages",
+   "h": 1244
+  },
+  {
+   "id": "gA",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 220,
+   "w": 2690,
+   "text": "Every listing page\nWhat the whole set shares, whichever pool or profile it belongs to. Per-pool behaviour comes from the listing setting (8).",
+   "h": 2060
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "w": 2400,
+   "style": "h1",
+   "text": "Ops app · Listing pages"
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 0,
+   "y": 74,
+   "w": 1700,
+   "style": "body",
+   "text": "A listing page opens from a task pool on Home: the bikes waiting in that pool for this person. Every pool gets one, so the set differs by profile. Top: what every listing page shares. Below: each profile's set, Default YC, Snapshot 2. Live screens from the V3 code in deck.html, 21 Dec."
+  },
+  {
+   "id": "fan0",
+   "type": "text",
+   "x": 70,
+   "y": 310,
+   "w": 390,
+   "style": "label",
+   "text": "1",
+   "color": "#003CE6"
+  },
+  {
+   "id": "fah0",
+   "type": "text",
+   "x": 70,
+   "y": 334,
+   "w": 390,
+   "style": "h3",
+   "text": "Title bar"
+  },
+  {
+   "id": "fa1",
+   "type": "screen",
+   "x": 70,
+   "y": 420,
+   "w": 390,
+   "h": 72,
+   "name": "1 Title bar",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "pool1"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 72
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"pqsorto\"]",
+     "n": "1",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"pqsrch\"]",
+     "n": "2",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "fab0",
+   "type": "text",
+   "x": 70,
+   "y": 520,
+   "w": 390,
+   "style": "body",
+   "text": "Back · bike count · pool title · Sort · Search. The title is the task pool's name from the Workflow builder. Stays pinned while the list scrolls."
+  },
+  {
+   "id": "fan1",
+   "type": "text",
+   "x": 610,
+   "y": 310,
+   "w": 390,
+   "style": "label",
+   "text": "2",
+   "color": "#003CE6"
+  },
+  {
+   "id": "fah1",
+   "type": "text",
+   "x": 610,
+   "y": 334,
+   "w": 390,
+   "style": "h3",
+   "text": "Search"
+  },
+  {
+   "id": "fa2",
+   "type": "screen",
+   "x": 610,
+   "y": 420,
+   "w": 390,
+   "h": 400,
+   "name": "2 Search",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "qcSearch"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 400
+   },
+   "marks": [
+    {
+     "sel": "#pqsearch",
+     "n": "1",
+     "act": "input"
+    },
+    {
+     "sel": ".pq-sx",
+     "n": "2",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "fa2bl",
+   "type": "text",
+   "x": 610,
+   "y": 848,
+   "w": 390,
+   "style": "label",
+   "text": "No match"
+  },
+  {
+   "id": "fa2b",
+   "type": "screen",
+   "x": 610,
+   "y": 878,
+   "w": 390,
+   "h": 220,
+   "name": "2 Search · No match",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "qcNone"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 220
+   }
+  },
+  {
+   "id": "fab1",
+   "type": "text",
+   "x": 610,
+   "y": 1126,
+   "w": 390,
+   "style": "body",
+   "text": "Tap Search: the field opens under the title bar with the keyboard up. Bike numbers only: the number pad opens, letters can't be typed, and the list filters as you type. × clears the text and keeps the keyboard. The Search key hides the keyboard and keeps the results. Search again (or back) closes it and clears it. Shown by the listing setting (Auto: more than 10 bikes)."
+  },
+  {
+   "id": "fan2",
+   "type": "text",
+   "x": 1150,
+   "y": 310,
+   "w": 390,
+   "style": "label",
+   "text": "3",
+   "color": "#003CE6"
+  },
+  {
+   "id": "fah2",
+   "type": "text",
+   "x": 1150,
+   "y": 334,
+   "w": 390,
+   "style": "h3",
+   "text": "Sort"
+  },
+  {
+   "id": "fa3",
+   "type": "screen",
+   "x": 1150,
+   "y": 420,
+   "w": 390,
+   "h": 232,
+   "name": "3 Sort",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "qcSort"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 612,
+    "w": 390,
+    "h": 232
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"pqord\"][data-k=\"b\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "fa3bl",
+   "type": "text",
+   "x": 1150,
+   "y": 680,
+   "w": 390,
+   "style": "label",
+   "text": "Wait time picked"
+  },
+  {
+   "id": "fa3b",
+   "type": "screen",
+   "x": 1150,
+   "y": 710,
+   "w": 390,
+   "h": 232,
+   "name": "3 Sort · Wait time picked",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "qcSortW"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 612,
+    "w": 390,
+    "h": 232
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"pqord\"][data-k=\"w\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "fab2",
+   "type": "text",
+   "x": 1150,
+   "y": 970,
+   "w": 390,
+   "style": "body",
+   "text": "One row per key with a single order toggle. The lit toggle is the active sort: tap it to reverse the order. Tap the other row's toggle to sort by that key instead. The list reorders live; Reset goes back to Battery % low to high."
+  },
+  {
+   "id": "fan3",
+   "type": "text",
+   "x": 1690,
+   "y": 310,
+   "w": 390,
+   "style": "label",
+   "text": "4",
+   "color": "#003CE6"
+  },
+  {
+   "id": "fah3",
+   "type": "text",
+   "x": 1690,
+   "y": 334,
+   "w": 390,
+   "style": "h3",
+   "text": "One source"
+  },
+  {
+   "id": "fa4",
+   "type": "screen",
+   "x": 1690,
+   "y": 420,
+   "w": 390,
+   "h": 240,
+   "name": "4 One source",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "pool0"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 240
+   }
+  },
+  {
+   "id": "fab3",
+   "type": "text",
+   "x": 1690,
+   "y": 688,
+   "w": 390,
+   "style": "body",
+   "text": "When every bike came the same way, its tag moves up to the title and the rows drop it."
+  },
+  {
+   "id": "fan4",
+   "type": "text",
+   "x": 2230,
+   "y": 310,
+   "w": 390,
+   "style": "label",
+   "text": "5",
+   "color": "#003CE6"
+  },
+  {
+   "id": "fah4",
+   "type": "text",
+   "x": 2230,
+   "y": 334,
+   "w": 390,
+   "style": "h3",
+   "text": "Bike row"
+  },
+  {
+   "id": "fa5",
+   "type": "screen",
+   "x": 2230,
+   "y": 420,
+   "w": 390,
+   "h": 200,
+   "name": "5 Bike row",
+   "profile": "bc",
+   "recipe": [
+    {
+     "use": "pool0"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 140,
+    "w": 390,
+    "h": 200
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"bike\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "fab4",
+   "type": "text",
+   "x": 2230,
+   "y": 648,
+   "w": 390,
+   "style": "body",
+   "text": "Model picture · bike number + source tag · model • battery (red under 20%, “--” when the bike can't be reached, “No battery”) · time waiting in this pool. Tap opens the bike to start work."
+  },
+  {
+   "id": "fbn0",
+   "type": "text",
+   "x": 70,
+   "y": 1406,
+   "w": 390,
+   "style": "label",
+   "text": "6",
+   "color": "#003CE6"
+  },
+  {
+   "id": "fbh0",
+   "type": "text",
+   "x": 70,
+   "y": 1430,
+   "w": 390,
+   "style": "h3",
+   "text": "Filter bar"
+  },
+  {
+   "id": "fa9",
+   "type": "screen",
+   "x": 70,
+   "y": 1516,
+   "w": 390,
+   "h": 68,
+   "name": "6 Filter bar",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "pool1"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 72,
+    "w": 390,
+    "h": 68
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"psrc\"]",
+     "n": "1",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"pchip\"]",
+     "n": "2",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "fa9bl",
+   "type": "text",
+   "x": 70,
+   "y": 1612,
+   "w": 390,
+   "style": "label",
+   "text": "<Source> picked"
+  },
+  {
+   "id": "fa9b",
+   "type": "screen",
+   "x": 70,
+   "y": 1642,
+   "w": 390,
+   "h": 420,
+   "name": "6 Filter bar · <Source> picked",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "qcChip"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 420
+   }
+  },
+  {
+   "id": "fbb0",
+   "type": "text",
+   "x": 70,
+   "y": 2090,
+   "w": 390,
+   "style": "body",
+   "text": "Source chips (Swap, Plan end, Live repair, WH drop) show only when the list holds more than one source; status chips (Low battery, 0% charge, Mechanical only) follow. Tap a chip to filter, tap it again to clear. Shown by the listing setting (Auto: more than 8 bikes). Scrolls sideways."
+  },
+  {
+   "id": "fbn1",
+   "type": "text",
+   "x": 610,
+   "y": 1406,
+   "w": 390,
+   "style": "label",
+   "text": "7",
+   "color": "#003CE6"
+  },
+  {
+   "id": "fbh1",
+   "type": "text",
+   "x": 610,
+   "y": 1430,
+   "w": 390,
+   "style": "h3",
+   "text": "Footer · scan button"
+  },
+  {
+   "id": "fa6l",
+   "type": "text",
+   "x": 610,
+   "y": 1516,
+   "w": 390,
+   "style": "label",
+   "text": "Folded"
+  },
+  {
+   "id": "fa6",
+   "type": "screen",
+   "x": 610,
+   "y": 1546,
+   "w": 390,
+   "h": 154,
+   "name": "7 Footer · scan button · Folded",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "pool1"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 690,
+    "w": 390,
+    "h": 154
+   },
+   "marks": [
+    {
+     "sel": ".pq-fab",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "fa6bl",
+   "type": "text",
+   "x": 610,
+   "y": 1728,
+   "w": 390,
+   "style": "label",
+   "text": "Open at the end of the list"
+  },
+  {
+   "id": "fa6b",
+   "type": "screen",
+   "x": 610,
+   "y": 1758,
+   "w": 390,
+   "h": 244,
+   "name": "7 Footer · scan button · Open at the end of the list",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "qcEnd"
+    },
+    {
+     "use": "lpPh"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 600,
+    "w": 390,
+    "h": 244
+   }
+  },
+  {
+   "id": "fbb1",
+   "type": "text",
+   "x": 610,
+   "y": 2030,
+   "w": 390,
+   "style": "body",
+   "text": "Folded: one line with the pool's average time. Long list: it opens into a metric card (label, big number, Performance ›) when you reach the end, and folds once you scroll back up about 96px. Short list: swipe up opens it, swipe down folds it. The scan button rides up with it; it is disabled while another task is ongoing."
+  },
+  {
+   "id": "fsn",
+   "type": "text",
+   "x": 1150,
+   "y": 1406,
+   "w": 390,
+   "style": "label",
+   "text": "8",
+   "color": "#003CE6"
+  },
+  {
+   "id": "fsh",
+   "type": "text",
+   "x": 1150,
+   "y": 1430,
+   "w": 1000,
+   "style": "h3",
+   "text": "Listing setting · per task pool"
+  },
+  {
+   "id": "fsb",
+   "type": "text",
+   "x": 1150,
+   "y": 1476,
+   "w": 1000,
+   "style": "body",
+   "text": "Workflow builder → the search picker beside each pool title (YC flows too). The phone follows it on every listing page of that pool. “Filters” covers the filter bar and the Sort button. Snapshot 2 only; Snapshot 1 keeps Auto."
+  },
+  {
+   "id": "fso0",
+   "type": "node",
+   "shape": "step",
+   "x": 1150,
+   "y": 1556,
+   "w": 300,
+   "text": "Auto\nSearch over 10 bikes · filter bar + Sort over 8 (default)"
+  },
+  {
+   "id": "fso1",
+   "type": "node",
+   "shape": "step",
+   "x": 1490,
+   "y": 1556,
+   "w": 300,
+   "text": "Search and filters\nAlways all three"
+  },
+  {
+   "id": "fso2",
+   "type": "node",
+   "shape": "step",
+   "x": 1830,
+   "y": 1556,
+   "w": 300,
+   "text": "Search only\nSearch, no filter bar or Sort"
+  },
+  {
+   "id": "fso3",
+   "type": "node",
+   "shape": "step",
+   "x": 1150,
+   "y": 1706,
+   "w": 300,
+   "text": "Filters only\nFilter bar + Sort, no Search"
+  },
+  {
+   "id": "fso4",
+   "type": "node",
+   "shape": "step",
+   "x": 1490,
+   "y": 1706,
+   "w": 300,
+   "text": "Neither\nNone of them"
+  },
+  {
+   "id": "pbh",
+   "type": "text",
+   "x": 0,
+   "y": 2440,
+   "w": 1800,
+   "style": "h2",
+   "text": "Listing pages by profile"
+  },
+  {
+   "id": "pbb",
+   "type": "text",
+   "x": 0,
+   "y": 2510,
+   "w": 1700,
+   "style": "body",
+   "text": "One listing page per task pool the profile owns. Title = pool name, the count = bikes waiting. Default YC; a YC with its own flow can differ."
+  },
+  {
+   "id": "pbc0t",
+   "type": "text",
+   "x": 70,
+   "y": 2770,
+   "w": 390,
+   "style": "h3",
+   "text": "Assessment"
+  },
+  {
+   "id": "pbc0c",
+   "type": "text",
+   "x": 70,
+   "y": 2806,
+   "w": 390,
+   "style": "label",
+   "text": "12 bikes · listing setting: Auto"
+  },
+  {
+   "id": "pbc0",
+   "type": "screen",
+   "x": 70,
+   "y": 2850,
+   "w": 390,
+   "h": 844,
+   "name": "Assessment · Captain",
+   "profile": "bc",
+   "recipe": [
+    {
+     "use": "pool0"
+    },
+    {
+     "use": "lpPhRows"
+    }
+   ]
+  },
+  {
+   "id": "pbc0n",
+   "type": "text",
+   "x": 70,
+   "y": 3718,
+   "w": 390,
+   "style": "body",
+   "text": "Search · filter bar: Plan end, Swap, Low battery · Sort"
+  },
+  {
+   "id": "pbc1t",
+   "type": "text",
+   "x": 610,
+   "y": 2770,
+   "w": 390,
+   "style": "h3",
+   "text": "Deploy"
+  },
+  {
+   "id": "pbc1c",
+   "type": "text",
+   "x": 610,
+   "y": 2806,
+   "w": 390,
+   "style": "label",
+   "text": "8 bikes · listing setting: Auto"
+  },
+  {
+   "id": "pbc1",
+   "type": "screen",
+   "x": 610,
+   "y": 2850,
+   "w": 390,
+   "h": 844,
+   "name": "Deploy · Captain",
+   "profile": "bc",
+   "recipe": [
+    {
+     "use": "pool1"
+    },
+    {
+     "use": "lpPhRows"
+    }
+   ]
+  },
+  {
+   "id": "pbc1n",
+   "type": "text",
+   "x": 610,
+   "y": 3718,
+   "w": 390,
+   "style": "body",
+   "text": "8 bikes: no search, filter bar or Sort (Auto)"
+  },
+  {
+   "id": "pmc0t",
+   "type": "text",
+   "x": 70,
+   "y": 4134,
+   "w": 390,
+   "style": "h3",
+   "text": "Repair"
+  },
+  {
+   "id": "pmc0c",
+   "type": "text",
+   "x": 70,
+   "y": 4170,
+   "w": 390,
+   "style": "label",
+   "text": "5 bikes · listing setting: Auto"
+  },
+  {
+   "id": "pmc0",
+   "type": "screen",
+   "x": 70,
+   "y": 4214,
+   "w": 390,
+   "h": 844,
+   "name": "Repair · Mechanic",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "pool0"
+    },
+    {
+     "use": "lpPhRows"
+    }
+   ]
+  },
+  {
+   "id": "pmc0n",
+   "type": "text",
+   "x": 70,
+   "y": 5082,
+   "w": 390,
+   "style": "body",
+   "text": "5 bikes: no search, filter bar or Sort (Auto)"
+  },
+  {
+   "id": "psa0t",
+   "type": "text",
+   "x": 70,
+   "y": 5498,
+   "w": 390,
+   "style": "h3",
+   "text": "Allocation"
+  },
+  {
+   "id": "psa0c",
+   "type": "text",
+   "x": 70,
+   "y": 5534,
+   "w": 390,
+   "style": "label",
+   "text": "19 bikes · listing setting: Auto"
+  },
+  {
+   "id": "psa0",
+   "type": "screen",
+   "x": 70,
+   "y": 5578,
+   "w": 390,
+   "h": 844,
+   "name": "Allocation · Shift incharge",
+   "profile": "sa",
+   "recipe": [
+    {
+     "use": "pool0"
+    },
+    {
+     "use": "lpPhRows"
+    }
+   ]
+  },
+  {
+   "id": "psa0n",
+   "type": "text",
+   "x": 70,
+   "y": 6446,
+   "w": 390,
+   "style": "body",
+   "text": "Its own layout: bikes matched to mechanics. The listing features above don't apply"
+  },
+  {
+   "id": "psi0t",
+   "type": "text",
+   "x": 70,
+   "y": 6862,
+   "w": 390,
+   "style": "h3",
+   "text": "Assessment & fault marking"
+  },
+  {
+   "id": "psi0c",
+   "type": "text",
+   "x": 70,
+   "y": 6898,
+   "w": 390,
+   "style": "label",
+   "text": "18 bikes · listing setting: Auto"
+  },
+  {
+   "id": "psi0",
+   "type": "screen",
+   "x": 70,
+   "y": 6942,
+   "w": 390,
+   "h": 844,
+   "name": "Assessment & fault marking · Service advisor",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "pool0"
+    },
+    {
+     "use": "lpPhRows"
+    }
+   ]
+  },
+  {
+   "id": "psi0n",
+   "type": "text",
+   "x": 70,
+   "y": 7810,
+   "w": 390,
+   "style": "body",
+   "text": "Search · Sort · one source (WH drop) in the title · 0% charge, Low battery chips"
+  },
+  {
+   "id": "psi1t",
+   "type": "text",
+   "x": 610,
+   "y": 6862,
+   "w": 390,
+   "style": "h3",
+   "text": "QC"
+  },
+  {
+   "id": "psi1c",
+   "type": "text",
+   "x": 610,
+   "y": 6898,
+   "w": 390,
+   "style": "label",
+   "text": "20 bikes · listing setting: Auto"
+  },
+  {
+   "id": "psi1",
+   "type": "screen",
+   "x": 610,
+   "y": 6942,
+   "w": 390,
+   "h": 844,
+   "name": "QC · Service advisor",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "pool1"
+    },
+    {
+     "use": "lpPhRows"
+    }
+   ]
+  },
+  {
+   "id": "psi1n",
+   "type": "text",
+   "x": 610,
+   "y": 7810,
+   "w": 390,
+   "style": "body",
+   "text": "Search · Sort · four source chips + status chip"
+  },
+  {
+   "id": "psi2t",
+   "type": "text",
+   "x": 1150,
+   "y": 6862,
+   "w": 390,
+   "style": "h3",
+   "text": "Fault marking"
+  },
+  {
+   "id": "psi2c",
+   "type": "text",
+   "x": 1150,
+   "y": 6898,
+   "w": 390,
+   "style": "label",
+   "text": "20 bikes · listing setting: Auto"
+  },
+  {
+   "id": "psi2",
+   "type": "screen",
+   "x": 1150,
+   "y": 6942,
+   "w": 390,
+   "h": 844,
+   "name": "Fault marking · Service advisor",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "pool2"
+    },
+    {
+     "use": "lpPhRows"
+    }
+   ]
+  },
+  {
+   "id": "psi2n",
+   "type": "text",
+   "x": 1150,
+   "y": 7810,
+   "w": 390,
+   "style": "body",
+   "text": "Search · Sort · four source chips + status chip"
+  }
+ ]
+}

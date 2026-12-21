@@ -1066,6 +1066,15 @@ main{max-width:1360px;margin:0 auto;padding-top:28px}
 .yc-locked .tcard,.yc-locked [data-chip]{pointer-events:none}
 .yc-locked .tcard{cursor:default}
 
+.glist{display:none}/* 21 Dec (Snapshot 2): per pool, how its listing page shows search and the filter bar */
+html.rel2 .glist{display:inline-flex;align-items:center;gap:5px;flex:none;height:26px;padding:0 6px 0 8px;border-radius:99px;border:1px solid var(--t-slot-line,rgba(255,255,255,.18));color:var(--t-muted,#A9AEC8);font:600 11.5px var(--font-body);cursor:pointer;position:relative}
+html.rel2 .glist:hover,html.rel2 .glist:focus-within{color:var(--t-text,#fff);border-color:var(--proj,#7B6CFF)}
+html.rel2 .glist.set{color:var(--t-text,#fff);border-color:var(--proj,#7B6CFF);background:color-mix(in srgb,var(--proj,#7B6CFF) 18%,transparent)}
+.glist svg{width:13px;height:13px;flex:none}
+.glist select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font:inherit}/* the native picker sits invisibly over the pill */
+.glist .glv{padding-right:11px;white-space:nowrap}.glist .glv:empty{padding-right:9px}
+.glist::after{content:"";position:absolute;right:8px;top:50%;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.glist select option{color:#222;background:#fff}
 .gnext{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--t-muted,var(--muted));font-weight:600}
 .gnext .sel{width:100%;max-width:100%;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600}
 
@@ -1235,6 +1244,15 @@ html.mirror .ck-stk{top:0!important}
 @keyframes obPan{0%{background-size:115% auto;background-position:30% 72%}30%{background-size:135% auto;background-position:52% 58%}55%{background-size:190% auto;background-position:66% 47%}80%{background-size:285% auto;background-position:73% 43%}90%{background-size:300% auto;background-position:74% 42%}100%{background-size:300% auto;background-position:73.5% 42.5%}}
 .ob-stage .sc-cam .sc-cr i{transition:border-color .25s}.ob-stage .sc-cam.ob-lock .sc-cr i{border-color:#1DB954}.ob-stage .sc-cam.ob-go .sc-pl{opacity:0}
 :is(#phone,#ckinline) .sc-w{position:relative;display:block}
+.sc-torch{position:absolute;top:22px;right:22px;z-index:4;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sc-torch svg{width:22px;height:22px}
+.sc-torch[aria-pressed="true"]{background:#FFD54A;color:#222}
+.sc-w:has(>[disabled]) .sc-torch{display:none}
+.sc-w.torch-on>.sc-cam:not(.live),.sc-w.torch-on>.bs-vf{filter:brightness(1.55) saturate(.9)}
+/* 21 Dec (Snapshot 2): scanner viewports 60px taller */
+html.rel2 .sc-cam:not(.ob-stage .sc-cam){height:252px}
+html.rel2 :is(#phone,#ckinline) .bk-sb .bk-cam{height:252px}
+html.rel2 .bs-vf{height:300px}
 :is(#phone,#ckinline) .sc-w>.sc-cam,:is(#phone,#ckinline) .sc-w>.bs-vf{margin:0!important}:is(#phone,#ckinline) .sc-w:has(>[disabled]) .sc-man{display:none}
 /* 14 Dec: every scanner takes typed codes: a translucent field over the viewport; tap = focus + keyboard, Enter or the arrow = same as a scan */
 :is(#phone,#ckinline) .sc-man{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;height:44px;margin:0;padding:0 6px 0 14px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-sizing:border-box;transition:background .18s,border-color .18s;cursor:text}
@@ -1366,7 +1384,17 @@ html.mirror .ck-stk{top:0!important}
 :is(#phone,#ckinline) .rq-btn.sent svg{width:16px;height:16px;flex:0 0 16px}
 
 .rq-sr{padding:8px 16px;border-bottom:1px solid #e8e8e8;background:#fff}
-.pq-sr{border-bottom:0;padding:4px 16px 10px}.pq-ib.on{background:#eef1ff;border-radius:50%}
+.pq-sr{border-bottom:0;padding:4px 16px 10px;position:relative}
+.pq-sr .pq-sx{position:absolute;right:24px;top:50%;margin-top:-3px;transform:translateY(-50%);width:32px;height:32px;border:0;background:none;padding:6px;display:flex;align-items:center;justify-content:center;cursor:pointer}.pq-sr .pq-sx svg{width:20px;height:20px}
+.pq-sr:has(.pq-sx) input{padding-right:44px}
+.pq-sr input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.pq-bar .pq-sortb{flex:none}.pq-bar .pq-sortb.on{background:#eef1ff;border-radius:50%}
+.pq-sb2{padding:8px 24px 28px;display:flex;flex-direction:column}
+.pq-orow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;border-bottom:1px solid #e8e8e8}.pq-orow:last-child{border-bottom:0}
+.pq-ol{font:500 16px/24px var(--font-body);color:#222}
+.pq-ord{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 12px;border-radius:100px;border:1px solid #e8e8e8;background:#fff;font:500 16px/20px var(--font-body);color:#222;cursor:pointer;white-space:nowrap}/* design-system Chip: same element as the APK */
+.pq-ord svg{width:24px;height:24px;flex:none}
+.pq-ord.on{background:#f7f7f7;border:1.5px solid #222;padding:0 15.5px 0 11.5px}.pq-ib.on{background:#eef1ff;border-radius:50%}
 .rq-sr input{width:100%;box-sizing:border-box;height:44px;border-radius:12px;border:1px solid #d5d8e2;background:#f7f7f7;padding:0 14px;font:500 15px var(--font-body);color:#222;outline:none}
 .rq-ph{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.rq-ph .fr-th{width:56px;height:56px}.rq-ph .fr-bd{width:20px;height:20px}
 .rq-ph b{display:block;font:500 16px/24px var(--font-body);color:#222}.rq-ph small{display:block;font:500 14px/20px var(--font-body);color:#919191}
@@ -1655,6 +1683,33 @@ video.cam-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-
 .hm-main .hm-stk i{width:44px;height:44px;margin-left:-14px}.hm-main .hm-stk i:first-child{margin-left:0}.hm-main .hm-stk img{width:36px;height:36px}.hm-main .hm-stk i.more{border-color:#f7f7f7}
 .hm-main .hm-card b{margin:0;font:500 16px/20px var(--font-body);color:#222}
 .hm-main .hm-card small{margin-top:8px;font:500 14px/16px var(--font-body);color:#717171}
+.hm-wb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:48px;margin:24px 0 24px;padding:0 12px 0 16px;box-sizing:border-box;border:0;border-radius:12px;background:#f7f7f7;font:500 16px/20px var(--font-body);color:#222;cursor:pointer;text-align:left;flex:none}
+.hm-wb svg{width:20px;height:20px;color:#717171;flex:none}
+.wb-empty{flex:1 0 auto;min-height:772px;background:#fff}
+.hm-main .hm-on.off{background:#E8E8E8;color:#717171}
+.hm-off .hm-grid{opacity:.45;filter:grayscale(1)}/* off duty: My Tasks greyed; a tap explains why */
+.hm-wb:disabled{opacity:.45;cursor:default}
+.av-scr{display:flex;flex-direction:column;min-height:812px;background:#fff;font-family:var(--font-body)}
+.av-bar{display:flex;align-items:center;gap:16px;height:52px;padding:0 12px;background:#EFEFEF}
+.av-bk{width:40px;height:40px;border:0;background:none;color:#555;display:grid;place-items:center;cursor:pointer}.av-bk svg{width:26px;height:26px}
+.av-bar b{font:500 19px/24px var(--font-body);color:#555}
+.av-tl{display:flex;gap:18px;padding:12px 24px 0 28px}
+.av-dot{position:relative;flex:none;width:26px;height:26px;margin-top:28px;border:2.5px solid #30CDFD;border-radius:50%;box-sizing:border-box}
+.av-dot::before{content:"";position:absolute;left:50%;bottom:100%;width:2.5px;height:28px;margin-left:-1.25px;background:#30CDFD}
+.av-dot.on{background:#30CDFD}
+.av-tx{min-width:0;padding-top:28px}
+.av-h{margin:0;font:500 19px/24px var(--font-body);color:#222}
+.av-st{margin:4px 0 0;font:500 13px/16px var(--font-body);color:#0E8A6A}
+.av-kv{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.av-row{display:flex;align-items:center;gap:6px;font:500 14px/18px var(--font-body);color:#222}
+.av-dd{position:relative;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 10px;border:1px solid #D9D9D9;border-radius:6px;background:#fff;font:600 14px/18px var(--font-body);color:#222;cursor:pointer}
+.av-dd svg{width:18px;height:18px;color:#717171}
+.av-dd select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.av-ft{margin-top:auto;padding:0 16px 20px}
+.av-go{width:100%;height:48px;border:0;border-radius:2px;background:#30CDFD;color:#fff!important;font:600 20px/24px var(--font-body);cursor:pointer}
+.av-go.end{background:#fff;color:#222!important;border:1.5px solid #222}
+.av-tw{display:flex;align-items:center;gap:10px;margin:28px 4px 0;font:500 15px/20px var(--font-body);color:#717171}.av-tw svg{width:22px;height:22px;color:#555}.av-tw b{color:#222;margin-left:6px}
+html.rel2 .hm-main{flex:1 0 auto;min-height:calc(100% - 84px)}/* 21 Dec (Snapshot 2): no shortcuts below, so Home fills down to the tab bar: My Tasks and the Workbench row sit at the bottom */
 .hm-hrow{margin:36px 24px 0;align-items:baseline}.hm-hrow .hm-h{margin:0}.hm-hrow>span{font:500 16px/20px var(--font-body);color:#717171}
 .hm-short{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 16px;padding:16px 24px 32px}
 .hm-short span{width:auto;gap:8px;font:500 12px/16px var(--font-body);color:#717171}
@@ -3295,7 +3350,7 @@ function tableHTML(wf,scope){
   var lane=scope==='builder'?ibColHTML(wf):'';
   S._df=(scope==='yc')?diffWf(wf):null;var sn=0,lastWork=-1;wf.groups.forEach(function(g,i){if(!g.demand)lastWork=i});wf.groups.forEach(function(g,i){var lbl=g.demand?'D':String(++sn);
     lane+='<div class="gap" data-drop="gap" data-idx="'+i+'" aria-hidden="true"></div>';/* pools are joined by drawn lines now, not arrow glyphs */
-    lane+='<div class="group'+(g.demand?' demand':'')+(S.diffOn&&S._df&&S._df.groups[g.id]?' df-chips':'')+'" data-drop="group" data-gid="'+g.id+'"'+((g.dx||g.dy)?' style="left:'+(g.dx||0)+'px;top:'+(g.dy||0)+'px"':'')+'><div class="ghead">'+(scope==='builder'?'<button type="button" class="gdrag" data-gdrag="'+g.id+'" title="Hold and drag to move this pool" aria-label="Move this pool"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></button>':'')+'<input class="gtitle" data-act="gtitle" data-gid="'+g.id+'" value="'+esc(g.title)+'" placeholder="Name this group" aria-label="Group name" maxlength="40">'+'</div>'+
+    lane+='<div class="group'+(g.demand?' demand':'')+(S.diffOn&&S._df&&S._df.groups[g.id]?' df-chips':'')+'" data-drop="group" data-gid="'+g.id+'"'+((g.dx||g.dy)?' style="left:'+(g.dx||0)+'px;top:'+(g.dy||0)+'px"':'')+'><div class="ghead">'+(scope==='builder'?'<button type="button" class="gdrag" data-gdrag="'+g.id+'" title="Hold and drag to move this pool" aria-label="Move this pool"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></button>':'')+'<input class="gtitle" data-act="gtitle" data-gid="'+g.id+'" value="'+esc(g.title)+'" placeholder="Name this group" aria-label="Group name" maxlength="40">'+glistHTML(g,scope)+'</div>'+
       '<div class="stack" style="--n:'+g.cards.length+';--h:'+(CARDH+stackTop(g,g.cards.length-1))+'px;--nsg:'+stageOf(g,g.cards.length-1)+'">'+g.cards.map(function(c,ci){return tcardHTML(c,g,lbl,ci,scope)}).join('')+g.cards.map(function(c,ci){return (ci>0&&c.brk&&!g.demand)?'<div class="stg" style="top:'+(stackTop(g,ci)-24)+'px;--sg:'+stageOf(g,ci)+'"><span>Then</span></div>':''}).join('')+(scope==='builder'&&!g.demand?'<span class="gport" data-gport="'+g.id+'" title="Drag onto another pool to connect it. Choose all bikes or a condition. Let go on empty canvas to end the flow here"></span>':'')+'</div>'+dockHTML(g)+(i===lastWork&&scope!=='builder'?nextFlowHTML(wf,scope):'')+'</div>';
   });
   lane+='<div class="gap'+(wf.groups.length?' last':'')+'" data-drop="gap" data-idx="'+wf.groups.length+'" aria-hidden="true"></div>';
@@ -3663,10 +3718,12 @@ document.addEventListener('change',function(e){
   else if(a==='yspick'){ycPick(el.dataset.k,el.value)}
   else if(a==='rtset'){var rg=el.dataset.gid,rr=el.dataset.rid,rf=el.dataset.f,rv=el.value;edit(scope,function(wf){var g=wf.groups.filter(function(x){return x.id===rg})[0];if(g&&rf==='next'){g.next=rv;return}var r=g&&(g.routes||[]).filter(function(q){return q.id===rr})[0];if(!r)return;if(rf!=='to'&&rf!=='mode'&&rv)delete r.pending;if(rf!=='to'&&rf!=='mode'&&!rv&&+rf.slice(1)===0&&(r.when||[]).length<=1)delete r.pending;if(rf==='to')r.to=rv;else if(rf==='mode')r.mode=rv==='any'?'any':'all';else{var w=(r.when||[]).slice(),ix=+rf.slice(1);if(rv)w[ix]=rv;else w.splice(ix,1);r.when=w.filter(Boolean);if(r.when.length<2)delete r.mode}})}
   else if(a==='wfnext'){var nv=el.value;edit(scope,function(wf){if(nv)wf.next=nv;else delete wf.next})}
+  else if(a==='glist'){var lg=el.dataset.gid,lv=el.value;edit(scope,function(wf){wf.groups.forEach(function(g){if(g.id===lg){if(lv)g.list=lv;else delete g.list}})})}
   else if(a==='gtitle'){var gid=el.dataset.gid,t=el.value.trim();edit(scope,function(wf){wf.groups.forEach(function(g){if(g.id===gid)g.title=t})})}
   else if(a==='wfname'){S.draft.name=el.value.trim()||'Untitled draft';render()}
   else if(a==='knobsel'){var kc2=findCard(curWf(scope),S.sel.cid);if(kc2){var kk2=MOD[kc2.c.module].knobs.filter(function(q){return q.id===el.dataset.k})[0];setPend(kc2.c,kk2,el.value);render()}}
   else if(a==='gsel'){var g2=el.dataset.g;S.gc[g2][el.dataset.k]=el.value;if(P&&P.inline&&P.cards[0].module===g2)P.cards[0].knobs[el.dataset.k]=el.value;render()}
+  else if(a==='availrole'){var avs=P.scope,on=P.onDuty,at=P.dutyAt,atl=P.dutyAtL;playProfile(el.value,null,avs);if(P){P.scr='avail';P.onDuty=on;P.dutyAt=at;P.dutyAtL=atl;phoneRender()}}
   else if(a==='relsel'){setRel(el.value)}
   else if(a==='pksel'){var pc2=pFind(el.dataset.cid);if(pc2){pc2.knobs=pc2.knobs||{};pc2.knobs[el.dataset.k]=el.value;phoneRender()}}
   else if(a==='gpsel'){P.cards[0].knobs[el.dataset.k]=el.value;phoneRender()}
@@ -3935,6 +3992,26 @@ function perfScreen(){var per=P.perfP||'day',shut=P.perfShut||{},ord=P.pools.map
         if(r.day>0)return '';/* earlier days: one summary row each, not every bike */
         return dv+'<div class="dn-log"'+(r.real?' data-pa="donejob" data-no="'+r.no+'" role="button" tabindex="0"':'')+'><span class="dn-when"><b>'+esc(r.at)+'</b><small>'+(r.mins?'in '+r.mins+(r.mins===1?' min':' mins'):'in under a minute')+'</small></span><span class="dn-bike"><b>'+r.no+'</b><small>'+r.m+'</small></span></div>'}).join('')+'</div>':'<p class="pq-none">Nothing done '+(per==='day'?'yet today':per==='week'?'this week':'this month')+'.</p>'):'')+'</section>'}).join('');
   return '<div class="pq-stkw">'+sbHTML()+'</div><div class="pq-stk">'+bar+'</div>'+stats+'<div class="pq-rows pf-rows">'+body+'</div>'+hmTabs('perf')}
+var WB_CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* 21 Dec (Snapshot 2): Workbench page: header with back + title, nothing else yet */
+function wbScreen(){return '<div class="pq-stkw">'+sbHTML()+'</div><div class="pq-stk"><div class="pq-bar"><button type="button" class="pq-ib" data-pa="wbback" aria-label="Back">'+PQI.back+'</button><b>Workbench</b><span class="pq-ib" aria-hidden="true"></span></div></div><div class="wb-empty"></div>'}
+/* 21 Dec (Snapshot 2): Availability (Figma: Yuzen Profiles · Start My Day). Opened from the Home duty card. Start puts the person On Duty. */
+var AV_ALARM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 9.5V13l2.5 1.5M4.5 6.5l3-2.5M19.5 6.5l-3-2.5M7 20l-1.5 1.5M17 20l1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function avDur(ms){var m=Math.floor(ms/60000);return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'}
+function availScreen(){var on=!!P.onDuty,ops=document.documentElement.classList.contains('ops');
+  var where=(ops&&window.OPS_SEL&&window.OPS_SEL.yc&&window.OPS_SEL.yc!=='def'&&typeof ycName==='function')?ycName(window.OPS_SEL.yc):'HSR sec 6 Warehouse, ORR';
+  var pids=Object.keys(PROF).filter(function(k){return PROF[k]&&PROF[k].n});
+  var cur=pids.filter(function(k){return PROF[k].n===P.role})[0]||'';
+  var role=ops?'<button type="button" class="av-dd" data-pa="availpick" aria-label="Change profile">'+esc(P.role)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+    :'<label class="av-dd"><select data-act="availrole" aria-label="Profile">'+pids.map(function(k){return '<option value="'+k+'"'+(k===cur?' selected':'')+'>'+esc(PROF[k].n)+'</option>'}).join('')+(cur?'':'<option selected>'+esc(P.role)+'</option>')+'</select><span>'+esc(P.role)+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></label>';
+  return sbHTML()+'<div class="av-scr"><div class="av-bar"><button type="button" class="av-bk" data-pa="availback" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Availability</b></div>'+
+    '<div class="av-tl"><span class="av-dot'+(on?' on':'')+'" aria-hidden="true"></span><div class="av-tx"><p class="av-h">Start My Day</p>'+(on?'<p class="av-st">Started at '+esc(P.dutyAtL||'')+'</p>':'')+
+    '<div class="av-kv"><span class="av-row">Role: '+role+'</span><span class="av-row">Shift : Morning (9am - 6pm)</span><span class="av-row">Place of work: '+esc(where)+'</span></div></div></div>'+
+    '<div class="av-ft"><button type="button" class="av-go'+(on?' end':'')+'" data-pa="'+(on?'availend':'availstart')+'">'+(on?'End':'Start')+'</button>'+
+    '<p class="av-tw">'+AV_ALARM+'<span>Total Working Hours'+(on?' <b data-avt="'+P.dutyAt+'">'+avDur(Date.now()-P.dutyAt)+'</b>':'')+'</span></p></div></div>'}
+setInterval(function(){[].forEach.call(document.querySelectorAll('[data-avt]'),function(e){e.textContent=avDur(Date.now()-(+e.dataset.avt))})},30000);
+function avOffDlg(){return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg" role="alertdialog" aria-modal="true" aria-labelledby="avot"><p class="ov-dt" id="avot">Start your day first</p><p class="ov-db">You are off duty. Start your day to see and work on the tasks allocated to you.</p><div class="ov-da"><button type="button" class="ov-p" data-pa="avgo">Start my day</button><button type="button" class="ov-s" data-pa="ovdlgx">Okay</button></div></section>'}
+function avBusyDlg(){var no=P.ongoing&&P.ongoing.no;return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg" role="alertdialog" aria-modal="true" aria-labelledby="avbt"><p class="ov-dt" id="avbt">1 task running in background</p><p class="ov-db">'+(no?'The task on '+esc(no)+' is still open. ':'')+'Finish or end it before you go off duty.</p><div class="ov-da"><button type="button" class="ov-p" data-pa="ovdlgx">Okay</button></div></section>'}
 function homeScreen(){
   var cards=P.pools.map(function(pl,i){return '<button type="button" class="hm-card" data-pa="pool" data-i="'+i+'">'+hmStack(pl)+'<b>'+hmCount(pl)+'</b><small>'+esc(pl.title)+'</small></button>'});
   if(alldOn())cards.push(alldCard());
@@ -3942,10 +4019,11 @@ function homeScreen(){
   var pools=cards.join('');
   var sc=[['YCS Swapping',PQI.spare],['MRE verification',PQI.bike],['Bike Unlock',PQI.cmd],['Bike deployment',HM_IC.lane],['MRE Verification',HM_IC.walk],['Deploy battery on Bike',HM_IC.moped]];
   /* the main section fills the screen with My Tasks sitting at its bottom; the first row of shortcuts peeks above the tabs, the rest scroll */
-  return sbHTML()+'<div class="hm-main"><div class="hm-shift" data-pa="appvdlg"><span class="hm-ico">'+HM_IC.pace+'</span><span>'+esc(P.role)+'</span><span class="hm-on">On Duty</span></div>'+
-   '<section class="hm-tasks"><h4 class="hm-h">My Tasks</h4>'+(pools?'<div class="hm-grid">'+pools+'</div>':'<p class="hm-empty">No task pool is assigned to this profile yet.</p>')+'</section></div>'+
+  return sbHTML()+'<div class="hm-main"><div class="hm-shift" data-pa="'+(REL>1?'avail':'appvdlg')+'"><span class="hm-ico">'+HM_IC.pace+'</span><span>'+esc(P.role)+'</span><span class="hm-on'+(REL>1&&!P.onDuty?' off':'')+'">'+(REL>1&&!P.onDuty?'Off Duty':'On Duty')+'</span></div>'+/* 21 Dec (Snapshot 2): starts Off Duty; the card opens Availability */
+   '<section class="hm-tasks'+(REL>1&&!P.onDuty?' hm-off':'')+'"><h4 class="hm-h">My Tasks</h4>'+(pools?'<div class="hm-grid">'+pools+'</div>':'<p class="hm-empty">No task pool is assigned to this profile yet.</p>')+'</section>'+
+   (REL>1?'<button type="button" class="hm-wb" data-pa="wb"'+(P.onDuty?'':' disabled aria-disabled="true" title="Start your day to use the Workbench"')+'><span>Workbench</span>'+WB_CHEV+'</button></div>':'</div>'+/* 21 Dec (Snapshot 2): the shortcuts section is gone; one Workbench row opens the full Workbench */
    '<div class="hm-hrow"><h4 class="hm-h">Workbench shortcuts</h4><span>View all</span></div>'+
-   '<div class="hm-short">'+sc.map(function(x){return '<span><i>'+x[1]+'</i>'+esc(x[0])+'</span>'}).join('')+'</div>'+
+   '<div class="hm-short">'+sc.map(function(x){return '<span><i>'+x[1]+'</i>'+esc(x[0])+'</span>'}).join('')+'</div>')+
    hmTabs('home');
 }
 
@@ -4015,6 +4093,13 @@ function bkSheet(){if(APPV!==3||!P||!P.bk)return '';var b=P.bk,pl=P.pools&&P.poo
   document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
   document.addEventListener('keydown',function(e){var tr=e.target.closest&&e.target.closest(':is(#phone,#ckinline) .sl-tr');if(tr&&!tr.classList.contains('off')&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight')){e.preventDefault();scFireRoot('bike',{no:tr.dataset.no,go:'1'})}})})();
 function pqSortSheet(){if(!P||!P.psheet)return '';var cur=P.psort||'b-asc',isDef=cur==='b-asc';
+  if(APPV===3&&REL>1){/* 21 Dec (Snapshot 2): one row per sort key: heading + one order toggle. The lit toggle is the active sort; tap it to flip the order, tap the other row's toggle to sort by that instead */
+    var dir=P.pdir||{b:'asc',w:'desc'},LB={'b-asc':'Low to high','b-desc':'High to low','w-desc':'Longest first','w-asc':'Shortest first'};
+    var row=function(k,t){var on=cur[0]===k,v=on?cur:k+'-'+dir[k],up=/asc$/.test(v)===(k==='b');
+      return '<div class="pq-orow"><span class="pq-ol">'+t+'</span><button type="button" class="pq-ord'+(on?' on':'')+'" data-pa="pqord" data-k="'+k+'" aria-pressed="'+on+'" aria-label="'+t+': '+LB[v]+(on?', tap to reverse':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19V6M5 9l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="'+(/asc$/.test(v)?1:.3)+'"/><path d="M16 5v13M13 15l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="'+(/asc$/.test(v)?.3:1)+'"/></svg><span>'+LB[v]+'</span></button></div>'};
+    return '<div class="px-bd" data-pa="pqsortx"></div><div class="ck-sheet px-fs af pq-ssh" data-dx="pqsortx" role="dialog" aria-label="Sort bikes"><span class="px-grab" aria-hidden="true"></span>'+
+      '<div class="pq-sh"><p class="pq-sh-t">Sort by</p><button type="button" class="pq-rst" data-pa="pqsort" data-v="b-asc"'+(isDef?' disabled':'')+'>Reset<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.05-4.95M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'+
+      '<div class="pq-sb pq-sb2">'+row('b','Battery %')+row('w','Wait time')+'</div></div>'}
   var grp=function(t,opts){return '<p class="pq-sg">'+t+'</p><div class="af-chips">'+opts.map(function(o){return '<button type="button" class="af-chip'+(cur===o[0]?' on':'')+'" data-pa="pqsort" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'};
   return '<div class="px-bd" data-pa="pqsortx"></div><div class="ck-sheet px-fs af pq-ssh" data-dx="pqsortx" role="dialog" aria-label="Sort bikes"><span class="px-grab" aria-hidden="true"></span>'+
     '<div class="pq-sh"><p class="pq-sh-t">Sort by</p><button type="button" class="pq-rst" data-pa="pqsort" data-v="b-asc"'+(isDef?' disabled':'')+'>Reset<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.05-4.95M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'+
@@ -4040,10 +4125,20 @@ function bkSrcOngoing(){var r=P.ongoing;if(!r||!P.pools||P.pool<0)return '';try{
 function poolList(){return poolList0()+pqSortSheet()+bkSheet()+bsSheet()}
 /* 15 Dec: one rule for every listing page: the search icon shows only when the list holds more than 10 items */
 function SRCH_ON(n){return n>10}
-document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='pqsearch'||!P)return;P.pq=t.value;var at=t.selectionStart;phoneRender();var i=document.getElementById('pqsearch');if(i){i.focus();try{i.setSelectionRange(at,at)}catch(x){}}});
+/* 21 Dec (Snapshot 2): each task pool picks how its listing page shows search and the filter bar (Workflow builder, beside the pool title).
+   Auto keeps the counts rule: search over 10 bikes, filter bar over 8 */
+var LIST_MODES=[['','Auto','Search over 10 bikes, filter bar and Sort over 8',''],['both','Search and filters','Always show search, filter bar and Sort','Both'],['search','Search only','Always show search, no filter bar or Sort','Search'],['filters','Filters only','Always show the filter bar and Sort, no search','Filters'],['none','Neither','No search, no filter bar, no Sort','Off']];
+function listMode(pl){return REL>1&&pl&&pl.list?pl.list:''}
+function listSearch(pl,n){var m=listMode(pl);return m?(m==='both'||m==='search'):SRCH_ON(n)}
+function listFilters(pl,n){var m=listMode(pl);return m?(m==='both'||m==='filters'):(APPV!==3||n>8)}
+function glistHTML(g,scope){if(g.demand)return '';var v=g.list||'',dis=scope==='yc'&&!S.ycEdit;
+  return '<label class="glist'+(v?' set':'')+'" title="Listing page: search and filter bar. '+esc((LIST_MODES.filter(function(m){return m[0]===v})[0]||LIST_MODES[0])[2])+'"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2L13.5 13.5"/></svg><span class="glv">'+((LIST_MODES.filter(function(m){return m[0]===v})[0]||LIST_MODES[0])[3])+'</span><select data-act="glist" data-gid="'+g.id+'" aria-label="Listing page search and filter bar"'+(dis?' disabled':'')+'>'+LIST_MODES.map(function(m){return '<option value="'+m[0]+'"'+(m[0]===v?' selected':'')+' title="'+esc(m[2])+'">'+esc(m[1])+'</option>'}).join('')+'</select></label>'}
+document.addEventListener('keydown',function(e){var t=e.target;if(!t||t.id!=='pqsearch'||!P)return;if(e.key==='Enter'){e.preventDefault();t.blur()}else if(e.key==='Escape'){P.pqOpen=false;P.pq='';phoneRender()}});/* 21 Dec: Search key hides the keyboard and keeps the results; Esc (Android back) closes search and clears it */
+document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='pqsearch'||!P)return;if(REL>1&&/\D/.test(t.value))t.value=t.value.replace(/\D/g,'');/* digits only: bike numbers */P.pq=t.value;var at=t.selectionStart;phoneRender();var i=document.getElementById('pqsearch');if(i){i.focus();try{i.setSelectionRange(at,at)}catch(x){}}});
 function poolList0(){
   var pl=P.pools[P.pool],d=poolD(pl),pend=ppend(pl),fin=pfin(pl),tab=APPV===3?'pend':P.ptab;/* V3: done work lives in Performance, not a tab here */
-  var fOn=APPV!==3||pend>8;if(!fOn){P.chip='all';P.psrc='all'}/* V3: filters and sort only once the list holds more than 8 bikes */
+  var lv2=APPV===3&&REL>1;/* 21 Dec (Snapshot 2): Sort lives in the title bar (not in the chip row); search gets a clear button. Filter chips show again whenever the filter bar is on (Auto: more than 8 bikes) */
+  var fOn=listFilters(pl,pend);if(!fOn){P.chip='all';P.psrc='all'}/* V3: filters and sort only once the list holds more than 8 bikes; Snapshot 2: the pool's listing setting can override (listFilters) */
   var rows=d.rows.filter(function(r){return !P.fin[r.no]&&!pOn(r.no)&&(P.chip==='all'||r.tag===P.chip)});
   /* V3: where each bike came from (Swap / Live repair / Drop); the source chips show only when the list holds more than one kind */
   if(APPV===3)BK_SRC=bkSrcList();
@@ -4051,15 +4146,15 @@ function poolList0(){
   if(srcs.length<2&&P.psrc&&P.psrc!=='all')P.psrc='all';
   var srcOne=srcs.length===1?srcs[0]:null;/* one source only: its tag moves to the page header, rows drop it */
   if(APPV===3&&P.psrc&&P.psrc!=='all')rows=rows.filter(function(r){return bkSrc(r)===P.psrc});
-  var sOn=SRCH_ON(pend);if(!sOn){P.pqOpen=false;P.pq=''}var pqq=(P.pq||'').trim().toLowerCase();/* 15 Dec: search shows only above 10 bikes, and it filters by bike number, model or status */
-  if(sOn&&pqq)rows=rows.filter(function(r){return [r.no,r.m,r.r,r.s,(BK_SRC.filter(function(x){return x[0]===bkSrc(r)})[0]||[])[1]].join(' ').toLowerCase().indexOf(pqq)>=0});
+  var sOn=listSearch(pl,pend);if(!sOn){P.pqOpen=false;P.pq=''}var pqq=(P.pq||'').trim().toLowerCase();/* 15 Dec: search shows only above 10 bikes, and it filters by bike number, model or status */
+  if(sOn&&pqq)rows=rows.filter(function(r){return REL>1?String(r.no).indexOf(pqq.replace(/\D/g,''))>=0:[r.no,r.m,r.r,r.s,(BK_SRC.filter(function(x){return x[0]===bkSrc(r)})[0]||[])[1]].join(' ').toLowerCase().indexOf(pqq)>=0});/* 21 Dec (Snapshot 2): bike number only */
   var srcC=srcs.length>1?srcs.map(function(x){var n=d.rows.filter(function(r){return !P.fin[r.no]&&!pOn(r.no)&&bkSrc(r)===x[0]}).length;return '<button type="button" class="'+(P.psrc===x[0]?'on':'')+'" data-pa="psrc" data-v="'+x[0]+'" aria-pressed="'+(P.psrc===x[0])+'">'+x[1]+' • '+n+'</button>'}).join(''):'';
   var srt=pqSortable(d);if(srt)rows=pqSort(rows,fOn?(P.psort||'b-asc'):'b-asc');
   var title=pl.title;
-  var h='<div class="pq-bar"><button type="button" class="pq-ib" data-pa="back" aria-label="Back">'+PQI.back+'</button><b'+(srcOne?' class="pq-bt2"':'')+'>'+(APPV===3?'<span class="pq-ht"><i class="pq-hn">'+pend+'</i>'+esc(title)+'</span>':esc(title))+(srcOne?'<span class="pq-hsrc"><i class="pq-src s-'+srcOne[0]+'">'+esc(srcOne[1])+'</i></span>':'')+'</b>'+(sOn?'<button type="button" class="pq-ib'+(P.pqOpen?' on':'')+'" data-pa="pqsrch" aria-label="Search bikes" aria-expanded="'+!!P.pqOpen+'">'+PQI.search+'</button>':'<span class="pq-ib" aria-hidden="true"></span>')+'</div>'+(sOn&&P.pqOpen?'<div class="rq-sr pq-sr"><input id="pqsearch" type="search" placeholder="Search bike number or model" value="'+esc(P.pq||'')+'" autocomplete="off" enterkeyhint="search"></div>':'');
+  var h='<div class="pq-bar"><button type="button" class="pq-ib" data-pa="back" aria-label="Back">'+PQI.back+'</button><b'+(srcOne?' class="pq-bt2"':'')+'>'+(APPV===3?'<span class="pq-ht"><i class="pq-hn">'+pend+'</i>'+esc(title)+'</span>':esc(title))+(srcOne?'<span class="pq-hsrc"><i class="pq-src s-'+srcOne[0]+'">'+esc(srcOne[1])+'</i></span>':'')+'</b>'+(lv2&&fOn&&srt?'<button type="button" class="pq-ib pq-sortb'+(P.psort&&P.psort!=='b-asc'?' on':'')+'" data-pa="pqsorto" aria-haspopup="dialog" aria-label="Sort bikes">'+PQI.sort+'</button>':'')+(sOn?'<button type="button" class="pq-ib'+(P.pqOpen?' on':'')+'" data-pa="pqsrch" aria-label="'+(P.pqOpen?'Close search':'Search bikes')+'" aria-expanded="'+!!P.pqOpen+'">'+PQI.search+'</button>':(lv2&&fOn&&srt?'':'<span class="pq-ib" aria-hidden="true"></span>'))+'</div>'+(sOn&&P.pqOpen?'<div class="rq-sr pq-sr"><input id="pqsearch" type="search"'+(REL>1?' inputmode="numeric" pattern="[0-9]*" placeholder="Search bike number"':' placeholder="Search bike number or model"')+' value="'+esc(P.pq||'')+'" autocomplete="off" enterkeyhint="search">'+(lv2&&P.pq?'<button type="button" class="pq-sx" data-pa="pqclr" aria-label="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#B0B0B0"/><path d="M9 9l6 6M15 9l-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button>':'')+'</div>':'');
   if(d.tabs&&APPV!==3)h+='<div class="pq-tabs">'+[['pend',d.tabs[0],pend],['fin',d.tabs[1],fin]].map(function(t){return '<button type="button" class="'+(tab===t[0]?'on':'')+'" data-pa="ptab" data-v="'+t[0]+'">'+t[1]+' <i>'+t[2]+'</i></button>'}).join('')+'</div>';
   h='<div class="pq-stk">'+h+'</div>';/* title bar and tabs stay pinned while the list scrolls */
-  if(fOn&&(d.chips||srcC)&&tab!=='fin')h+='<div class="pq-chips">'+srcC+(d.chips||[]).map(function(c){return '<button type="button" class="'+(P.chip===c[0]?'on':'')+'" data-pa="pchip" data-v="'+c[0]+'">'+c[1]+' • '+pchipN(pl,c[0])+'</button>'}).join('')+(srt?'<button type="button" class="pq-sort'+(P.psort&&P.psort!=='b-asc'?' on':'')+'" data-pa="pqsorto" aria-haspopup="dialog">'+PQI.sort+'<span>Sort</span></button>':'')+(pl.kind==='pool'?'<button type="button" class="ic" aria-label="Filter">'+PQI.filter+'</button><button type="button" class="ic" aria-label="Sort">'+PQI.sort+'</button>':'')+'</div>';
+  if(fOn&&(d.chips||srcC)&&tab!=='fin')h+='<div class="pq-chips">'+srcC+(d.chips||[]).map(function(c){return '<button type="button" class="'+(P.chip===c[0]?'on':'')+'" data-pa="pchip" data-v="'+c[0]+'">'+c[1]+' • '+pchipN(pl,c[0])+'</button>'}).join('')+(srt&&!lv2?'<button type="button" class="pq-sort'+(P.psort&&P.psort!=='b-asc'?' on':'')+'" data-pa="pqsorto" aria-haspopup="dialog">'+PQI.sort+'<span>Sort</span></button>':'')+(pl.kind==='pool'&&!lv2?'<button type="button" class="ic" aria-label="Filter">'+PQI.filter+'</button><button type="button" class="ic" aria-label="Sort">'+PQI.sort+'</button>':'')+'</div>';
   var body='';
   if(tab==='fin'){
     var fr=d.rows.filter(function(r){return P.fin[r.no]===pl.gid}).map(function(r){var lg=(P.log||{})[r.no];return {m:r.m,no:r.no,b:r.b,mins:lg?lg.mins:0,at:lg?lg.at:'Just now',real:1}}).concat(pdoneSeed(pl));
@@ -4085,7 +4180,7 @@ function playProfile(pid,gid,scope){
     if((g.chips||[]).indexOf(pid)<0||(gid&&g.id!==gid))return;
     var work=[];
     g.cards.forEach(function(c){if(supportFlow(c))supp[c.module==='info'?'info':'device']=c;else work.push(Object.assign({},c,{demand:!!g.demand}))});
-    if(g.demand)dem=dem.concat(work);else if(work.length)pools.push({gid:g.id,title:g.title||MOD[work[0].module].name,cards:work,kind:poolKind(work)});
+    if(g.demand)dem=dem.concat(work);else if(work.length)pools.push({gid:g.id,title:g.title||MOD[work[0].module].name,cards:work,kind:poolKind(work),list:g.list||''});
   });
   if(!pools.length&&!dem.length&&!Object.keys(supp).length){toast('No task cards in the groups with the '+PROF[pid].n+' chip');return}
   startPlay('profile',{role:PROF[pid].n,pools:pools,demand:dem,supp:supp,wf:wf.name||'Workflow',flag:wf.flag||'',scope:scope||(S.tab==='yc'?'yc':'builder')});
@@ -4240,7 +4335,7 @@ var APPV=3;/* v829: Version 3 is the only version. V1/V2 live on in archive/deck
 /* ── 17 Dec 2026: RELEASES. Version 1 = the app frozen on 17 Dec 2026 (copy in versions/v1-2026-12-17/). Every later change is Version 2 only, never both:
    CSS: start the selector with html.rel2     JS: if(REL>1){…}     then one line in versions/CHANGELOG.md.
    A screen that exists only in Version 2 adds its P.scr to REL_V2_ONLY: the switch is disabled there. Not APPV (old flag, fixed at 3). */
-var REL_V1='17 Dec 2026',REL_V2_ONLY={};
+var REL_V1='17 Dec 2026',REL_V2_ONLY={wb:1,avail:1};
 var REL=(function(){try{if(localStorage.getItem('ops-rel')==='1')return 1}catch(e){}return 2})();
 function relLock(){return !!(P&&REL_V2_ONLY[P.scr])}
 function relLbl(v){return v===1?'Snapshot 1 · '+REL_V1:'Snapshot 2 · latest'}
@@ -4325,7 +4420,7 @@ function ovPaint(){var r=document.querySelector(':is(#phone,#ckinline) .ov-cmd')
   var bp=q('ovbeep');bp.classList.toggle('beeping',!!k.beep);bp.disabled=!!k.beep;bp.setAttribute('aria-pressed',!!k.beep);st(bp).textContent=k.beep?'Beeping':'\u2014';
   if(k.seatAct==null)k.seatAct=k.seat||'Closed';/* 15 Dec: Close starts active */var se=r.querySelector('.ov-c.wd .s');if(se)se.textContent=k.seat;[].forEach.call(r.querySelectorAll('[data-pa="ovseat"]'),function(b){var on=b.dataset.v===(b.closest('.ov-pair')?k.seatAct:k.seat);b.classList.toggle('lit',on);b.setAttribute('aria-pressed',on)}/* 15 Dec: the seat pair lights the last command sent, nothing before the first */);var sg=r.querySelector('.ov-seg');if(sg)sg.classList.toggle('op',k.seat==='Open');
   var bm=document.querySelector(':is(#phone,#ckinline) .ess-beam');if(bm)bm.classList.toggle('on',!!k.pw);var hv=document.querySelector(':is(#phone,#ckinline) .ess-hero.v2h');if(hv)hv.classList.toggle('so',k.seat==='Open');var si=!hv&&document.querySelector(':is(#phone,#ckinline) .ess-seat');if(si&&(+si.dataset.f===12)!==(k.seat==='Open'))essSeatTo(k.seat==='Open')}
-function phoneOv(){if(!P)return '';P.ovAt=P.ovAt||{};if(!P.optOpen)P.ovAt.opt=0;if(!(P.cmd&&P.cmd.open))P.ovAt.cmd=0;var h=(P.cmd&&P.cmd.open?ovCmd():'')+(P.optOpen?ovSheet():'')+(P.dlg==='discard'?ovDlg():'')+(P.dlg==='appv'?avDlg():'')+(P.dlg==='net'?netDlg():'')+(P.dlg==='switch'?swDlg():'')+(P.partOpen?ovPart():'')+(P.mm?mmSheet():'');return h?'<div class="pov">'+h+'</div>':''}
+function phoneOv(){if(!P)return '';P.ovAt=P.ovAt||{};if(!P.optOpen)P.ovAt.opt=0;if(!(P.cmd&&P.cmd.open))P.ovAt.cmd=0;var h=(P.cmd&&P.cmd.open?ovCmd():'')+(P.optOpen?ovSheet():'')+(P.dlg==='discard'?ovDlg():'')+(P.dlg==='appv'?avDlg():'')+(P.dlg==='avbusy'?avBusyDlg():'')+(P.dlg==='avoff'?avOffDlg():'')+(P.dlg==='net'?netDlg():'')+(P.dlg==='switch'?swDlg():'')+(P.partOpen?ovPart():'')+(P.mm?mmSheet():'');return h?'<div class="pov">'+h+'</div>':''}
 function ovPct(){var n=P.cards.filter(function(c){return !c.demand}).length;return n?Math.round(pdoneN()/n*100):0}
 function ovStep(){var c=P.cur?pcard():null;return c?((MOD[c.module]&&MOD[c.module].name)||'Task'):'Task dashboard'}
 function moreMenu(){var items='',c=P&&P.cur?pcard():null;
@@ -4460,6 +4555,8 @@ function phoneScreen0(){
   var c=P.cur?pcard():null,h='',cta='';
   if(P.scr==='home'&&P.mode==='profile'&&P.pools)return homeScreen();
   if(P.scr==='perf')return perfScreen();
+  if(P.scr==='wb')return wbScreen();
+  if(P.scr==='avail')return availScreen();
   if(P.scr==='alld')return alldScreen();
   if(P.scr==='alldm')return alldMScreen();
   if(P.scr==='donejob')return doneJobScreen();
@@ -4717,13 +4814,15 @@ document.addEventListener('click',function(e){
    case 'cfkeep':P.confirm=null;break;
    case 'cfsave':{pSave(pChanges());var how=P.confirm;P.confirm=null;pLeave(how);return}
    case 'cfdiscard':{pDiscard();var how2=P.confirm;P.confirm=null;pLeave(how2);return}
-   case 'pool':{var pi=+el.dataset.i,pl0=P.pools[pi];P.pool=pi;P.cards=pl0.cards.concat(P.demandCards);P.ptab='pend';P.chip='all';P.psrc='all';P.scr='list';
+   case 'pool':if(REL>1&&!P.onDuty&&P.mode==='profile'){P.dlg='avoff';break}{var pi=+el.dataset.i,pl0=P.pools[pi];P.pool=pi;P.cards=pl0.cards.concat(P.demandCards);P.ptab='pend';P.chip='all';P.psrc='all';P.scr='list';
      /* Allocation has no bike queue or job card in front of it: the tile opens its screen directly */
      if(pl0.cards.filter(function(k){return !supportFlow(k)}).length===1&&pl0.cards.filter(function(k){return !supportFlow(k)})[0].module==='allocation'){P.cur=pl0.cards.filter(function(k){return !supportFlow(k)})[0].id;P.scr='job';P.resetScroll=true}break}
    case 'ptab':P.ptab=v;break;
    case 'pqsorto':P.psheet=true;break;
    case 'pqsortx':P.psheet=false;break;
-   case 'pqsort':P.psort=v;break;/* order changes live; the sheet stays until swiped down or tapped outside */
+   case 'pqsort':P.psort=v;if(v==='b-asc')P.pdir={b:'asc',w:'desc'};break;
+   case 'pqord':(function(){var k=el.dataset.k,cur=P.psort||'b-asc';P.pdir=P.pdir||{b:'asc',w:'desc'};if(cur[0]===k)P.pdir[k]=/asc$/.test(cur)?'desc':'asc';P.psort=k+'-'+P.pdir[k]})();break;/* one toggle per key: tap the lit one to reverse, the other to switch keys */
+   case 'pqclr':P.pq='';setTimeout(function(){var i=document.getElementById('pqsearch');if(i)i.focus()},40);break;/* order changes live; the sheet stays until swiped down or tapped outside */
    case 'psrc':P.psrc=(P.psrc===v)?'all':v;break;
    case 'pchip':P.chip=(P.chip===v)?'all':v;break;
    case 'pqsrch':P.pqOpen=!P.pqOpen;if(!P.pqOpen)P.pq='';else setTimeout(function(){var i=document.getElementById('pqsearch');if(i)i.focus()},60);break;/* no All chip: the list shows every bike until a filter is picked; tap it again to clear */
@@ -4752,6 +4851,13 @@ document.addEventListener('click',function(e){
    case 'home':P.scr='home';P.st={};P.cfrac={};P.note='';break;
    case 'alld':P.scr='alld';break;
    case 'alldm':P.alldM=+el.dataset.i;P.scr='alldm';break;
+   case 'wb':if(REL>1&&!P.onDuty)break;P.scr='wb';break;
+   case 'avgo':P.dlg=null;P.scr='avail';break;
+   case 'avail':P.scr='avail';break;
+   case 'availback':P.scr='home';break;
+   case 'availstart':P.onDuty=true;P.dutyAt=Date.now();P.dutyAtL=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});break;
+   case 'availend':if(P.ongoing){P.dlg='avbusy';break}P.onDuty=false;P.dutyAt=null;break;/* a task still open: stay on duty until it is closed */
+   case 'wbback':P.scr='home';break;
    case 'back':if(P.scr==='job'&&c&&P.st&&P.st[c.id]&&P.st[c.id].ea){pst(c.id).ea=false;pst(c.id).eas=null;break}if(P.scr==='alldm'){P.scr='alld';break}if(P.scr==='alld'){P.scr='home';break}if(P.scr==='dash')P.jobKeep=null;if(P.direct&&P.scr==='job'&&!(isFm(c)&&pst(c.id).view==='add')){pLeave('close');return}else if(P.scr==='job'&&isFm(c)&&pst(c.id).view==='add'){pst(c.id).view='list'}else if(P.scr==='job'&&c&&(c.module==='info'||c.module==='device')&&P.mode==='module'){P.scr='list'}else if(P.scr==='dash'&&P.mode==='module'&&!rowFlow(P.cards[0])){P=null}else P.scr=P.scr==='job'?'dash':P.scr==='dash'?'list':'home';break;
    case 'dashmore':{P.moreOpen=false;var cm=(P.cur&&P.scr==='job')?pcard():null;if(cm&&cm.module==='allocation'){toast('No options for Allocation yet');break}/* the task-menu options (Minimize, Partial closure, Discard) don\'t apply to Allocation */P.optOpen=true;break}
    case 'ovx':P.optOpen=false;break;
@@ -6121,6 +6227,17 @@ document.addEventListener('click',function(e){if(!wrongSim())return;var b=e.targ
     inp.addEventListener('input',function(){f.classList.toggle('has',!!inp.value.trim())});
     f.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();var v=inp.value.trim();if(!v)return;inp.blur();window.SC_TYPED=v;try{b.click()}finally{setTimeout(function(){window.SC_TYPED=null},0)}})}
   function scan(){[].forEach.call(document.querySelectorAll(':is(#phone,#ckinline) :is(.sc-cam,.bs-vf):not([data-scm]):not(.ob-stage *)'),wrap)}
+  var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;scan()})}).observe(document.body,{childList:true,subtree:true});scan()})();
+/* 21 Dec (Snapshot 2): a torch button in the top-right corner of every scanner. Tap toggles it; on a real phone camera it lights the flash, otherwise the viewport brightens. One state for the whole app. */
+(function(){var TI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 5H9z"/><path d="M9 8h6v3l-1.5 2v8h-3v-8L9 11z"/><path d="M12 14.5v2"/></svg>';
+  window.SC_TORCH=false;
+  function hw(on){try{var t=CAM&&CAM.s&&CAM.s.getVideoTracks()[0];if(t&&t.getCapabilities&&t.getCapabilities().torch)t.applyConstraints({advanced:[{torch:on}]}).catch(function(){})}catch(e){}}
+  function paint(){[].forEach.call(document.querySelectorAll('.sc-w'),function(w){w.classList.toggle('torch-on',window.SC_TORCH);var b=w.querySelector(':scope>.sc-torch');if(b){b.setAttribute('aria-pressed',String(window.SC_TORCH));b.setAttribute('aria-label',window.SC_TORCH?'Turn torch off':'Turn torch on')}})}
+  function add(b){if(REL<2)return;var w=b.parentNode;if(!w||!w.classList||!w.classList.contains('sc-w')){var cs=getComputedStyle(b);w=document.createElement('span');w.className='sc-w';w.style.margin=cs.marginTop+' '+cs.marginRight+' '+cs.marginBottom+' '+cs.marginLeft;b.parentNode.insertBefore(w,b);w.appendChild(b);b.dataset.scm='1'}
+    if(w.querySelector(':scope>.sc-torch'))return;var t=document.createElement('button');t.type='button';t.className='sc-torch';t.innerHTML=TI;w.appendChild(t);
+    t.addEventListener('pointerdown',function(e){e.stopPropagation()});
+    t.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(t.closest('.sc-w').querySelector(':scope>[disabled]'))return;window.SC_TORCH=!window.SC_TORCH;hw(window.SC_TORCH);paint()});paint()}
+  function scan(){[].forEach.call(document.querySelectorAll(':is(#phone,#ckinline) :is(.sc-cam,.bs-vf):not(.ob-stage *)'),add)}
   var q=0;new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;scan()})}).observe(document.body,{childList:true,subtree:true});scan()})();
 var RT_OPT_TAG=true;/* 14 Dec: optional Scan tag accordion back (removal, request spare, part sheet, per-unit rows); false hides it again */
 function rtSheet(c,s,f,sh){var rt=sh.rt,tg=rt.st==='tagged',fresh=rt.at&&Date.now()-rt.at<340,
@@ -7644,9 +7761,10 @@ function openPicker(){
     if(e.target.classList.contains('ops-go')&&st.pid){d.remove();if(st.appv!==av0){try{localStorage.setItem('ops-ver',st.appv)}catch(x){}lsSet(SEL_KEY,{yc:st.yc,pid:st.pid});location.reload();return}load({yc:st.yc,pid:st.pid})}/* a version change reloads: the deck reads its version once at start */});
   paint();
 }
-document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#phone .hm-shift');if(h&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);
+document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('#phone [data-pa="availpick"]')&&!document.getElementById('opspick')){e.stopPropagation();openPicker();return}/* 21 Dec: Availability's profile dropdown opens the switcher */
+  var h=e.target.closest('#phone .hm-shift');if(h&&REL<2&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);/* Snapshot 2: the card opens Availability instead */
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='19bcb753691c',pendingUI=false;
+var OPS_BUILD='448a646a33ea',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */

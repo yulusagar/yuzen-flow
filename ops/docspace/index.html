@@ -55,8 +55,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 .btn:hover{background:#3A3D46}
 #zoomPct{min-width:46px;text-align:right;color:#C9CBD3;cursor:pointer}
 #saveSt{min-width:64px;color:#9EA2AE;font-size:12px}
-body.bare #bar,body.bare #panel{display:none}body.bare main{top:0}
-main{position:fixed;top:48px;left:0;right:0;bottom:0;display:flex}
+body.bare #bar,body.bare #panel,body.bare #side,body.bare #pages,body.bare #dock{display:none}body.bare main{top:0}
+main{position:fixed;top:0;left:0;right:0;bottom:0;display:flex}/* 21 Dec: no header; its controls live in the Pages panel */
 #vp{position:relative;flex:1;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(#D3D6DD 1px,transparent 1px);touch-action:none}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;--z:1}
 #wires{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
@@ -153,14 +153,64 @@ body.mode-arrow #vp{cursor:crosshair}
 /* inspect overlay */
 .ov-m{position:absolute;border-style:solid;border-color:rgba(246,178,107,.45)}
 .ov-p{position:absolute;border-style:solid;border-color:rgba(147,196,125,.55)}
-.ov-c{position:absolute;outline:1px solid #0D99FF;background:rgba(13,153,255,.08)}
-.ov-pin{position:absolute;outline:1.5px solid #0D99FF}
-.ov-hl{position:absolute;outline:1.5px solid #8B5CF6;background:rgba(139,92,246,.12)}
-.ov-sz{position:absolute;transform:translateX(-50%);background:#0D99FF;color:#fff;font:600 10px/1 var(--ui);padding:3px 5px;border-radius:3px;white-space:nowrap}
+.ov-c{position:absolute;outline:calc(1px / var(--z,1)) solid #0D99FF}
+.ov-pin{position:absolute;outline:calc(2px / var(--z,1)) solid #0D99FF}
+.ov-hl{position:absolute;outline:calc(1.5px / var(--z,1)) solid #9747FF;background:rgba(151,71,255,.12)}
+/* 21 Dec: Figma Dev Mode look — #0D99FF selection, #F24E1E redlines, #9747FF highlights; labels keep their size at any zoom */
+.ov-sz{position:absolute;transform:translateX(-50%) scale(calc(1 / var(--z,1)));transform-origin:50% 0;background:#0D99FF;color:#fff;font:500 11px/14px var(--ui);padding:3px 6px;border-radius:3px;white-space:nowrap}
+.ov-sz b{font-weight:500;opacity:.75;margin-right:3px}
+.ov-k{position:absolute;transform:scale(calc(1 / var(--z,1)));transform-origin:0 100%;height:18px;min-width:18px;padding:0 4px;box-sizing:border-box;display:flex;align-items:center;gap:4px;background:#0D99FF;color:#fff;border-radius:3px;font:500 11px/1 var(--ui);white-space:nowrap}
+.ov-k svg{width:12px;height:12px;flex:none}.ov-k i{font:600 12px/1 var(--ui);font-style:normal}
+.ov-g{position:absolute;border:0 dashed #0D99FF}
 .ov-d{position:absolute;background:#F24E1E}
-.ov-dl{position:absolute;transform:translate(-50%,-50%);background:#F24E1E;color:#fff;font:600 10px/1 var(--ui);padding:3px 4px;border-radius:3px;white-space:nowrap}
+.ov-dl{position:absolute;transform:translate(-50%,-50%) scale(calc(1 / var(--z,1)));background:#F24E1E;color:#fff;font:500 11px/1 var(--ui);padding:3px 4px;border-radius:3px;white-space:nowrap}
+.sc .sc-ovw{position:absolute;inset:0;pointer-events:none;z-index:4;clip-path:inset(calc(-48px / var(--z,1)))}
+.kd{display:inline-flex;align-items:center;gap:6px}.kd svg,.kd i{width:16px;height:16px;border-radius:3px;background:#0D99FF;color:#fff;display:inline-grid;place-items:center;font:600 11px/1 var(--ui);font-style:normal;padding:2px;box-sizing:border-box}
 /* panel */
-#panel{width:300px;flex:none;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding-bottom:40px}
+#side{width:300px;flex:none;display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);min-height:0}
+#panel{flex:1;min-height:0;background:var(--panel);overflow:auto;padding-bottom:40px}
+/* 21 Dec: Figma-like layout: Pages on the left, tool dock at the bottom, zoom at the top of the right panel */
+#zrow{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 12px 0 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub);flex:none}
+#zrow b{font-weight:600;color:var(--ink)}
+#zrow .zc{display:inline-flex;align-items:center;gap:2px}
+#zrow .zc button{width:26px;height:26px;border:0;border-radius:6px;background:none;color:var(--ink);font-size:15px;cursor:pointer;line-height:1}
+#zrow .zc button:hover{background:var(--bg)}
+#zoomPct{min-width:44px;text-align:center;color:var(--ink)!important;cursor:pointer;font-variant-numeric:tabular-nums;padding:4px 4px;border-radius:6px}
+#zoomPct:hover{background:var(--bg)}
+#pages{width:232px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#pages .pg-h{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 8px 0 16px;font-weight:600;font-size:12px;color:var(--ink);border-bottom:1px solid var(--line);flex:none}
+#pages .pg-h button{width:26px;height:26px;border:0;border-radius:6px;background:none;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+#pages .pg-h button:hover{background:var(--bg)}
+#pgList{list-style:none;margin:0;padding:6px 8px;overflow:auto;flex:1}
+#pgList li{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:6px;font-size:12.5px;color:var(--ink);cursor:default;user-select:none}
+#pgList li:hover{background:var(--bg)}
+#pgList li.on{background:#E5F4FF;font-weight:600}
+#pgList li .pg-ck{width:14px;flex:none;color:var(--acc);font-size:12px;text-align:center}
+#pgList li .pg-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:none}
+#pgList li .pg-t[contenteditable="true"]{background:#fff;box-shadow:0 0 0 1.5px var(--acc);border-radius:3px;padding:2px 4px;margin:0 -4px;cursor:text;user-select:text;text-overflow:clip}
+#pages .pg-top{padding:10px 12px 10px 14px;border-bottom:1px solid var(--line);flex:none}
+.emb #pages .pg-top{display:none}
+#pages .pg-top .brand:hover,#pages .pg-top .brand[aria-expanded="true"]{background:var(--bg)}
+#pages .pg-top .brand b{color:var(--ink)}
+#pages .pg-foot{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--line)}
+#pages .pg-tip{margin:0 4px 2px;font-size:11px;color:var(--sub)}
+#pages .rel-seg{display:flex;height:32px;align-items:center;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+#pages .rel-seg button{flex:1;height:24px;border:0;border-radius:99px;background:none;color:var(--sub);font-size:12px;white-space:nowrap;cursor:pointer}
+#pages .rel-seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.emb #pages #relSw{display:none}
+#pages #reloadAll{height:32px;width:100%;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12.5px;font-weight:500;cursor:pointer}
+#pages #reloadAll:hover{background:var(--bg)}
+#pages #saveSt{min-width:0;margin:0 4px;font-size:11px;color:var(--sub)}
+#pages #saveSt:empty{display:none}
+#dock{position:fixed;left:calc(50% + (232px - 300px) / 2);bottom:16px;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:4px;padding:6px;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(16,24,40,.18),0 0 0 1px rgba(16,24,40,.08)}
+#dock .tools{margin:0;background:none;padding:0;gap:2px}
+#dock .tools button{width:40px;height:36px;border-radius:9px;color:#3A3D46}
+#dock .tools button:hover{background:#F0F1F4}
+#dock .tools button.on{background:var(--acc);color:#fff}
+#dock .tools svg{width:20px;height:20px}
+#dock .d-sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+#bar #boardSel,#bar #boardTitle{display:none}
+#panel{width:auto;border-left:0}
 .p-sec{padding:14px 16px;border-bottom:1px solid var(--line)}
 .p-h{font-weight:600;font-size:12px;color:var(--ink);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .p-h small{font-weight:400;color:var(--sub)}
@@ -195,11 +245,27 @@ textarea.p-in{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-hei
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1E1F24;color:#fff;padding:8px 14px;border-radius:8px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 </style></head>
-<body class="mode-move">
-<header id="bar">
-  <div class="app-sw"><!-- 18 Dec: app switcher; the same component sits in deck.html --><button class="brand" type="button" aria-haspopup="menu" aria-expanded="false" title="Switch app"><span class="hx"><i>y</i></span><div><b>Doc space</b><span>Boards of live screens</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="app-menu" role="menu" hidden><a role="menuitem" href="/dist/deck/"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="at"><b>Ops control deck</b><small>Modules, workflows, YC flows</small></span></a><a role="menuitem" href="#" aria-current="page"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="11" rx="1.5"/><rect x="14" y="9" width="7" height="11" rx="1.5"/><path d="M10 9.5h4" stroke-linecap="round"/></svg></span><span class="at"><b>Doc space</b><small>Boards of live screens</small></span></a></div></div>
-  <select id="boardSel" title="Board"></select>
-  <input id="boardTitle" spellcheck="false" title="Board title">
+<body class="mode-inspect">
+<script>/* 18 Dec: app switcher (same behaviour as the deck's) */
+document.addEventListener('DOMContentLoaded',function(){const w=document.querySelector('.app-sw'),b=w.querySelector('.brand'),m=w.querySelector('.app-menu');
+const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',String(o))};
+b.addEventListener('click',e=>{e.stopPropagation();set(m.hidden)});
+m.querySelector('[aria-current]').addEventListener('click',e=>{e.preventDefault();set(false)});
+let host=null;try{host=window.parent!==window&&window.parent.__dsHost}catch(e){}
+if(window.__DS_STATIC)m.querySelector('a[href="/dist/deck/"]').setAttribute('href','../deck/');/* 21 Dec: GitHub Pages copy sits at ops/docspace/, the deck at ops/deck/ */
+if(host)m.querySelector('a[href="/dist/deck/"]').addEventListener('click',e=>{e.preventDefault();set(false);host.switchApp('deck')});
+document.addEventListener('pointerdown',e=>{if(!m.hidden&&!w.contains(e.target))set(false)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){e.stopPropagation();set(false);b.focus()}},true);});
+</script>
+<main>
+  <aside id="pages" aria-label="Pages"><div class="pg-top"><div class="app-sw"><!-- 18 Dec: app switcher; the same component sits in deck.html --><button class="brand" type="button" aria-haspopup="menu" aria-expanded="false" title="Switch app"><span class="hx"><i>y</i></span><div><b>Doc space</b><span>Boards of live screens</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="app-menu" role="menu" hidden><a role="menuitem" href="/dist/deck/"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="at"><b>Ops control deck</b><small>Modules, workflows, YC flows</small></span></a><a role="menuitem" href="#" aria-current="page"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="11" rx="1.5"/><rect x="14" y="9" width="7" height="11" rx="1.5"/><path d="M10 9.5h4" stroke-linecap="round"/></svg></span><span class="at"><b>Doc space</b><small>Boards of live screens</small></span></a></div></div></div><select id="boardSel" title="Board" hidden></select><input id="boardTitle" spellcheck="false" title="Board title" hidden><div class="pg-h">Pages<button type="button" id="pgAdd" title="Add page" aria-label="Add page">+</button></div><ul id="pgList"></ul><div class="pg-foot"><p class="pg-tip">Double-click a page to rename it.</p><div class="rel-seg" id="relSw" role="group" aria-label="Snapshot" title="Which snapshot this board's screens show"><button type="button" data-v="1" aria-pressed="false">Snapshot 1</button><button type="button" data-v="2" aria-pressed="true">Snapshot 2</button></div><button class="btn" id="reloadAll" title="Re-read the latest build and replay every screen">Reload screens</button><span id="saveSt"></span></div></aside>
+  <div id="vp">
+    <div id="world"><svg id="wires"><defs><marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1L10 6L2 11" fill="none" stroke="#003CE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g id="wg"></g></svg><div id="items"></div><div id="labels"></div><div id="gl"></div></div>
+    <div id="marq"></div>
+  </div>
+  <aside id="side"><div id="zrow"><b>Zoom</b><span class="zc"><button type="button" id="zOut" title="Zoom out  −" aria-label="Zoom out">−</button><span id="zoomPct" title="Zoom to fit  ⇧1"></span><button type="button" id="zIn" title="Zoom in  +" aria-label="Zoom in">+</button></span></div><div id="panel"></div></aside>
+</main>
+<div id="dock" role="toolbar" aria-label="Tools">
   <div class="tools" id="tools">
     <button data-mode="move" title="Move  V"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></button>
     <button data-mode="interact" title="Interact with the app  I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V11m0-.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4.3 14a1.5 1.5 0 012.4-1.8L9 14.5"/></svg></button>
@@ -208,32 +274,7 @@ textarea.p-in{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-hei
     <button data-mode="node" title="Flow block: click to place  N"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="9" height="6" rx="1.5"/><path d="M17.5 12.5l3.5 3.5-3.5 3.5-3.5-3.5z"/><path d="M7.5 10v6h6.5" stroke-linecap="round"/></svg></button>
     <button data-mode="arrow" title="Arrow: drag from one item to another  A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg></button>
   </div>
-  <div class="b-r">
-    <button class="btn" id="addScreen" title="Add a live screen">+ Screen</button>
-    <div class="rel-seg" id="relSw" role="group" aria-label="Snapshot" title="Which snapshot this board's screens show"><button type="button" data-v="1" aria-pressed="false">Snapshot 1</button><button type="button" data-v="2" aria-pressed="true">Snapshot 2</button></div>
-    <button class="btn" id="reloadAll" title="Re-read the latest build and replay every screen">Reload screens</button>
-    <span id="zoomPct" title="Zoom to fit  ⇧1"></span>
-    <span id="saveSt"></span>
-  </div>
-</header>
-<script>/* 18 Dec: app switcher (same behaviour as the deck's) */
-(function(){const w=document.querySelector('.app-sw'),b=w.querySelector('.brand'),m=w.querySelector('.app-menu');
-const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',String(o))};
-b.addEventListener('click',e=>{e.stopPropagation();set(m.hidden)});
-m.querySelector('[aria-current]').addEventListener('click',e=>{e.preventDefault();set(false)});
-let host=null;try{host=window.parent!==window&&window.parent.__dsHost}catch(e){}
-if(window.__DS_STATIC)m.querySelector('a[href="/dist/deck/"]').setAttribute('href','../deck/');/* 21 Dec: GitHub Pages copy sits at ops/docspace/, the deck at ops/deck/ */
-if(host)m.querySelector('a[href="/dist/deck/"]').addEventListener('click',e=>{e.preventDefault();set(false);host.switchApp('deck')});
-document.addEventListener('pointerdown',e=>{if(!m.hidden&&!w.contains(e.target))set(false)},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){e.stopPropagation();set(false);b.focus()}},true);})();
-</script>
-<main>
-  <div id="vp">
-    <div id="world"><svg id="wires"><defs><marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1L10 6L2 11" fill="none" stroke="#003CE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g id="wg"></g></svg><div id="items"></div><div id="labels"></div><div id="gl"></div></div>
-    <div id="marq"></div>
-  </div>
-  <aside id="panel"></aside>
-</main>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
@@ -244,10 +285,10 @@ const COLORS=[['','Default'],['#14161C','Ink'],['#5B6270','Grey'],['#003CE6','Bl
 const SHAPES=[['start','Start'],['step','Screen'],['sheet','Sheet'],['decision','Decision'],['system','System'],['error','Error / blocked'],['end','End'],['group','Group']];
 const SIDES=[['','Auto'],['t','Top'],['r','Right'],['b','Bottom'],['l','Left']];
 const PROFILES=[['bc','Captain'],['mc','Mechanic'],['sa','Shift incharge'],['si','Service advisor']];
-let B=null, boardName='', sel=new Set(), mode='move', hist=[], redoS=[], spaceDown=false, editing=null;
+let B=null, boardName='', sel=new Set(), mode='inspect', hist=[], redoS=[], spaceDown=false, editing=null;
 let V={x:80,y:80,z:.5};
 const els=new Map(), frames=new Map();
-const insp={id:null,hover:null,pin:null,hl:[]};
+const insp={id:null,hover:null,pin:null,pinId:null,hl:[]};
 const uid=()=>'i'+Math.random().toString(36).slice(2,9);
 const item=id=>B.items.find(i=>i.id===id);
 const isTyping=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
@@ -287,9 +328,22 @@ async function boot2(){
   s.onchange=()=>{if(s.value==='__new'){location.hash='board-'+Date.now().toString(36)}else location.hash=s.value;location.reload()};
   window.__dsSetRel=v=>{v=+v===1?1:2;if(!B||v===(B.rel||2))return;B.rel=v;relPaint();save();toast('Showing Snapshot '+B.rel+' · replaying screens');$('#reloadAll').click()};window.__dsRel=()=>B?(B.rel||2):2;
   const rs=$('#relSw'),relPaint=()=>rs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===(B.rel||2))));relPaint();window.__dsRelPaint=relPaint;rs.onclick=e=>{const b=e.target.closest('button');if(!b||+b.dataset.v===(B.rel||2))return;B.rel=+b.dataset.v;relPaint();save();toast('Showing Snapshot '+B.rel+' · replaying screens');$('#reloadAll').click()};
-  const ti=$('#boardTitle');ti.value=B.title||'';ti.oninput=()=>{B.title=ti.value;save()};
+  const ti=$('#boardTitle');ti.value=B.title||'';ti.oninput=()=>{B.title=ti.value;save();paintPages()};
+  /* 21 Dec: Pages panel (Figma-like): click opens a page, double-click renames it */
+  const pg=$('#pgList');
+  const paintPages=()=>{pg.innerHTML=list.map(l=>{const on=l.name===boardName,t=on?(B.title||l.title):l.title;return `<li class="${on?'on':''}" data-n="${esc(l.name)}" title="${esc(t)}"><span class="pg-ck">${on?'✓':''}</span><span class="pg-t">${esc(t)}</span></li>`}).join('')};
+  window.__dsPaintPages=paintPages;paintPages();
+  let pgT=null;pg.onclick=e=>{const li=e.target.closest('li');if(!li||li.dataset.n===boardName||li.querySelector('[contenteditable="true"]'))return;clearTimeout(pgT);if(e.detail>1)return;pgT=setTimeout(()=>{location.hash=li.dataset.n;location.reload()},280)};/* wait a beat so a double-click can rename instead */
+  pg.ondblclick=e=>{clearTimeout(pgT);const li=e.target.closest('li');if(!li)return;if(STATIC){toast('View only: renaming is off here');return}
+    const sp=li.querySelector('.pg-t'),n=li.dataset.n,old=sp.textContent;sp.contentEditable='true';sp.focus();const r=document.createRange();r.selectNodeContents(sp);const g=getSelection();g.removeAllRanges();g.addRange(r);
+    let done=false;const fin=async ok=>{if(done)return;done=true;sp.contentEditable='false';const t=sp.textContent.trim();if(!ok||!t||t===old){sp.textContent=old;return}
+      const l=list.find(x=>x.name===n);if(l)l.title=t;const o=$('#boardSel').querySelector(`option[value="${CSS.escape(n)}"]`);if(o)o.textContent=t;
+      if(n===boardName){B.title=t;ti.value=t;save()}else{try{const d=await api('board/'+encodeURIComponent(n));d.title=t;await api('board/'+encodeURIComponent(n),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})}catch(x){toast('Rename failed');if(l)l.title=old}}
+      paintPages();toast('Page renamed')};
+    sp.onkeydown=k=>{k.stopPropagation();if(k.key==='Enter'){k.preventDefault();fin(true)}else if(k.key==='Escape'){k.preventDefault();fin(false)}};sp.onblur=()=>fin(true)};
+  $('#pgAdd').hidden=STATIC;$('#pgAdd').onclick=()=>{location.hash='board-'+Date.now().toString(36);location.reload()};
   try{const v=JSON.parse(localStorage.getItem('ds-view-'+boardName));if(v&&v.z)V=v;else setTimeout(fit,60)}catch(e){setTimeout(fit,60)}
-  step('render');render();applyView();lastSaved=JSON.stringify(B);step('ready');try{window.parent.__shellRel&&window.parent.__shellRel()}catch(e){}
+  step('render');render();applyView();setMode(mode);/* dev mode (Inspect) is the default tool */lastSaved=JSON.stringify(B);step('ready');try{window.parent.__shellRel&&window.parent.__shellRel()}catch(e){}
   if(HOST&&HOST.watch)HOST.watch(boardName,remoteBoard);
 }
 let saveT=null;
@@ -316,6 +370,7 @@ function flyTo(id){const b=bbox(new Set([id]));if(!b)return;const r=vp.getBoundi
 vp.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(!g)return;e.stopPropagation();e.preventDefault();flyTo(g.dataset.go)},true);
 function fit(){const b=bbox(sel.size?sel:null)||bbox();if(!b)return;const r=vp.getBoundingClientRect(),pad=90;const z=Math.min((r.width-pad*2)/b.w,(r.height-pad*2)/b.h,1.5);V.z=z;V.x=(r.width-b.w*z)/2-b.x*z;V.y=(r.height-b.h*z)/2-b.y*z;applyView()}
 $('#zoomPct').onclick=fit;
+$('#zIn').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1.25)};$('#zOut').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1/1.25)};
 
 /* ---------- render ---------- */
 function rectOf(id){const it=item(id);if(!it)return null;if(it.type==='screen')return{x:it.x,y:it.y,w:it.w||390,h:it.h||844};if(it.type==='node'&&(it.shape==='group'||it.shape==='decision'))return{x:it.x,y:it.y,w:it.w,h:it.h};const el=els.get(id);return{x:it.x,y:it.y,w:el?el.offsetWidth:it.w||200,h:el?el.offsetHeight:40}}
@@ -330,7 +385,7 @@ function make(it){
   const el=document.createElement('div');el.dataset.id=it.id;
   if(it.type==='text'){el.innerHTML='<div class="tx-c"></div><div class="rz"></div>'}
   else if(it.type==='node'){el.innerHTML=(it.shape==='decision'?'<svg class="nd-dg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50,1 99,50 50,99 1,50" fill="#FFF6DB" stroke="#E0B547" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>':'')+'<div class="nd-c"></div><div class="rz"></div>'+(it.shape==='group'||it.shape==='decision'?'<div class="rzc"></div>':'');el.dataset.shape=it.shape}
-  else{el.innerHTML='<div class="sc-hd"><span class="sc-nm"></span><button class="sc-rl" title="Replay this screen">↻</button><span class="sc-st"></span></div><div class="sc-bd"><div class="sc-wait">Waiting to load</div><div class="sc-ov"></div><div class="sc-sh"></div></div><div class="sc-mk"></div>';/* marks sit outside the rounded, clipped screen body so rings and badges at the edges show whole */
+  else{el.innerHTML='<div class="sc-hd"><span class="sc-nm"></span><button class="sc-rl" title="Replay this screen">↻</button><span class="sc-st"></span></div><div class="sc-bd"><div class="sc-wait">Waiting to load</div><div class="sc-sh"></div></div><div class="sc-mk"></div><div class="sc-ovw"><div class="sc-ov"></div></div>';/* marks sit outside the rounded, clipped screen body so rings and badges at the edges show whole */
     el.querySelector('.sc-rl').onclick=e=>{e.stopPropagation();loadFrame(it.id,true)}}
   return el;
 }
@@ -404,7 +459,7 @@ vp.addEventListener('pointerdown',e=>{
     if(!sel.has(id)){sel=new Set([id]);render()}
     startDrag(e);return;
   }
-  if(!e.shiftKey){sel.clear();insp.pin=null;render()}
+  if(!e.shiftKey){sel.clear();const o=insp.pinId;insp.pin=null;insp.pinId=null;if(o)drawOv(o);render()}
   startMarquee(e);
 });
 function track(e,move,up){const pid=e.pointerId;try{vp.setPointerCapture(pid)}catch(x){}const mv=ev=>{if(ev.pointerId===pid)move(ev)},u=ev=>{if(ev.pointerId!==pid)return;vp.removeEventListener('pointermove',mv);vp.removeEventListener('pointerup',u);vp.removeEventListener('pointercancel',u);up&&up(ev)};vp.addEventListener('pointermove',mv);vp.addEventListener('pointerup',u);vp.addEventListener('pointercancel',u)}
@@ -462,7 +517,7 @@ function onKey(e){
   if(e.code==='Digit1'&&e.shiftKey){fit();return}
   const M={v:'move',i:'interact',d:'inspect',t:'text',a:'arrow',n:'node'};if(M[k]){setMode(M[k]);return}
   if(k==='backspace'||k==='delete'){delSel();e.preventDefault();return}
-  if(k==='escape'){if(insp.pin){insp.pin=null;drawOv(insp.id);panel();return}sel.clear();if(mode!=='move')setMode('move');render();return}
+  if(k==='escape'){if(insp.pin){const o=insp.pinId;insp.pin=null;insp.pinId=null;drawOv(o);panel();return}sel.clear();if(mode!=='move')setMode('move');render();return}
   if(k==='enter'&&sel.size===1){const it=item([...sel][0]);if(it.type==='text'||it.type==='node')startEdit(it.id);else if(it.type==='arrow')editLabel(it.id);e.preventDefault();return}
   const nd={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
   if(nd&&sel.size){e.preventDefault();checkpoint();const s=e.shiftKey?10:1;for(const id of sel){const it=item(id);if(it.type!=='arrow'){it.x+=nd[0]*s;it.y+=nd[1]*s}}render();save()}
@@ -470,7 +525,7 @@ function onKey(e){
 document.addEventListener('keydown',onKey);
 document.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;vp.classList.remove('panning')}});
 function toggleChrome(on){const b=document.body.classList.toggle('bare',on);try{localStorage.setItem('ds-bare',b?'1':'')}catch(e){}applyView();toast(b?'Panels hidden · ⌘. to show':'Panels shown')}
-function setMode(m){mode=m;document.body.classList.remove('mode-move','mode-interact','mode-inspect','mode-text','mode-arrow','mode-node');document.body.classList.add('mode-'+m);document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if(m!=='inspect'){insp.hover=null;insp.pin=null;insp.hl=[];for(const id of frames.keys())drawOv(id)}
+function setMode(m){mode=m;document.body.classList.remove('mode-move','mode-interact','mode-inspect','mode-text','mode-arrow','mode-node');document.body.classList.add('mode-'+m);document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if(m!=='inspect'){insp.hover=null;insp.pin=null;insp.pinId=null;insp.hl=[];for(const id of frames.keys())drawOv(id)}
   for(const [id,f] of frames)if(f.rec&&m!=='interact'){f.rec=false;update(els.get(id),item(id))}panel()}
 document.querySelectorAll('#tools button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 function delSel(){if(!sel.size)return;checkpoint();const gone=new Set(sel);B.items=B.items.filter(i=>!gone.has(i.id)&&!(i.type==='arrow'&&(gone.has(i.from)||gone.has(i.to))));sel.clear();render();save()}
@@ -532,7 +587,7 @@ async function loadFrame(id,manual){
   f.win=ifr.contentWindow;f.doc=ifr.contentDocument;attach(id,f);
   try{status(id,'Starting app…');await waitReady(f);const steps=expand(it.recipe||[]);for(let i=0;i<steps.length;i++){status(id,`Step ${i+1}/${steps.length}`);await runStep(f,steps[i]).catch(e=>{throw new Error(`Step ${i+1} ${JSON.stringify(steps[i])}: ${e.message}`)})}
     f.state='ready';status(id,'');drawMarks(id);[300,700,1500,3000,6000].forEach(t=>setTimeout(()=>drawMarks(id),t));/* pictures and fonts land late in the artifact: keep rings on their targets as the screen settles */try{f.doc.fonts&&f.doc.fonts.ready.then(()=>drawMarks(id));f.doc.addEventListener('load',()=>drawMarks(id),true);new f.doc.defaultView.ResizeObserver(()=>drawMarks(id)).observe(f.doc.body);let mt=0;const again=()=>{clearTimeout(mt);mt=setTimeout(()=>drawMarks(id),120)};new f.doc.defaultView.MutationObserver(again).observe(f.doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});f.doc.addEventListener('transitionend',again,true);f.doc.addEventListener('animationend',again,true)}catch(e){}}/* any later re-render or slide moves the rings with it */catch(e){f.state='error';status(id,e.message,true)}
-  if(insp.id===id)drawOv(id);
+  if(insp.id===id||insp.pinId===id)drawOv(id);
 }
 function expand(steps,d=0){if(d>8)throw new Error('recipe loop');const out=[];for(const s of steps){if(s&&s.use){const r=B.recipes[s.use];if(!r)throw new Error('unknown recipe '+s.use);out.push(...expand(r,d+1))}else out.push(s)}return out}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -556,41 +611,88 @@ async function runStep(f,s){
   if(s.eval){await (new w.Function('return (async()=>{'+s.eval+'\n})()'))();await sleep(T(s.after??300))}
 }
 $('#reloadAll').onclick=async()=>{try{await appUrl(true)}catch(e){toast('Could not read the build');return}Q.length=0;for(const [id,f] of frames)f.state=null;toast('Replaying screens from the latest build');queueVisible()};
-$('#addScreen').onclick=()=>{const r=vp.getBoundingClientRect(),p=toWorld(r.left+r.width/2,r.top+r.height/2);checkpoint();const it={id:uid(),type:'screen',x:Math.round(p.x-195),y:Math.round(p.y-422),w:390,h:844,name:'New screen',profile:'bc',recipe:[]};B.items.push(it);sel=new Set([it.id]);render();save()};
+/* 21 Dec: + Screen removed from the dock on request */if($('#addScreen'))$('#addScreen').onclick=()=>{const r=vp.getBoundingClientRect(),p=toWorld(r.left+r.width/2,r.top+r.height/2);checkpoint();const it={id:uid(),type:'screen',x:Math.round(p.x-195),y:Math.round(p.y-422),w:390,h:844,name:'New screen',profile:'bc',recipe:[]};B.items.push(it);sel=new Set([it.id]);render();save()};
 
 /* ---------- frame hooks: inspect, record, keys ---------- */
 function selectorFor(t,d){let q=`[data-pa="${t.dataset.pa.replace(/"/g,'\\"')}"]`;for(const k of ['v','i','no','cid','id','g','k']){if(t.dataset[k]!=null){q+=`[data-${k}="${t.dataset[k].replace(/"/g,'\\"')}"]`;break}}const all=[...d.querySelectorAll(q)],n=all.indexOf(t);return n>0?{click:q,nth:n}:{click:q}}
 function attach(id,f){
   const d=f.doc,block=e=>{if(mode==='inspect'&&e.isTrusted){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}};
   ['pointerdown','mousedown','pointerup','mouseup','touchstart','touchend','dblclick','contextmenu','submit'].forEach(t=>d.addEventListener(t,block,true));
-  d.addEventListener('click',e=>{if(!e.isTrusted)return;if(mode==='inspect'){block(e);insp.id=id;{const t=pickAt(d,e.clientX,e.clientY,e.altKey)||e.target;insp.pin=t===insp.pin?null:t};sel=new Set([id]);for(const [i,el] of els)el.classList.toggle('sel',sel.has(i));drawOv(id);panel();return}
+  d.addEventListener('click',e=>{if(!e.isTrusted)return;if(mode==='inspect'){block(e);insp.id=id;{const t=pickAt(d,e.clientX,e.clientY,e.altKey)||e.target,o=insp.pinId;insp.pin=t;insp.pinId=id;if(o&&o!==id)drawOv(o)};sel=new Set([id]);for(const [i,el] of els)el.classList.toggle('sel',sel.has(i));drawOv(id);panel();return}
     if(mode==='interact'&&f.rec){const t=e.target.closest('[data-pa]');if(t){const it=item(id);checkpoint();it.recipe=(it.recipe||[]).concat([selectorFor(t,d)]);save();panel()}}},true);
-  d.addEventListener('mousemove',e=>{if(mode!=='inspect')return;if(insp.id!==id){if(insp.id)drawOv(insp.id,true);insp.id=id;insp.pin=null;insp.hl=[]}const t=pickAt(d,e.clientX,e.clientY,e.altKey)||e.target;if(insp.hover!==t){insp.hover=t;drawOv(id);schedPanel()}},true);
+  d.addEventListener('mousemove',e=>{if(mode!=='inspect')return;if(insp.id!==id){const o=insp.id;insp.id=id;insp.hl=[];insp.hover=null;if(o)drawOv(o)}const t=pickAt(d,e.clientX,e.clientY,e.altKey)||e.target;if(insp.hover!==t){insp.hover=t;drawOv(id);schedPanel()}},true);
   d.addEventListener('mouseleave',()=>{if(mode==='inspect'&&insp.id===id){insp.hover=null;drawOv(id);schedPanel()}});
-  d.addEventListener('scroll',()=>{if(mode==='inspect'&&insp.id===id)drawOv(id);drawMarks(id)},true);
+  d.addEventListener('scroll',()=>{if(mode==='inspect'&&(insp.id===id||insp.pinId===id))drawOv(id);drawMarks(id)},true);
   d.addEventListener('keydown',e=>{if(isTyping(e.target))return;if(mode==='interact'){const k=e.key.toLowerCase();if(!(e.key.length===1&&'vidtan'.includes(k))&&e.key!=='Escape'&&!(e.metaKey||e.ctrlKey))return}onKey(e)},true);
   d.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;vp.classList.remove('panning')}},true);
   d.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=f.iframe.getBoundingClientRect();zoomAt(r.left+e.clientX*V.z,r.top+e.clientY*V.z,Math.exp(-e.deltaY*.01))}},{passive:false,capture:true});
 }
 const px=v=>parseFloat(v)||0, r1=v=>Math.round(v*10)/10;
+/* 21 Dec: what kind of thing an element is, shown as a Figma-style badge */
+const KIND_IC={
+ text:'<i>T</i>',
+ frame:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 1.5v9M8 1.5v9M1.5 4h9M1.5 8h9"/></svg>',
+ row:'<svg viewBox="0 0 12 12" fill="currentColor"><rect x="1" y="2.5" width="2.6" height="7" rx=".6"/><rect x="4.7" y="2.5" width="2.6" height="7" rx=".6"/><rect x="8.4" y="2.5" width="2.6" height="7" rx=".6"/></svg>',
+ col:'<svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.5" y="1" width="7" height="2.6" rx=".6"/><rect x="2.5" y="4.7" width="7" height="2.6" rx=".6"/><rect x="2.5" y="8.4" width="7" height="2.6" rx=".6"/></svg>',
+ grid:'<svg viewBox="0 0 12 12" fill="currentColor"><rect x="1.5" y="1.5" width="4" height="4" rx=".6"/><rect x="6.5" y="1.5" width="4" height="4" rx=".6"/><rect x="1.5" y="6.5" width="4" height="4" rx=".6"/><rect x="6.5" y="6.5" width="4" height="4" rx=".6"/></svg>',
+ image:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><rect x="1.2" y="1.8" width="9.6" height="8.4" rx="1.2"/><path d="M1.5 9l3-3 2.3 2.3L8.4 6.8 10.5 9"/><circle cx="8" cy="4.3" r=".9" fill="currentColor" stroke="none"/></svg>',
+ icon:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M6 1.2l4.8 4.8L6 10.8 1.2 6z"/><circle cx="6" cy="6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+ button:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><rect x="1" y="3" width="10" height="6" rx="3"/><path d="M4 6h4"/></svg>',
+ input:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><rect x="1" y="3" width="10" height="6" rx="1.2"/><path d="M4 4.5v3"/></svg>'};
+const KIND_NM={text:'Text',frame:'Frame',row:'Auto layout · row',col:'Auto layout · column',grid:'Grid',image:'Image',icon:'Icon',button:'Button',input:'Input'};
+function kindOf(e,w){if(!e||e.nodeType!==1)return 'frame';const t=e.tagName.toLowerCase(),c=w.getComputedStyle(e);
+  if(/^(input|textarea|select)$/.test(t))return 'input';
+  if(/^(img|picture|video|canvas)$/.test(t)||/url\(/.test(c.backgroundImage))return 'image';
+  if(t==='svg'||e.closest('svg'))return 'icon';
+  const kids=[...e.children];if(kids.length===1&&kids[0].tagName.toLowerCase()==='svg'&&!hasText(e)&&e.getBoundingClientRect().width<=48)return 'icon';
+  if(t==='button'||t==='a'||e.getAttribute('role')==='button'||(e.dataset&&e.dataset.pa))return 'button';
+  if(hasText(e))return 'text';
+  if(/grid/.test(c.display))return 'grid';
+  if(/flex/.test(c.display))return c.flexDirection.startsWith('column')?'col':'row';
+  return 'frame'}
+/* Fixed / Hug / Fill, worked out the way Figma means them: Hug = sized by its content, Fill = stretched by its parent, else Fixed */
+const SZC=new WeakMap();
+/* the width/height a stylesheet asks for (last matching rule wins; inline style first) — a % size means the parent sets it, i.e. Fill */
+function specOf(e,prop){if(e.style&&e.style.getPropertyValue(prop))return e.style.getPropertyValue(prop);let v='';const walk=rs=>{for(const r of rs){try{if(r.cssRules&&!r.selectorText)walk(r.cssRules);else if(r.selectorText&&r.style.getPropertyValue(prop)&&e.matches(r.selectorText))v=r.style.getPropertyValue(prop)}catch(x){}}};
+  for(const sh of e.ownerDocument.styleSheets){try{walk(sh.cssRules)}catch(x){}}return v}
+function sizing(e,w){const k=SZC.get(e);if(k&&Date.now()-k.t<2500)return k;const r=e.getBoundingClientRect(),c=w.getComputedStyle(e);
+  /* probe the element with its size freed, then put its style back in the same task (nothing paints in between):
+     Hug = same size as its content; Fill = same size with no width/height of its own (the layout stretches it); else Fixed */
+  const st=e.getAttribute('style');const probe=props=>{for(const [k2,v] of props)e.style.setProperty(k2,v,'important');const q=e.getBoundingClientRect();if(st==null)e.removeAttribute('style');else e.setAttribute('style',st);return q};
+  const T=[['transition','none']];let iw=r.width,ih=r.height,aw=-1,ah=-1;
+  try{iw=probe(T.concat([['width','max-content'],['min-width','0'],['max-width','none'],['flex','none']])).width;
+    ih=probe(T.concat([['height','auto'],['min-height','0'],['max-height','none'],['flex','none'],['align-self','flex-start']])).height;
+    aw=probe(T.concat([['width','auto'],['min-width','0'],['max-width','none']])).width;
+    ah=probe(T.concat([['height','auto'],['min-height','0'],['max-height','none']])).height}catch(x){}
+  const abs=/absolute|fixed/.test(c.position),rel=v=>/%|fill-available|stretch|vw|vh/.test(v||''),m=(cur,intr,auto,spec)=>Math.abs(cur-intr)<.75?'Hug':!abs&&(Math.abs(cur-auto)<.75||rel(spec))?'Fill':'Fixed';
+  const o={w:m(r.width,iw,aw,specOf(e,'width')),h:m(r.height,ih,ah,specOf(e,'height')),t:Date.now()};SZC.set(e,o);return o}
+function badges(e,w,f,r){const k=kindOf(e,w),H=(f.iframe&&f.iframe.height)||844,s=sizing(e,w),z=V.z||1,kh=22/z;
+  const top=r.top-kh<-40/z?r.top+2/z:r.top-kh;
+  return `<div class="ov-k" title="${KIND_NM[k]}" style="left:${r.left}px;top:${top}px">${KIND_IC[k]}</div>`+
+    `<div class="ov-sz" style="left:${r.left+r.width/2}px;top:${Math.min(r.bottom+4/z,H-40/z)}px"><b>W</b>${s.w} ${r1(r.width)}px<br><b>H</b>${s.h} ${r1(r.height)}px</div>`}
 function drawOv(id,clear){
   const el=els.get(id);if(!el)return;const ov=el.querySelector('.sc-ov'),f=frames.get(id);
   {const it=item(id),c=it&&it.crop;ov.style.transform=c?`translate(${-c.x}px,${-c.y}px)`:''}
-  if(clear||mode!=='inspect'||insp.id!==id||!f||!f.win){ov.innerHTML='';return}
+  const isHov=insp.id===id,isPin=insp.pinId===id&&insp.pin&&insp.pin.isConnected;
+  if(clear||mode!=='inspect'||!f||!f.win||(!isHov&&!isPin)){ov.innerHTML='';return}
   const w=f.win,h=[];
-  for(const e of insp.hl){const r=e.getBoundingClientRect();h.push(`<div class="ov-hl" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px"></div>`)}
-  const hv=insp.hover;
-  if(hv&&hv!==insp.pin&&hv.getBoundingClientRect){const r=hv.getBoundingClientRect(),c=w.getComputedStyle(hv);
+  if(isHov||isPin)for(const e of insp.hl){if(e.ownerDocument!==f.doc)continue;const r=e.getBoundingClientRect();h.push(`<div class="ov-hl" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px"></div>`)}
+  const hv=isHov?insp.hover:null,pin=isPin?insp.pin:null,ok=x=>x&&x.getBoundingClientRect;
+  if(ok(hv)&&hv!==pin){const r=hv.getBoundingClientRect(),c=w.getComputedStyle(hv);
     const m=[px(c.marginTop),px(c.marginRight),px(c.marginBottom),px(c.marginLeft)],b=[px(c.borderTopWidth),px(c.borderRightWidth),px(c.borderBottomWidth),px(c.borderLeftWidth)],p=[px(c.paddingTop),px(c.paddingRight),px(c.paddingBottom),px(c.paddingLeft)];
     if(m.some(v=>v>0))h.push(`<div class="ov-m" style="left:${r.left-m[3]}px;top:${r.top-m[0]}px;width:${r.width+m[1]+m[3]}px;height:${r.height+m[0]+m[2]}px;border-width:${m.map(v=>Math.max(0,v)+'px').join(' ')}"></div>`);
     if(p.some(v=>v>0))h.push(`<div class="ov-p" style="left:${r.left+b[3]}px;top:${r.top+b[0]}px;width:${r.width-b[1]-b[3]}px;height:${r.height-b[0]-b[2]}px;border-width:${p.map(v=>v+'px').join(' ')}"></div>`);
     h.push(`<div class="ov-c" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px"></div>`);
-    if(!insp.pin)h.push(`<div class="ov-sz" style="left:${r.left+r.width/2}px;top:${Math.min(r.bottom+4,(f.iframe.height||844)-18)}px">${r1(r.width)} × ${r1(r.height)}</div>`)}
-  if(insp.pin&&insp.pin.isConnected){const r=insp.pin.getBoundingClientRect();h.push(`<div class="ov-pin" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px"></div><div class="ov-sz" style="left:${r.left+r.width/2}px;top:${Math.min(r.bottom+4,(f.iframe.height||844)-18)}px">${r1(r.width)} × ${r1(r.height)}</div>`);
-    if(hv&&hv!==insp.pin&&hv.getBoundingClientRect)h.push(...dist(r,hv.getBoundingClientRect()))}
+    if(!pin)h.push(badges(hv,w,f,r))}
+  if(pin){const r=pin.getBoundingClientRect(),z=V.z||1;
+    if(!(ok(hv)&&hv!==pin)){const cx=r.left+r.width/2,cy=r.top+r.height/2,lw=1/z;/* dashed guides to the screen edges, as Figma draws for a selection */
+      if(r.top>1)h.push(`<div class="ov-g" style="left:${cx}px;top:0;height:${r.top}px;border-left-width:${lw}px"></div>`);
+      if(r.left>1)h.push(`<div class="ov-g" style="top:${cy}px;left:0;width:${r.left}px;border-top-width:${lw}px"></div>`)}
+    h.push(`<div class="ov-pin" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px"></div>`+badges(pin,w,f,r));
+    if(ok(hv)&&hv!==pin)h.push(...dist(r,hv.getBoundingClientRect()))}
   ov.innerHTML=h.join('');
 }
-function dist(a,b){const out=[],L=(x1,y1,x2,y2)=>{const v=r1(Math.abs(x2-x1)+Math.abs(y2-y1));if(v<.5)return;if(x1===x2)out.push(`<div class="ov-d" style="left:${x1}px;top:${Math.min(y1,y2)}px;width:1px;height:${Math.abs(y2-y1)}px"></div>`);else out.push(`<div class="ov-d" style="top:${y1}px;left:${Math.min(x1,x2)}px;height:1px;width:${Math.abs(x2-x1)}px"></div>`);out.push(`<div class="ov-dl" style="left:${(x1+x2)/2}px;top:${(y1+y2)/2}px">${v}</div>`)};
+function dist(a,b){const out=[],L=(x1,y1,x2,y2)=>{const v=r1(Math.abs(x2-x1)+Math.abs(y2-y1));if(v<.5)return;if(x1===x2)out.push(`<div class="ov-d" style="left:${x1}px;top:${Math.min(y1,y2)}px;width:${1/(V.z||1)}px;height:${Math.abs(y2-y1)}px"></div>`);else out.push(`<div class="ov-d" style="top:${y1}px;left:${Math.min(x1,x2)}px;height:${1/(V.z||1)}px;width:${Math.abs(x2-x1)}px"></div>`);out.push(`<div class="ov-dl" style="left:${(x1+x2)/2}px;top:${(y1+y2)/2}px">${v}</div>`)};
   const inn=(o,i)=>i.left>=o.left-.5&&i.right<=o.right+.5&&i.top>=o.top-.5&&i.bottom<=o.bottom+.5;
   if(inn(a,b)||inn(b,a)){const o=inn(a,b)?a:b,i=o===a?b:a,cx=(i.left+i.right)/2,cy=(i.top+i.bottom)/2;L(cx,o.top,cx,i.top);L(cx,i.bottom,cx,o.bottom);L(o.left,cy,i.left,cy);L(i.right,cy,o.right,cy);return out}
   const ot=Math.max(a.top,b.top),ob=Math.min(a.bottom,b.bottom),ol=Math.max(a.left,b.left),or=Math.min(a.right,b.right);
@@ -613,8 +715,8 @@ function panel(){
   if(mode==='inspect'){P.innerHTML=inspectPanel();wireInspect();return}
   const its=[...sel].map(item).filter(Boolean);
   if(!its.length){P.innerHTML=sec(esc(B.title||'Board'),`<div class="hint">${B.items.filter(i=>i.type==='screen').length} live screens · ${B.items.filter(i=>i.type==='text').length} text blocks · ${B.items.filter(i=>i.type==='node').length} flow blocks · ${B.items.filter(i=>i.type==='arrow').length} arrows</div>`)+
-    sec('Tools',`<div class="hint"><kbd>V</kbd> Move · drag items, drag empty space to select, <kbd>Space</kbd>+drag or scroll to pan, <kbd>⌘</kbd>+scroll / pinch to zoom<br><kbd>I</kbd> Interact · click through the live app inside a screen<br><kbd>D</kbd> Inspect · hover for specs, click to pin, hover another element for spacing<br><kbd>T</kbd> Text · click to add, double-click to edit<br><kbd>N</kbd> Flow block · click to place a screen, sheet, decision, start/end or group<br><kbd>A</kbd> Arrow · drag from one item to another, double-click the label to edit<br><kbd>⌘.</kbd> hide / show panels · <kbd>⌘Z</kbd> undo · <kbd>⌘D</kbd> duplicate · <kbd>⌫</kbd> delete · <kbd>⇧1</kbd> fit</div>`)+
-    STATIC?sec('Live source',`<div class="hint">Screens run the published Ops app and replay their steps on load, so they show its current UI. This copy is view only: changes made here aren't saved.</div>`):sec('Live source',`<div class="hint">Screens run the last build in <code>ops-app/dist</code>, made from <code>deck.html</code>. After a deck change run <code>python3 build_ops.py</code>, then <b>Reload screens</b>. Each screen replays its recipe on load, so it always shows the current UI.</div>`);return}
+    sec('Tools',`<div class="hint"><kbd>V</kbd> Move · drag items, drag empty space to select, <kbd>Space</kbd>+drag or scroll to pan, <kbd>⌘</kbd>+scroll / pinch to zoom<br><kbd>I</kbd> Interact · click through the live app inside a screen<br><kbd>D</kbd> Inspect · hover for specs, click to select, hover another element for spacing<br><kbd>T</kbd> Text · click to add, double-click to edit<br><kbd>N</kbd> Flow block · click to place a screen, sheet, decision, start/end or group<br><kbd>A</kbd> Arrow · drag from one item to another, double-click the label to edit<br><kbd>⌘.</kbd> hide / show panels · <kbd>⌘Z</kbd> undo · <kbd>⌘D</kbd> duplicate · <kbd>⌫</kbd> delete · <kbd>⇧1</kbd> fit</div>`)+
+    (STATIC?sec('Live source',`<div class="hint">Screens run the published Ops app and replay their steps on load, so they show its current UI. This copy is view only: changes made here aren't saved.</div>`):sec('Live source',`<div class="hint">Screens run the last build in <code>ops-app/dist</code>, made from <code>deck.html</code>. After a deck change run <code>python3 build_ops.py</code>, then <b>Reload screens</b>. Each screen replays its recipe on load, so it always shows the current UI.</div>`));return}
   if(its.length>1){P.innerHTML=sec(`${its.length} selected`,`<div class="p-h"><small>Align</small></div><div class="seg">${[['l','Left'],['ch','Centre'],['r','Right'],['t','Top'],['cv','Middle'],['b','Bottom']].map(([k,t])=>`<button data-al="${k}">${t}</button>`).join('')}</div><div class="p-h" style="margin-top:12px"><small>Distribute</small></div><div class="seg"><button data-al="dh">Horizontal gaps</button><button data-al="dv">Vertical gaps</button></div>`);
     P.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>align(b.dataset.al));return}
   const it=its[0];
@@ -650,13 +752,15 @@ function align(k){const its=[...sel].map(item).filter(i=>i&&i.type!=='arrow');if
   for(const {i,r} of rs){if(k==='l')i.x=b.x;if(k==='r')i.x=b.x+b.w-r.w;if(k==='ch')i.x=Math.round(b.x+b.w/2-r.w/2);if(k==='t')i.y=b.y;if(k==='b')i.y=b.y+b.h-r.h;if(k==='cv')i.y=Math.round(b.y+b.h/2-r.h/2)}
   if(k==='dh'||k==='dv'){const H=k==='dh',s=rs.slice().sort((a,c)=>H?a.r.x-c.r.x:a.r.y-c.r.y),tot=s.reduce((t,o)=>t+(H?o.r.w:o.r.h),0),gap=((H?b.w:b.h)-tot)/(s.length-1);let p=H?b.x:b.y;for(const o of s){if(H)o.i.x=Math.round(p);else o.i.y=Math.round(p);p+=(H?o.r.w:o.r.h)+gap}}
   render();save()}
+function inspTarget(){if(insp.pin&&insp.pinId&&insp.pin.isConnected)return{id:insp.pinId,f:frames.get(insp.pinId),e:insp.pin};return{id:insp.id,f:insp.id&&frames.get(insp.id),e:insp.hover}}
 function inspectPanel(){
-  const f=insp.id&&frames.get(insp.id),e=insp.pin||insp.hover;
+  const {f,e}=inspTarget();
   let h='';
-  if(!f||!f.win)return sec('Inspect','<div class="hint">Hover any element inside a live screen to read its specs. Click to pin it, then hover another element to measure the spacing between them. <kbd>Esc</kbd> unpins.</div>');
+  if(!f||!f.win)return sec('Inspect','<div class="hint">Hover any element inside a live screen to read its specs. Click to select it, then hover another element to measure the spacing between them. <kbd>Esc</kbd> deselects.</div>');
   if(e&&e.nodeType===1&&e!==f.doc.documentElement){
     const w=f.win,c=w.getComputedStyle(e),r=e.getBoundingClientRect(),cls=(typeof e.className==='string'?e.className:'').trim().split(/\s+/).filter(Boolean).slice(0,3).map(x=>'.'+x).join('');
-    h+=sec(insp.pin?'Pinned element':'Hovered element',kv([['Element',esc(e.tagName.toLowerCase()+cls)],['Size',`${r1(r.width)} × ${r1(r.height)}`],['Position',`x ${r1(r.left)}  y ${r1(r.top)}`],e.dataset&&e.dataset.pa?['Action',esc('data-pa="'+e.dataset.pa+'"')]:null]),`<small>${insp.pin?'Esc to unpin':'click to pin'}</small>`);
+    const kd=kindOf(e,w),sz=sizing(e,w);
+    h+=sec(insp.pin?'Selected':'Hovered',kv([['Type',`<span class="kd">${KIND_IC[kd]}${KIND_NM[kd]}</span>`],['Element',esc(e.tagName.toLowerCase()+cls)],['Width',`${sz.w} · ${r1(r.width)}px`],['Height',`${sz.h} · ${r1(r.height)}px`],['Position',`x ${r1(r.left)}  y ${r1(r.top)}`],e.dataset&&e.dataset.pa?['Action',esc('data-pa="'+e.dataset.pa+'"')]:null]),`<small>${insp.pin?'Esc to deselect':'click to select'}</small>`);
     const txt=(e.innerText||'').trim();
     if(txt){const fam=c.fontFamily.split(',')[0].replace(/["']/g,''),lh=c.lineHeight==='normal'?'normal':r1(px(c.lineHeight))+'px';
       h+=sec('Typography',kv([['Font',esc(fam)],['Weight',c.fontWeight],['Size',r1(px(c.fontSize))+'px'],['Line height',lh],['Letter spacing',c.letterSpacing==='normal'?'0':c.letterSpacing],['Colour',`<i class="sw" style="background:${c.color}"></i>${hex(c.color)}`],c.textAlign!=='start'?['Align',c.textAlign]:null,c.textTransform!=='none'?['Transform',c.textTransform]:null,['Text',esc(txt.slice(0,60))+(txt.length>60?'…':'')]]))}
@@ -678,8 +782,8 @@ function screenScan(f){const d=f.doc,w=f.win,ty=new Map(),co=new Map(),H=(f.ifra
     if(!transparent(c.backgroundColor)){const ck=hex(c.backgroundColor);if(!co.has(ck))co.set(ck,{k:ck,raw:c.backgroundColor,n:0,use:new Set(),els:[]});const o=co.get(ck);o.n++;o.use.add('fill');o.els.push(e)}}
   return{ty:[...ty.values()].sort((a,b)=>b.size-a.size||b.w-a.w),co:[...co.values()].sort((a,b)=>b.n-a.n)}}
 function wireInspect(){
-  const f=insp.id&&frames.get(insp.id);if(!f||!f.win)return;
-  const css=$('#pCss');if(css)css.onclick=()=>{const e=insp.pin||insp.hover,c=f.win.getComputedStyle(e),r=e.getBoundingClientRect(),L=[`width: ${r1(r.width)}px;`,`height: ${r1(r.height)}px;`];
+  const T0=inspTarget(),f=T0.f;if(!f||!f.win)return;
+  const css=$('#pCss');if(css)css.onclick=()=>{const e=T0.e,c=f.win.getComputedStyle(e),r=e.getBoundingClientRect(),L=[`width: ${r1(r.width)}px;`,`height: ${r1(r.height)}px;`];
     if((e.innerText||'').trim())L.push(`font-family: ${c.fontFamily.split(',')[0]};`,`font-size: ${c.fontSize};`,`font-weight: ${c.fontWeight};`,`line-height: ${c.lineHeight};`,c.letterSpacing!=='normal'?`letter-spacing: ${c.letterSpacing};`:'',`color: ${hex(c.color).split(' ')[0]};`);
     if(c.padding!=='0px')L.push(`padding: ${c.padding};`);if(/flex|grid/.test(c.display))L.push(`display: ${c.display};`,c.display.includes('flex')?`flex-direction: ${c.flexDirection};`:'',c.gap!=='normal'?`gap: ${c.gap};`:'',`align-items: ${c.alignItems};`,`justify-content: ${c.justifyContent};`);
     if(!transparent(c.backgroundColor))L.push(`background: ${hex(c.backgroundColor).split(' ')[0]};`);if(c.borderRadius!=='0px')L.push(`border-radius: ${c.borderRadius};`);if(px(c.borderTopWidth))L.push(`border: ${c.borderTopWidth} ${c.borderTopStyle} ${hex(c.borderTopColor).split(' ')[0]};`);if(c.boxShadow!=='none')L.push(`box-shadow: ${c.boxShadow};`);
@@ -688,7 +792,7 @@ function wireInspect(){
   const row=(o,label,i,kind)=>`<div class="st-row" data-k="${kind}" data-i="${i}"><span class="s">${label}</span><span class="n">×${o.els.length}</span></div>`;
   $('#pStyles').innerHTML=s.ty.map((o,i)=>row(o,esc(o.k),i,'t')).join('')||'<div class="hint">No text</div>';
   $('#pCols').innerHTML=s.co.map((o,i)=>row(o,`<i class="sw" style="background:${o.raw}"></i>${esc(o.k)} <span class="n">${[...o.use].join(' + ')}</span>`,i,'c')).join('');
-  $('#panel').querySelectorAll('.st-row').forEach(r=>{const o=(r.dataset.k==='t'?s.ty:s.co)[+r.dataset.i];r.onmouseenter=()=>{insp.hl=o.els;drawOv(insp.id)};r.onmouseleave=()=>{insp.hl=[];drawOv(insp.id)}});
+  $('#panel').querySelectorAll('.st-row').forEach(r=>{const o=(r.dataset.k==='t'?s.ty:s.co)[+r.dataset.i];r.onmouseenter=()=>{insp.hl=o.els;drawOv(T0.id)};r.onmouseleave=()=>{insp.hl=[];drawOv(T0.id)}});
 }
 window.addEventListener('resize',()=>applyView());
 window.addEventListener('hashchange',()=>location.reload());

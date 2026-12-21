@@ -1,5 +1,5 @@
 {
- "title": "Work flows \u00b7 V3",
+ "title": "Work flows · V3",
  "recipes": {
   "mcStart": [
    {
@@ -461,6 +461,70 @@
     "eval": "const x=document.querySelector('[data-pa=\"fmsheetx\"]');if(x)x.click();",
     "after": 1200
    }
+  ],
+  "wbHome": [
+   {
+    "wait": 600
+   }
+  ],
+  "wbOpen": [
+   {
+    "click": "[data-pa=\"wb\"]",
+    "after": 900
+   }
+  ],
+  "avOpen": [
+   {
+    "click": "[data-pa=\"avail\"]",
+    "after": 900
+   }
+  ],
+  "avOn": [
+   {
+    "use": "avOpen"
+   },
+   {
+    "click": "[data-pa=\"availstart\"]",
+    "after": 900
+   }
+  ],
+  "avBusy": [
+   {
+    "click": "[data-pa=\"pool\"][data-i=\"0\"]",
+    "after": 900
+   },
+   {
+    "click": "[data-pa=\"bike\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"bkscan\"][data-v=\"ok\"]",
+    "after": 1000
+   },
+   {
+    "press": "Enter",
+    "on": ".sl-tr",
+    "after": 2500
+   },
+   {
+    "click": "[data-pa=\"dashmore\"]",
+    "after": 900
+   },
+   {
+    "click": "[data-pa=\"ovmin\"]",
+    "after": 1200
+   },
+   {
+    "click": "[data-pa=\"back\"]",
+    "after": 1000
+   },
+   {
+    "use": "avOn"
+   },
+   {
+    "click": "[data-pa=\"availend\"]",
+    "after": 900
+   }
   ]
  },
  "items": [
@@ -471,7 +535,7 @@
    "y": 0,
    "w": 2400,
    "style": "h1",
-   "text": "Ops app \u00b7 Work flows"
+   "text": "Ops app · Work flows"
   },
   {
    "id": "t2",
@@ -554,7 +618,7 @@
    "y": 420,
    "w": 4130,
    "h": 1160,
-   "text": "1 \u00b7 Start a task (every role)\nHome \u2192 pick a bike \u2192 RnM home \u2192 work the tasks \u2192 finish. One task runs at a time."
+   "text": "1 · Start a task (every role)\nHome → pick a bike → RnM home → work the tasks → finish. One task runs at a time."
   },
   {
    "id": "n11",
@@ -563,7 +627,7 @@
    "x": 70,
    "y": 810,
    "w": 220,
-   "text": "Home \u00b7 My Tasks\nOne tile per task pool, with its pending count"
+   "text": "Home · My Tasks\nOne tile per task pool, with its pending count"
   },
   {
    "id": "n12",
@@ -600,7 +664,7 @@
    "x": 960,
    "y": 810,
    "w": 240,
-   "text": "Pool bike list\nSearch when more than 10 bikes\nSource / tag chips + Sort when more than 8\nResume bar if a task is paused"
+   "text": "Pool bike list\nSearch, filter bar and Sort follow the pool's listing setting (Workflow builder). Auto: search over 10 bikes, filter bar + Sort over 8\nFooter opens into a metric card at the end of the list\nResume bar if a task is paused"
   },
   {
    "id": "n16",
@@ -609,7 +673,7 @@
    "x": 960,
    "y": 590,
    "w": 240,
-   "text": "Not a valid bike QR\n\u201cScan the QR on the bike\u2019s stem.\u201d"
+   "text": "Not a valid bike QR\n“Scan the QR on the bike’s stem.”"
   },
   {
    "id": "n17",
@@ -637,7 +701,7 @@
    "x": 1860,
    "y": 810,
    "w": 240,
-   "text": "Start sheet\nBike \u00b7 Scan bike \u00b7 N Work to be done\nSlider unlocks after the scan"
+   "text": "Start sheet\nBike · Scan bike · N Work to be done\nSlider unlocks after the scan"
   },
   {
    "id": "n20",
@@ -646,7 +710,7 @@
    "x": 1860,
    "y": 1250,
    "w": 240,
-   "text": "Task ongoing on another bike\n\u201cEnd it to start work on this bike\u201d \u00b7 no scanner, no slider"
+   "text": "Task ongoing on another bike\n“End it to start work on this bike” · no scanner, no slider"
   },
   {
    "id": "n21",
@@ -655,7 +719,7 @@
    "x": 2310,
    "y": 810,
    "w": 240,
-   "text": "RnM home\nn/N Open tasks \u00b7 progress ring \u00b7 timer\nDock: RnM home \u00b7 Spares \u00b7 Essentials \u00b7 Info\n\u22ee Pause task \u00b7 End task"
+   "text": "RnM home\nn/N Open tasks · progress ring · timer\nDock: RnM home · Spares · Essentials · Info\n⋮ Pause task · End task"
   },
   {
    "id": "n22",
@@ -664,7 +728,7 @@
    "x": 2760,
    "y": 590,
    "w": 240,
-   "text": "Task screen\nChecklist, Penalty, Electrical, Resolve faults\u2026\nIts Finish returns to RnM home"
+   "text": "Task screen\nChecklist, Penalty, Electrical, Resolve faults…\nIts Finish returns to RnM home"
   },
   {
    "id": "n23",
@@ -683,7 +747,7 @@
    "x": 2310,
    "y": 1250,
    "w": 240,
-   "text": "End task sheet\nOpen tasks \u00b7 N\nCancel \u00b7 End task"
+   "text": "End task sheet\nOpen tasks · N\nCancel · End task"
   },
   {
    "id": "n25",
@@ -692,7 +756,7 @@
    "x": 2770,
    "y": 1250,
    "w": 220,
-   "text": "Task ended\nJob logged \u00b7 bike marked done"
+   "text": "Task ended\nJob logged · bike marked done"
   },
   {
    "id": "n26",
@@ -711,7 +775,7 @@
    "x": 3210,
    "y": 1250,
    "w": 240,
-   "text": "N items pending in your sparecard\nHand them to Inventory \u00b7 hold \u201cUnblock app\u201d 5 s"
+   "text": "N items pending in your sparecard\nHand them to Inventory · hold “Unblock app” 5 s"
   },
   {
    "id": "n28",
@@ -720,7 +784,7 @@
    "x": 3670,
    "y": 810,
    "w": 220,
-   "text": "Job finished\nBike marked done \u00b7 back to the list"
+   "text": "Job finished\nBike marked done · back to the list"
   },
   {
    "id": "a29",
@@ -792,7 +856,7 @@
    "type": "arrow",
    "from": "n18",
    "to": "n19",
-   "label": "Valid scan \u00b7 opens pre-scanned",
+   "label": "Valid scan · opens pre-scanned",
    "fs": "r",
    "ts": "t"
   },
@@ -818,7 +882,7 @@
    "type": "arrow",
    "from": "n19",
    "to": "n21",
-   "label": "Scan, then slide \u201cStart task\u201d"
+   "label": "Scan, then slide “Start task”"
   },
   {
    "id": "a41",
@@ -842,7 +906,7 @@
    "type": "arrow",
    "from": "n23",
    "to": "n22",
-   "label": "No \u00b7 tap a task tile",
+   "label": "No · tap a task tile",
    "fs": "t",
    "ts": "b"
   },
@@ -861,7 +925,7 @@
    "type": "arrow",
    "from": "n23",
    "to": "n26",
-   "label": "Yes \u00b7 \u201cFinish task\u201d"
+   "label": "Yes · “Finish task”"
   },
   {
    "id": "a46",
@@ -894,7 +958,7 @@
    "type": "arrow",
    "from": "n21",
    "to": "n24",
-   "label": "\u22ee \u203a End task",
+   "label": "⋮ › End task",
    "fs": "b",
    "ts": "t"
   },
@@ -912,7 +976,7 @@
    "y": 1470,
    "w": 480,
    "style": "note",
-   "text": "Pools by role \u00b7 Captain: Assessment, Deploy \u00b7 Service advisor: Assessment & fault marking, QC, Fault marking \u00b7 Mechanic: Repair \u00b7 Shift incharge: Allocation"
+   "text": "Pools by role · Captain: Assessment, Deploy · Service advisor: Assessment & fault marking, QC, Fault marking · Mechanic: Repair · Shift incharge: Allocation"
   },
   {
    "id": "t52",
@@ -921,7 +985,7 @@
    "y": 1470,
    "w": 480,
    "style": "note",
-   "text": "Pause (\u22ee or system back) returns to the list with a Resume bar and stops the clock. The scan button is disabled while a task is ongoing."
+   "text": "Pause (⋮ or system back) returns to the list with a Resume bar and stops the clock. The scan button is disabled while a task is ongoing."
   },
   {
    "id": "t53",
@@ -940,7 +1004,7 @@
    "y": 1800,
    "w": 5480,
    "h": 1160,
-   "text": "2 \u00b7 Checklist\nPart-by-part check across one or more lists (Assessment, Periodic, Monsoon, Quality). Captain: Assessment \u00b7 Mechanic: Periodic + Monsoon \u00b7 Service advisor: Assessment / Quality with \u201cmark all\u201d."
+   "text": "2 · Checklist\nPart-by-part check across one or more lists (Assessment, Periodic, Monsoon, Quality). Captain: Assessment · Mechanic: Periodic + Monsoon · Service advisor: Assessment / Quality with “mark all”."
   },
   {
    "id": "n55",
@@ -980,7 +1044,7 @@
    "x": 960,
    "y": 2410,
    "w": 240,
-   "text": "Several lists\nTabs: Assessment \u00b7 Periodic \u00b7 Monsoon \u00b7 Quality\nProgress counts every list",
+   "text": "Several lists\nTabs: Assessment · Periodic · Monsoon · Quality\nProgress counts every list",
    "ui": [
     "u2b"
    ]
@@ -992,7 +1056,7 @@
    "x": 1410,
    "y": 2190,
    "w": 240,
-   "text": "Part card (current part)\nPhoto + 2-line description \u00b7 View more\nSkip (if on) \u00b7 Mark fault \u00b7 Good\nGood reads \u201cDone\u201d on Periodic / Monsoon",
+   "text": "Part card (current part)\nPhoto + 2-line description · View more\nSkip (if on) · Mark fault · Good\nGood reads “Done” on Periodic / Monsoon",
    "ui": [
     "u2b"
    ]
@@ -1014,7 +1078,7 @@
    "x": 2310,
    "y": 1970,
    "w": 240,
-   "text": "Marked Good\nCard flies off \u00b7 next pending part centred"
+   "text": "Marked Good\nCard flies off · next pending part centred"
   },
   {
    "id": "n62",
@@ -1023,7 +1087,7 @@
    "x": 2310,
    "y": 2190,
    "w": 240,
-   "text": "Skipped\nListed as \u201cSkipped\u201d, counts as answered"
+   "text": "Skipped\nListed as “Skipped”, counts as answered"
   },
   {
    "id": "n63",
@@ -1032,7 +1096,7 @@
    "x": 1870,
    "y": 2602,
    "w": 220,
-   "text": "\u201cdetails\u201d setting on?",
+   "text": "“details” setting on?",
    "h": 130
   },
   {
@@ -1042,7 +1106,7 @@
    "x": 2310,
    "y": 2630,
    "w": 240,
-   "text": "Mark-fault sheet\nPart \u00b7 N on bike \u00b7 S/N if serialised\nDamage \u00b7 Worn out \u00b7 Cuts \u00b7 Loose \u00b7 Not working \u00b7 Missing\nMissing clears the others",
+   "text": "Mark-fault sheet\nPart · N on bike · S/N if serialised\nDamage · Worn out · Cuts · Loose · Not working · Missing\nMissing clears the others",
    "ui": [
     "u2c"
    ]
@@ -1054,7 +1118,7 @@
    "x": 2760,
    "y": 2630,
    "w": 240,
-   "text": "Marked faulty\nReasons saved \u00b7 \u201cN faulty\u201d on the counter"
+   "text": "Marked faulty\nReasons saved · “N faulty” on the counter"
   },
   {
    "id": "n66",
@@ -1063,7 +1127,7 @@
    "x": 3210,
    "y": 2190,
    "w": 240,
-   "text": "Checked accordion\n\u201cChecked \u00b7 N \u00b7 N faulty\u201d, faulty on top\nTap a row to change its answer",
+   "text": "Checked accordion\n“Checked · N · N faulty”, faulty on top\nTap a row to change its answer",
    "ui": [
     "u2d"
    ]
@@ -1095,7 +1159,7 @@
    "x": 4110,
    "y": 1970,
    "w": 240,
-   "text": "\u201cNext: <list>\u201d\nOpens the next tab",
+   "text": "“Next: <list>”\nOpens the next tab",
    "ui": [
     "u2e"
    ]
@@ -1201,7 +1265,7 @@
    "type": "arrow",
    "from": "n63",
    "to": "n65",
-   "label": "Off \u00b7 marked at once",
+   "label": "Off · marked at once",
    "fs": "b",
    "ts": "b"
   },
@@ -1257,7 +1321,7 @@
    "type": "arrow",
    "from": "n67",
    "to": "n59",
-   "label": "Yes \u00b7 next pending part",
+   "label": "Yes · next pending part",
    "fs": "t",
    "ts": "t",
    "dash": true
@@ -1318,7 +1382,7 @@
    "y": 2850,
    "w": 480,
    "style": "note",
-   "text": "\u201cMark all\u201d on (Service advisor / QC): buttons read \u201cMark N remaining as good and continue / finish\u201d and stay enabled."
+   "text": "“Mark all” on (Service advisor / QC): buttons read “Mark N remaining as good and continue / finish” and stay enabled."
   },
   {
    "id": "t97",
@@ -1337,7 +1401,7 @@
    "y": 3180,
    "w": 5030,
    "h": 1160,
-   "text": "3 \u00b7 Electrical faults + debug flow\nFaults the bike reports. The mechanic debugs each code, marks faulty parts (spares requested), fits them, then runs the check to clear the codes."
+   "text": "3 · Electrical faults + debug flow\nFaults the bike reports. The mechanic debugs each code, marks faulty parts (spares requested), fits them, then runs the check to clear the codes."
   },
   {
    "id": "n99",
@@ -1355,7 +1419,7 @@
    "x": 510,
    "y": 3570,
    "w": 240,
-   "text": "Electrical faults\nLive rows by category: TEL \u00b7 MCS \u00b7 Motor \u00b7 BMS\nTiles: Run electrical check \u00b7 History \u00b7 Add faults\n\u201cHow to resolve electrical faults?\u201d accordion"
+   "text": "Electrical faults\nLive rows by category: TEL · MCS · Motor · BMS\nTiles: Run electrical check · History · Add faults\n“How to resolve electrical faults?” accordion"
   },
   {
    "id": "n101",
@@ -1374,7 +1438,7 @@
    "x": 1410,
    "y": 3350,
    "w": 240,
-   "text": "Debug flow\nFault name, then Step 1\u2026n: part + what to check\n\u201ci\u201d shows description + N times in 7 days"
+   "text": "Debug flow\nFault name, then Step 1…n: part + what to check\n“i” shows description + N times in 7 days"
   },
   {
    "id": "n103",
@@ -1392,7 +1456,7 @@
    "x": 1410,
    "y": 4010,
    "w": 240,
-   "text": "History\nLast 7 days \u00b7 N times per fault"
+   "text": "History\nLast 7 days · N times per fault"
   },
   {
    "id": "n105",
@@ -1401,7 +1465,7 @@
    "x": 1860,
    "y": 3570,
    "w": 240,
-   "text": "Mark fault sheet\nNot working \u00b7 Burnt \u00b7 Loose connection \u00b7 Water damage \u00b7 Damage\n\u201cRequest spare\u201d on by default (if in stock)\nCancel \u00b7 Add fault"
+   "text": "Mark fault sheet\nNot working · Burnt · Loose connection · Water damage · Damage\n“Request spare” on by default (if in stock)\nCancel · Add fault"
   },
   {
    "id": "n106",
@@ -1428,7 +1492,7 @@
    "x": 3210,
    "y": 3570,
    "w": 240,
-   "text": "Run electrical check\n\u201cChecking\u2026 N0%\u201d for ~2.5 s"
+   "text": "Run electrical check\n“Checking… N0%” for ~2.5 s"
   },
   {
    "id": "n109",
@@ -1447,7 +1511,7 @@
    "x": 4110,
    "y": 3570,
    "w": 240,
-   "text": "Rows slide off, come back struck through\n\u201cResolved\u201d"
+   "text": "Rows slide off, come back struck through\n“Resolved”"
   },
   {
    "id": "n111",
@@ -1568,7 +1632,7 @@
    "y": 4230,
    "w": 480,
    "style": "note",
-   "text": "3 or more fitted parts clear every live fault; fewer clear a share, related faults first. Sample data adds \u201cMotor open phase fault\u201d on the first resolve."
+   "text": "3 or more fitted parts clear every live fault; fewer clear a share, related faults first. Sample data adds “Motor open phase fault” on the first resolve."
   },
   {
    "id": "t127",
@@ -1577,7 +1641,7 @@
    "y": 4230,
    "w": 480,
    "style": "note",
-   "text": "Dead end: with the debug setting off, tapping a fault opens a sheet whose \u201cRecheck fault\u201d and \u201cMark as unresolved\u201d are both disabled."
+   "text": "Dead end: with the debug setting off, tapping a fault opens a sheet whose “Recheck fault” and “Mark as unresolved” are both disabled."
   },
   {
    "id": "g223",
@@ -1587,7 +1651,7 @@
    "y": 13548,
    "w": 3230,
    "h": 760,
-   "text": "5 \u00b7 Penalty\nCaptain and Service advisor put a price on each fault found in the checklist."
+   "text": "5 · Penalty\nCaptain and Service advisor put a price on each fault found in the checklist."
   },
   {
    "id": "n224",
@@ -1614,7 +1678,7 @@
    "x": 960,
    "y": 13938,
    "w": 240,
-   "text": "Pick a level per fault\nNo \u00b7 Minor \u00b7 Major\n\u20b90 \u00b7 \u20b9150 \u00b7 \u20b9450 if cost is on"
+   "text": "Pick a level per fault\nNo · Minor · Major\n₹0 · ₹150 · ₹450 if cost is on"
   },
   {
    "id": "n227",
@@ -1633,7 +1697,7 @@
    "x": 1860,
    "y": 13718,
    "w": 240,
-   "text": "Take photo (required)\nRetake \u00b7 Remove \u00b7 tap to view"
+   "text": "Take photo (required)\nRetake · Remove · tap to view"
   },
   {
    "id": "n229",
@@ -1652,7 +1716,7 @@
    "x": 2770,
    "y": 13938,
    "w": 220,
-   "text": "Finish penalties\nTotal penalty \u20b9X"
+   "text": "Finish penalties\nTotal penalty ₹X"
   },
   {
    "id": "a232",
@@ -1705,7 +1769,7 @@
    "type": "arrow",
    "from": "n229",
    "to": "n226",
-   "label": "No \u00b7 Finish stays disabled",
+   "label": "No · Finish stays disabled",
    "fs": "b",
    "ts": "b",
    "dash": true
@@ -1725,7 +1789,7 @@
    "y": 14528,
    "w": 2330,
    "h": 410,
-   "text": "6 \u00b7 Remove battery\nTake the pack out. The setting makes it mandatory or optional (optional in both Assessment pools)."
+   "text": "6 · Remove battery\nTake the pack out. The setting makes it mandatory or optional (optional in both Assessment pools)."
   },
   {
    "id": "n242",
@@ -1743,7 +1807,7 @@
    "x": 510,
    "y": 14698,
    "w": 240,
-   "text": "Remove battery card\n\u201cRequired\u201d / \u201cOptional\u201d tag\n\u201cTake the pack out of <bike>.\u201d"
+   "text": "Remove battery card\n“Required” / “Optional” tag\n“Take the pack out of <bike>.”"
   },
   {
    "id": "n244",
@@ -1762,7 +1826,7 @@
    "x": 1410,
    "y": 14698,
    "w": 240,
-   "text": "Tap \u201cRemove battery\u201d\n\u201cBattery removed \u2713\u201d \u00b7 Undo"
+   "text": "Tap “Remove battery”\n“Battery removed ✓” · Undo"
   },
   {
    "id": "n246",
@@ -1806,7 +1870,7 @@
    "type": "arrow",
    "from": "n244",
    "to": "n246",
-   "label": "Optional \u00b7 Finish enabled at once",
+   "label": "Optional · Finish enabled at once",
    "fs": "b",
    "ts": "b",
    "dash": true
@@ -1819,7 +1883,7 @@
    "y": 1800,
    "w": 2690,
    "h": 1320,
-   "text": "2 \u00b7 Checklist \u00b7 UI flow\nThe block diagram on the left, as the Mechanic sees it (Periodic + Monsoon). Pink rings are the CTAs, numbered; arrows carry the gesture."
+   "text": "2 · Checklist · UI flow\nThe block diagram on the left, as the Mechanic sees it (Periodic + Monsoon). Pink rings are the CTAs, numbered; arrows carry the gesture."
   },
   {
    "id": "u2an",
@@ -1847,7 +1911,7 @@
    "y": 2060,
    "w": 390,
    "h": 180,
-   "name": "01 Open Checklist \u00b7 RnM home \u00b7 Open tasks",
+   "name": "01 Open Checklist · RnM home · Open tasks",
    "profile": "mc",
    "recipe": [
     {
@@ -1876,12 +1940,12 @@
    "y": 2260,
    "w": 390,
    "style": "body",
-   "text": "1 Checklist tile \u00b7 the badge counts its lists",
+   "text": "1 Checklist tile · the badge counts its lists",
    "keys": [
     [
      "1",
      "tap",
-     "Checklist tile \u00b7 the badge counts its lists"
+     "Checklist tile · the badge counts its lists"
     ]
    ]
   },
@@ -1911,7 +1975,7 @@
    "y": 2060,
    "w": 390,
    "h": 672,
-   "name": "02 Part card \u00b7 Checklist \u00b7 Periodic",
+   "name": "02 Part card · Checklist · Periodic",
    "profile": "mc",
    "recipe": [
     {
@@ -1969,12 +2033,12 @@
    "y": 2752,
    "w": 390,
    "style": "body",
-   "text": "1 Switch list \u00b7 Periodic, Monsoon \u00b7 2 View more of the check hint \u00b7 3 Mark fault, or swipe the card left \u00b7 4 Done, or swipe the card right \u00b7 5 Jump to any part in the list",
+   "text": "1 Switch list · Periodic, Monsoon · 2 View more of the check hint · 3 Mark fault, or swipe the card left · 4 Done, or swipe the card right · 5 Jump to any part in the list",
    "keys": [
     [
      "1",
      "tap",
-     "Switch list \u00b7 Periodic, Monsoon"
+     "Switch list · Periodic, Monsoon"
     ],
     [
      "2",
@@ -2031,7 +2095,7 @@
    "y": 2060,
    "w": 390,
    "h": 348,
-   "name": "03 Mark-fault sheet \u00b7 Reason picked",
+   "name": "03 Mark-fault sheet · Reason picked",
    "profile": "mc",
    "recipe": [
     {
@@ -2069,12 +2133,12 @@
    "y": 2428,
    "w": 390,
    "style": "body",
-   "text": "1 Pick reasons \u00b7 Missing clears the rest \u00b7 2 Cancel \u00b7 3 Mark faulty \u00b7 on once a reason is picked",
+   "text": "1 Pick reasons · Missing clears the rest · 2 Cancel · 3 Mark faulty · on once a reason is picked",
    "keys": [
     [
      "1",
      "tap",
-     "Pick reasons \u00b7 Missing clears the rest"
+     "Pick reasons · Missing clears the rest"
     ],
     [
      "2",
@@ -2084,7 +2148,7 @@
     [
      "3",
      "tap",
-     "Mark faulty \u00b7 on once a reason is picked"
+     "Mark faulty · on once a reason is picked"
     ]
    ]
   },
@@ -2105,7 +2169,7 @@
    "y": 2572,
    "w": 390,
    "style": "h3",
-   "text": "Checked accordion \u00b7 Next list"
+   "text": "Checked accordion · Next list"
   },
   {
    "id": "u2d",
@@ -2114,7 +2178,7 @@
    "y": 2658,
    "w": 390,
    "h": 115,
-   "name": "04 Periodic done \u00b7 Checked",
+   "name": "04 Periodic done · Checked",
    "profile": "mc",
    "recipe": [
     {
@@ -2142,7 +2206,7 @@
    "y": 2797,
    "w": 390,
    "h": 96,
-   "name": "04 Periodic done \u00b7 Next",
+   "name": "04 Periodic done · Next",
    "profile": "mc",
    "recipe": [
     {
@@ -2170,7 +2234,7 @@
    "y": 2913,
    "w": 390,
    "style": "body",
-   "text": "1 Expand Checked to change an answer \u00b7 2 Next: Monsoon \u00b7 off while parts are pending",
+   "text": "1 Expand Checked to change an answer · 2 Next: Monsoon · off while parts are pending",
    "keys": [
     [
      "1",
@@ -2180,7 +2244,7 @@
     [
      "2",
      "tap",
-     "Next: Monsoon \u00b7 off while parts are pending"
+     "Next: Monsoon · off while parts are pending"
     ]
    ],
    "lead": "Every part in the list is answered."
@@ -2202,7 +2266,7 @@
    "y": 2572,
    "w": 390,
    "style": "h3",
-   "text": "Last list \u00b7 Finish checklist"
+   "text": "Last list · Finish checklist"
   },
   {
    "id": "u2f",
@@ -2261,12 +2325,12 @@
    "y": 2993,
    "w": 390,
    "style": "body",
-   "text": "1 Finish checklist \u00b7 off while any list is pending",
+   "text": "1 Finish checklist · off while any list is pending",
    "keys": [
     [
      "1",
      "tap",
-     "Finish checklist \u00b7 off while any list is pending"
+     "Finish checklist · off while any list is pending"
     ]
    ],
    "lead": "Monsoon is answered the same way."
@@ -2334,7 +2398,7 @@
    "type": "arrow",
    "from": "u2b",
    "to": "u2c",
-   "label": "Mark fault \u00b7 swipe left",
+   "label": "Mark fault · swipe left",
    "act": [
     "tap",
     "swipe-l"
@@ -2345,7 +2409,7 @@
    "type": "arrow",
    "from": "u2c",
    "to": "u2b",
-   "label": "Mark faulty \u00b7 next part",
+   "label": "Mark faulty · next part",
    "act": "tap",
    "fs": "t",
    "ts": "t",
@@ -2386,7 +2450,7 @@
    "y": 12228,
    "w": 2150,
    "h": 923,
-   "text": "4.5 \u00b7 Return parts \u00b7 UI"
+   "text": "4.5 · Return parts · UI"
   },
   {
    "id": "u44",
@@ -2396,7 +2460,7 @@
    "y": 10750,
    "w": 1610,
    "h": 1318,
-   "text": "4.4 \u00b7 Fit the spare \u00b7 UI"
+   "text": "4.4 · Fit the spare · UI"
   },
   {
    "id": "u43",
@@ -2406,7 +2470,7 @@
    "y": 9030,
    "w": 2690,
    "h": 1372,
-   "text": "4.3 \u00b7 Request a spare \u00b7 UI"
+   "text": "4.3 · Request a spare · UI"
   },
   {
    "id": "u42",
@@ -2416,7 +2480,7 @@
    "y": 7064,
    "w": 2150,
    "h": 1806,
-   "text": "4.2 \u00b7 Remove the part \u00b7 UI"
+   "text": "4.2 · Remove the part · UI"
   },
   {
    "id": "u41",
@@ -2426,7 +2490,7 @@
    "y": 6020,
    "w": 1610,
    "h": 884,
-   "text": "4.1 \u00b7 Fix it on the bike \u00b7 UI"
+   "text": "4.1 · Fix it on the bike · UI"
   },
   {
    "id": "u40",
@@ -2436,7 +2500,7 @@
    "y": 4560,
    "w": 1070,
    "h": 1300,
-   "text": "4 \u00b7 Resolve faults \u00b7 UI\nThe list as the Mechanic sees it. Pink rings are the CTAs, numbered; arrows carry the gesture."
+   "text": "4 · Resolve faults · UI\nThe list as the Mechanic sees it. Pink rings are the CTAs, numbered; arrows carry the gesture."
   },
   {
    "id": "g128",
@@ -2445,7 +2509,7 @@
    "x": 0,
    "y": 4560,
    "w": 3560,
-   "text": "4 \u00b7 Resolve faults\nEvery fault marked on the bike (checklist, electrical, Mark faults). Fix it in place, or remove the part, get a spare and fit it. Old parts and unused spares go back to inventory. Each blue button opens that part of the flow.",
+   "text": "4 · Resolve faults\nEvery fault marked on the bike (checklist, electrical, Mark faults). Fix it in place, or remove the part, get a spare and fit it. Old parts and unused spares go back to inventory. Each blue button opens that part of the flow.",
    "h": 980
   },
   {
@@ -2464,7 +2528,7 @@
    "x": 510,
    "y": 4940,
    "w": 240,
-   "text": "Resolve faults list\nRow colour = state: red fault \u00b7 blue fixed / false \u00b7 \u201c?\u201d empty slot \u00b7 amber good part"
+   "text": "Resolve faults list\nRow colour = state: red fault · blue fixed / false · “?” empty slot · amber good part"
   },
   {
    "id": "r42",
@@ -2483,7 +2547,7 @@
    "x": 1430,
    "y": 4670,
    "w": 240,
-   "text": "4.1 Fix it on the bike\nFixed \u00b7 False issue",
+   "text": "4.1 Fix it on the bike\nFixed · False issue",
    "go": "g41",
    "goLabel": "Open 4.1"
   },
@@ -2494,7 +2558,7 @@
    "x": 1430,
    "y": 4940,
    "w": 240,
-   "text": "4.2 Remove the part\nTap or swipe right \u00b7 the tag scan depends on the part",
+   "text": "4.2 Remove the part\nTap or swipe right · the tag scan depends on the part",
    "go": "g42",
    "goLabel": "Open 4.2"
   },
@@ -2505,7 +2569,7 @@
    "x": 1890,
    "y": 4940,
    "w": 240,
-   "text": "4.3 Request a spare\nFive ways in \u00b7 out of stock",
+   "text": "4.3 Request a spare\nFive ways in · out of stock",
    "go": "g43",
    "goLabel": "Open 4.3"
   },
@@ -2651,7 +2715,7 @@
    "y": 5420,
    "w": 640,
    "style": "note",
-   "text": "V3 has no \u201cReplaced\u201d or \u201cUnresolved\u201d action: a part counts as replaced when a received spare is fitted."
+   "text": "V3 has no “Replaced” or “Unresolved” action: a part counts as replaced when a received spare is fitted."
   },
   {
    "id": "t162",
@@ -2660,7 +2724,7 @@
    "y": 5420,
    "w": 720,
    "style": "note",
-   "text": "\u22ee menu: Learn \u00b7 Auto request removed parts (off by default) \u00b7 Pause \u00b7 End task. \u201c+ Add faults\u201d shows only if its setting is on."
+   "text": "⋮ menu: Learn · Auto request removed parts (off by default) · Pause · End task. “+ Add faults” shows only if its setting is on."
   },
   {
    "id": "u40n0",
@@ -2728,7 +2792,7 @@
    "y": 5590,
    "w": 390,
    "style": "body",
-   "text": "1 Tap a row: Resolve sheet (4.1, 4.2) \u00b7 2 Swipe right: remove the part (4.2) \u00b7 3 Add faults \u00b7 when its setting is on",
+   "text": "1 Tap a row: Resolve sheet (4.1, 4.2) · 2 Swipe right: remove the part (4.2) · 3 Add faults · when its setting is on",
    "keys": [
     [
      "1",
@@ -2743,7 +2807,7 @@
     [
      "3",
      "tap",
-     "Add faults \u00b7 when its setting is on"
+     "Add faults · when its setting is on"
     ]
    ],
    "lead": "Red rows are open faults, grouped by who marked them."
@@ -2802,12 +2866,12 @@
    "y": 5590,
    "w": 390,
    "style": "body",
-   "text": "1 Finish \u00b7 shows once nothing is red",
+   "text": "1 Finish · shows once nothing is red",
    "keys": [
     [
      "1",
      "tap",
-     "Finish \u00b7 shows once nothing is red"
+     "Finish · shows once nothing is red"
     ]
    ],
    "lead": "Amber: spare fitted (4.4). Blue: fixed or false issue (4.1)."
@@ -2826,7 +2890,7 @@
    "x": 0,
    "y": 6020,
    "w": 1980,
-   "text": "4.1 \u00b7 Fix it on the bike\nThe fault is sorted without a new part: fixed in place, or not a fault after all.",
+   "text": "4.1 · Fix it on the bike\nThe fault is sorted without a new part: fixed in place, or not a fault after all.",
    "h": 760
   },
   {
@@ -2836,7 +2900,7 @@
    "y": 6048,
    "w": 290,
    "style": "body",
-   "text": "\u2191 Resolve faults overview",
+   "text": "↑ Resolve faults overview",
    "go": "g128"
   },
   {
@@ -2855,7 +2919,7 @@
    "x": 510,
    "y": 6400,
    "w": 240,
-   "text": "Resolve sheet\nRemove part \u00b7 Fixed \u00b7 False issue \u00b7 Edit fault \u00b7 \u24d8 part info"
+   "text": "Resolve sheet\nRemove part · Fixed · False issue · Edit fault · ⓘ part info"
   },
   {
    "id": "n413",
@@ -2864,7 +2928,7 @@
    "x": 970,
    "y": 6400,
    "w": 240,
-   "text": "Row turns blue\n\u201cFixed: \u2026\u201d or \u201cFalse issues: \u2026\u201d \u00b7 counts as resolved"
+   "text": "Row turns blue\n“Fixed: …” or “False issues: …” · counts as resolved"
   },
   {
    "id": "n414",
@@ -2907,7 +2971,7 @@
    "type": "arrow",
    "from": "n412",
    "to": "n413",
-   "label": "Fixed \u00b7 False issue"
+   "label": "Fixed · False issue"
   },
   {
    "id": "a413",
@@ -3077,7 +3141,7 @@
    "y": 6626,
    "w": 390,
    "style": "body",
-   "text": "1 Fixed \u00b7 2 False issue \u00b7 3 Edit fault \u00b7 4 Remove part \u00b7 4.2 \u00b7 5 Part info",
+   "text": "1 Fixed · 2 False issue · 3 Edit fault · 4 Remove part · 4.2 · 5 Part info",
    "keys": [
     [
      "1",
@@ -3097,7 +3161,7 @@
     [
      "4",
      "tap",
-     "Remove part \u00b7 4.2"
+     "Remove part · 4.2"
     ],
     [
      "5",
@@ -3154,9 +3218,9 @@
    "y": 6418,
    "w": 390,
    "style": "body",
-   "text": "\u201cFixed: \u2026\u201d with a blue tick. The row now counts as resolved.",
+   "text": "“Fixed: …” with a blue tick. The row now counts as resolved.",
    "keys": [],
-   "lead": "\u201cFixed: \u2026\u201d with a blue tick. The row now counts as resolved."
+   "lead": "“Fixed: …” with a blue tick. The row now counts as resolved."
   },
   {
    "id": "u41w0",
@@ -3171,7 +3235,7 @@
    "type": "arrow",
    "from": "u41b",
    "to": "u41c",
-   "label": "Fixed \u00b7 False issue",
+   "label": "Fixed · False issue",
    "act": "tap"
   },
   {
@@ -3181,7 +3245,7 @@
    "x": 0,
    "y": 7064,
    "w": 3160,
-   "text": "4.2 \u00b7 Remove the part\nTwo ways in: the Resolve sheet, or a swipe. The scan that follows depends on the part.",
+   "text": "4.2 · Remove the part\nTwo ways in: the Resolve sheet, or a swipe. The scan that follows depends on the part.",
    "h": 1120
   },
   {
@@ -3191,7 +3255,7 @@
    "y": 7092,
    "w": 290,
    "style": "body",
-   "text": "\u2191 Resolve faults overview",
+   "text": "↑ Resolve faults overview",
    "go": "g128"
   },
   {
@@ -3229,7 +3293,7 @@
    "x": 1430,
    "y": 7234,
    "w": 240,
-   "text": "Scan tag\nMost parts: add a new tag and scan it \u00b7 mandatory"
+   "text": "Scan tag\nMost parts: add a new tag and scan it · mandatory"
   },
   {
    "id": "n425",
@@ -3238,7 +3302,7 @@
    "x": 1430,
    "y": 7474,
    "w": 240,
-   "text": "Serialised part\n1 Scan serial code (or type it) \u00b7 2 Scan tag\nHub motor \u00b7 Controller (MCU) \u00b7 IoT unit"
+   "text": "Serialised part\n1 Scan serial code (or type it) · 2 Scan tag\nHub motor · Controller (MCU) · IoT unit"
   },
   {
    "id": "n426",
@@ -3247,7 +3311,7 @@
    "x": 1430,
    "y": 7734,
    "w": 240,
-   "text": "Tag optional\nBrake levers, multi-qty parts\n\u201cScan tag (optional)\u201d \u00b7 Continue untagged"
+   "text": "Tag optional\nBrake levers, multi-qty parts\n“Scan tag (optional)” · Continue untagged"
   },
   {
    "id": "n427",
@@ -3265,7 +3329,7 @@
    "x": 1890,
    "y": 7534,
    "w": 240,
-   "text": "Moved to the Sparecard\nReturn starts at once \u00b7 spare requested if the tick is on"
+   "text": "Moved to the Sparecard\nReturn starts at once · spare requested if the tick is on"
   },
   {
    "id": "n429",
@@ -3274,7 +3338,7 @@
    "x": 2350,
    "y": 7534,
    "w": 240,
-   "text": "Empty slot row \u201c?\u201d\nRemoved \u00b7 Spare requested / received"
+   "text": "Empty slot row “?”\nRemoved · Spare requested / received"
   },
   {
    "id": "n42a",
@@ -3438,7 +3502,7 @@
    "y": 8074,
    "w": 1300,
    "style": "note",
-   "text": "Every scan sheet carries the Request spare tick (4.3) and Cancel, which steps back: tag \u2192 serial \u2192 Resolve sheet."
+   "text": "Every scan sheet carries the Request spare tick (4.3) and Cancel, which steps back: tag → serial → Resolve sheet."
   },
   {
    "id": "u42n0",
@@ -3501,7 +3565,7 @@
    "y": 7584,
    "w": 390,
    "style": "body",
-   "text": "1 Tap a row: Resolve sheet \u00b7 2 Or swipe it right: straight to the scan",
+   "text": "1 Tap a row: Resolve sheet · 2 Or swipe it right: straight to the scan",
    "keys": [
     [
      "1",
@@ -3644,7 +3708,7 @@
    "y": 7314,
    "w": 390,
    "style": "label",
-   "text": "Most parts \u00b7 tag mandatory"
+   "text": "Most parts · tag mandatory"
   },
   {
    "id": "u42d",
@@ -3653,7 +3717,7 @@
    "y": 7344,
    "w": 390,
    "h": 421,
-   "name": "03 Most parts \u00b7 tag mandatory",
+   "name": "03 Most parts · tag mandatory",
    "profile": "mc",
    "recipe": [
     {
@@ -3692,7 +3756,7 @@
    "y": 7793,
    "w": 390,
    "style": "label",
-   "text": "Serialised \u00b7 serial code first, then the tag"
+   "text": "Serialised · serial code first, then the tag"
   },
   {
    "id": "u42e",
@@ -3701,7 +3765,7 @@
    "y": 7823,
    "w": 390,
    "h": 448,
-   "name": "03 Serialised \u00b7 serial code first, then the tag",
+   "name": "03 Serialised · serial code first, then the tag",
    "profile": "mc",
    "recipe": [
     {
@@ -3729,7 +3793,7 @@
    "y": 8299,
    "w": 390,
    "style": "label",
-   "text": "Brake levers \u00b7 tag optional"
+   "text": "Brake levers · tag optional"
   },
   {
    "id": "u42f",
@@ -3738,7 +3802,7 @@
    "y": 8329,
    "w": 390,
    "h": 209,
-   "name": "03 Brake levers \u00b7 tag optional",
+   "name": "03 Brake levers · tag optional",
    "profile": "mc",
    "recipe": [
     {
@@ -3771,12 +3835,12 @@
    "y": 8558,
    "w": 390,
    "style": "body",
-   "text": "1 Request spare tick \u00b7 4.3 \u00b7 2 Scan a new tag on the part \u00b7 3 Cancel \u00b7 steps back \u00b7 4 Scan or type the serial code \u00b7 5 Open to scan a tag \u00b7 6 Continue untagged",
+   "text": "1 Request spare tick · 4.3 · 2 Scan a new tag on the part · 3 Cancel · steps back · 4 Scan or type the serial code · 5 Open to scan a tag · 6 Continue untagged",
    "keys": [
     [
      "1",
      "tap",
-     "Request spare tick \u00b7 4.3"
+     "Request spare tick · 4.3"
     ],
     [
      "2",
@@ -3786,7 +3850,7 @@
     [
      "3",
      "tap",
-     "Cancel \u00b7 steps back"
+     "Cancel · steps back"
     ],
     [
      "4",
@@ -3905,7 +3969,7 @@
    "x": 0,
    "y": 9030,
    "w": 3580,
-   "text": "4.3 \u00b7 Request a spare\nFive ways to ask. Every request lands with the inventory associate (IA), who issues the part to the Sparecard.",
+   "text": "4.3 · Request a spare\nFive ways to ask. Every request lands with the inventory associate (IA), who issues the part to the Sparecard.",
    "h": 1560
   },
   {
@@ -3915,7 +3979,7 @@
    "y": 9058,
    "w": 290,
    "style": "body",
-   "text": "\u2191 Resolve faults overview",
+   "text": "↑ Resolve faults overview",
    "go": "g128"
   },
   {
@@ -3944,7 +4008,7 @@
    "x": 970,
    "y": 9190,
    "w": 240,
-   "text": "While removing (4.2)\n\u201cRequest spare\u201d tick on the scan sheet\nOn when in stock \u00b7 default from \u22ee Auto request removed parts"
+   "text": "While removing (4.2)\n“Request spare” tick on the scan sheet\nOn when in stock · default from ⋮ Auto request removed parts"
   },
   {
    "id": "n434",
@@ -3953,7 +4017,7 @@
    "x": 970,
    "y": 9420,
    "w": 240,
-   "text": "Empty slot row, no spare\nSwipe left \u2192 Request spare button"
+   "text": "Empty slot row, no spare\nSwipe left → Request spare button"
   },
   {
    "id": "n435",
@@ -3962,7 +4026,7 @@
    "x": 970,
    "y": 9650,
    "w": 240,
-   "text": "Gap sheet\nTap the empty slot \u2192 Request spare"
+   "text": "Gap sheet\nTap the empty slot → Request spare"
   },
   {
    "id": "n437",
@@ -3971,7 +4035,7 @@
    "x": 970,
    "y": 9880,
    "w": 240,
-   "text": "Electrical mark-fault sheet (flow 3)\n\u201cRequest spare\u201d on by default"
+   "text": "Electrical mark-fault sheet (flow 3)\n“Request spare” on by default"
   },
   {
    "id": "n436",
@@ -3980,7 +4044,7 @@
    "x": 970,
    "y": 10110,
    "w": 240,
-   "text": "Spares tab \u203a Request spare\nRecommended \u00b7 Consumables \u00b7 Front \u00b7 Middle \u00b7 Rear \u00b7 Electronics \u00b7 Saddle \u00b7 Search"
+   "text": "Spares tab › Request spare\nRecommended · Consumables · Front · Middle · Rear · Electronics · Saddle · Search"
   },
   {
    "id": "n438",
@@ -3989,7 +4053,7 @@
    "x": 970,
    "y": 10370,
    "w": 240,
-   "text": "Out of stock\nNo Request button \u00b7 the tick is off \u00b7 sheets say \u201cOut of stock\u201d"
+   "text": "Out of stock\nNo Request button · the tick is off · sheets say “Out of stock”"
   },
   {
    "id": "n439",
@@ -4008,7 +4072,7 @@
    "x": 1430,
    "y": 10370,
    "w": 240,
-   "text": "Mark and request\nPick the faults on the part (stepper for multi-qty)\nCancel \u00b7 Mark and request"
+   "text": "Mark and request\nPick the faults on the part (stepper for multi-qty)\nCancel · Mark and request"
   },
   {
    "id": "n43b",
@@ -4017,7 +4081,7 @@
    "x": 1890,
    "y": 9650,
    "w": 240,
-   "text": "Request sent\nRow: \u201cSpare requested\u201d \u00b7 gap sheet: \u201cCollect spare from IA\u201d (off)"
+   "text": "Request sent\nRow: “Spare requested” · gap sheet: “Collect spare from IA” (off)"
   },
   {
    "id": "n43c",
@@ -4026,7 +4090,7 @@
    "x": 2350,
    "y": 9650,
    "w": 240,
-   "text": "IA issues the part\nIssue new \u00b7 Issue refurbished (arrives tagged)\nIssued = received, no collect scan"
+   "text": "IA issues the part\nIssue new · Issue refurbished (arrives tagged)\nIssued = received, no collect scan"
   },
   {
    "id": "n43d",
@@ -4069,7 +4133,7 @@
    "type": "arrow",
    "from": "n432",
    "to": "n434",
-   "label": "Empty slot \u00b7 swipe",
+   "label": "Empty slot · swipe",
    "fs": "r",
    "ts": "l"
   },
@@ -4078,7 +4142,7 @@
    "type": "arrow",
    "from": "n432",
    "to": "n435",
-   "label": "Empty slot \u00b7 tap",
+   "label": "Empty slot · tap",
    "fs": "r",
    "ts": "l"
   },
@@ -4157,7 +4221,7 @@
    "type": "arrow",
    "from": "n439",
    "to": "n43b",
-   "label": "Yes \u00b7 sent at once",
+   "label": "Yes · sent at once",
    "fs": "r",
    "ts": "b"
   },
@@ -4271,7 +4335,7 @@
    "y": 9534,
    "w": 390,
    "style": "label",
-   "text": "\u22ee menu sets the default"
+   "text": "⋮ menu sets the default"
   },
   {
    "id": "u43b",
@@ -4280,7 +4344,7 @@
    "y": 9564,
    "w": 390,
    "h": 354,
-   "name": "01 \u22ee menu sets the default",
+   "name": "01 ⋮ menu sets the default",
    "profile": "mc",
    "recipe": [
     {
@@ -4340,12 +4404,12 @@
    "y": 10192,
    "w": 390,
    "style": "body",
-   "text": "1 Request spare tick \u00b7 on when in stock \u00b7 2 Auto request removed parts",
+   "text": "1 Request spare tick · on when in stock · 2 Auto request removed parts",
    "keys": [
     [
      "1",
      "tap",
-     "Request spare tick \u00b7 on when in stock"
+     "Request spare tick · on when in stock"
     ],
     [
      "2",
@@ -4454,7 +4518,7 @@
    "y": 9757,
    "w": 390,
    "style": "body",
-   "text": "3 Request spare, pulled in by the swipe \u00b7 4 Request spare",
+   "text": "3 Request spare, pulled in by the swipe · 4 Request spare",
    "keys": [
     [
      "3",
@@ -4573,7 +4637,7 @@
    "y": 10192,
    "w": 390,
    "style": "body",
-   "text": "5 Request spare \u00b7 6 Request \u00b7 sent at once if the fault is marked \u00b7 7 Browse by area, or search",
+   "text": "5 Request spare · 6 Request · sent at once if the fault is marked · 7 Browse by area, or search",
    "keys": [
     [
      "5",
@@ -4583,7 +4647,7 @@
     [
      "6",
      "tap",
-     "Request \u00b7 sent at once if the fault is marked"
+     "Request · sent at once if the fault is marked"
     ],
     [
      "7",
@@ -4651,7 +4715,7 @@
    "y": 9648,
    "w": 390,
    "style": "body",
-   "text": "8 Pick what is wrong with the part \u00b7 9 Mark and request",
+   "text": "8 Pick what is wrong with the part · 9 Mark and request",
    "keys": [
     [
      "8",
@@ -4753,9 +4817,9 @@
    "y": 9745,
    "w": 390,
    "style": "body",
-   "text": "\u201cSpare requested\u201d. Collect spare from IA stays off until the IA issues it; then the slot reads \u201cSpare received\u201d (4.4).",
+   "text": "“Spare requested”. Collect spare from IA stays off until the IA issues it; then the slot reads “Spare received” (4.4).",
    "keys": [],
-   "lead": "\u201cSpare requested\u201d. Collect spare from IA stays off until the IA issues it; then the slot reads \u201cSpare received\u201d (4.4)."
+   "lead": "“Spare requested”. Collect spare from IA stays off until the IA issues it; then the slot reads “Spare received” (4.4)."
   },
   {
    "id": "u43w0",
@@ -4801,7 +4865,7 @@
    "x": 0,
    "y": 10750,
    "w": 2440,
-   "text": "4.4 \u00b7 Fit the spare\nA received spare goes on the bike from the Resolve faults list or from the Sparecard. The slot must be empty.",
+   "text": "4.4 · Fit the spare\nA received spare goes on the bike from the Resolve faults list or from the Sparecard. The slot must be empty.",
    "h": 960
   },
   {
@@ -4811,7 +4875,7 @@
    "y": 10778,
    "w": 290,
    "style": "body",
-   "text": "\u2191 Resolve faults overview",
+   "text": "↑ Resolve faults overview",
    "go": "g128"
   },
   {
@@ -4840,7 +4904,7 @@
    "x": 970,
    "y": 10960,
    "w": 240,
-   "text": "Resolve faults list\nSlot row \u201cSpare received\u201d"
+   "text": "Resolve faults list\nSlot row “Spare received”"
   },
   {
    "id": "n444",
@@ -4858,7 +4922,7 @@
    "x": 970,
    "y": 11390,
    "w": 240,
-   "text": "Sparecard\nRow \u201cGood part\u201d"
+   "text": "Sparecard\nRow “Good part”"
   },
   {
    "id": "n446",
@@ -4867,7 +4931,7 @@
    "x": 1430,
    "y": 11390,
    "w": 240,
-   "text": "Part sheet\nAdd spare \u00b7 Return \u00b7 Received a different part?"
+   "text": "Part sheet\nAdd spare · Return · Received a different part?"
   },
   {
    "id": "n447",
@@ -4876,7 +4940,7 @@
    "x": 1890,
    "y": 11190,
    "w": 240,
-   "text": "Fitted \u00b7 fault resolved\nRow turns amber \u201cGood part\u201d"
+   "text": "Fitted · fault resolved\nRow turns amber “Good part”"
   },
   {
    "id": "n448",
@@ -4975,7 +5039,7 @@
    "y": 11600,
    "w": 1400,
    "style": "note",
-   "text": "A faulty part can\u2019t be installed: \u201cGive it to inventory.\u201d Received a different part? Part mismatch, not traced yet (4.5)."
+   "text": "A faulty part can’t be installed: “Give it to inventory.” Received a different part? Part mismatch, not traced yet (4.5)."
   },
   {
    "id": "u44n0",
@@ -5081,7 +5145,7 @@
    "y": 11465,
    "w": 390,
    "style": "body",
-   "text": "1 Tap the row, or swipe left to fit at once \u00b7 2 Add spare",
+   "text": "1 Tap the row, or swipe left to fit at once · 2 Add spare",
    "keys": [
     [
      "1",
@@ -5146,9 +5210,9 @@
    "y": 11148,
    "w": 390,
    "style": "body",
-   "text": "The slot turns amber, \u201cGood part\u201d: the fault is resolved and the Sparecard row is gone.",
+   "text": "The slot turns amber, “Good part”: the fault is resolved and the Sparecard row is gone.",
    "keys": [],
-   "lead": "The slot turns amber, \u201cGood part\u201d: the fault is resolved and the Sparecard row is gone."
+   "lead": "The slot turns amber, “Good part”: the fault is resolved and the Sparecard row is gone."
   },
   {
    "id": "u44n2",
@@ -5297,7 +5361,7 @@
    "y": 11824,
    "w": 390,
    "style": "body",
-   "text": "3 Tap the part, or swipe left \u00b7 4 Add spare \u00b7 5 Return \u00b7 4.5 \u00b7 6 Received a different part?",
+   "text": "3 Tap the part, or swipe left · 4 Add spare · 5 Return · 4.5 · 6 Received a different part?",
    "keys": [
     [
      "3",
@@ -5315,7 +5379,7 @@
     [
      "5",
      "tap",
-     "Return \u00b7 4.5"
+     "Return · 4.5"
     ],
     [
      "6",
@@ -5375,7 +5439,7 @@
    "x": 0,
    "y": 12228,
    "w": 3120,
-   "text": "4.5 \u00b7 Return parts \u00b7 edge cases\nOld parts removed from the bike, and good parts that weren\u2019t used, go back to the IA through the Sparecard.",
+   "text": "4.5 · Return parts · edge cases\nOld parts removed from the bike, and good parts that weren’t used, go back to the IA through the Sparecard.",
    "h": 1160
   },
   {
@@ -5385,7 +5449,7 @@
    "y": 12256,
    "w": 290,
    "style": "body",
-   "text": "\u2191 Resolve faults overview",
+   "text": "↑ Resolve faults overview",
    "go": "g128"
   },
   {
@@ -5423,7 +5487,7 @@
    "x": 970,
    "y": 12668,
    "w": 240,
-   "text": "Unused good part\nTap \u2192 Return \u2192 Mark fault / No fault \u00b7 Request spare tick \u00b7 Continue"
+   "text": "Unused good part\nTap → Return → Mark fault / No fault · Request spare tick · Continue"
   },
   {
    "id": "n455",
@@ -5432,7 +5496,7 @@
    "x": 970,
    "y": 12908,
    "w": 240,
-   "text": "Untagged at removal\nRow: \u201cScan tag to return\u201d (\u201cReturn part\u201d if tags are off) \u2192 scan as in 4.2"
+   "text": "Untagged at removal\nRow: “Scan tag to return” (“Return part” if tags are off) → scan as in 4.2"
   },
   {
    "id": "n456",
@@ -5441,7 +5505,7 @@
    "x": 970,
    "y": 13138,
    "w": 240,
-   "text": "Received a different part?\nOn the part sheet \u00b7 Yes / No \u00b7 not traced yet"
+   "text": "Received a different part?\nOn the part sheet · Yes / No · not traced yet"
   },
   {
    "id": "n457",
@@ -5450,7 +5514,7 @@
    "x": 1430,
    "y": 12668,
    "w": 240,
-   "text": "Return initiated\nRow stays in the Sparecard \u00b7 Re-tag possible"
+   "text": "Return initiated\nRow stays in the Sparecard · Re-tag possible"
   },
   {
    "id": "n458",
@@ -5459,7 +5523,7 @@
    "x": 1890,
    "y": 12668,
    "w": 240,
-   "text": "IA accepts\nScan (tagged) \u00b7 Accept (untagged)"
+   "text": "IA accepts\nScan (tagged) · Accept (untagged)"
   },
   {
    "id": "n459",
@@ -5468,7 +5532,7 @@
    "x": 2350,
    "y": 12668,
    "w": 240,
-   "text": "In inventory\n\u201cReturned at hh:mm\u201d \u00b7 leaves the Sparecard"
+   "text": "In inventory\n“Returned at hh:mm” · leaves the Sparecard"
   },
   {
    "id": "a451",
@@ -5562,7 +5626,7 @@
    "y": 13278,
    "w": 1500,
    "style": "note",
-   "text": "The Sparecard completes itself once every task above it is done and every item has a return started. Finishing the job with parts still held shows \u201cUnblock app\u201d."
+   "text": "The Sparecard completes itself once every task above it is done and every item has a return started. Finishing the job with parts still held shows “Unblock app”."
   },
   {
    "id": "u45n0",
@@ -5612,9 +5676,9 @@
    "y": 12698,
    "w": 390,
    "style": "body",
-   "text": "Tagged at removal: \u201cReturn initiated\u201d at once, with the tag badge. It leaves when the IA accepts.",
+   "text": "Tagged at removal: “Return initiated” at once, with the tag badge. It leaves when the IA accepts.",
    "keys": [],
-   "lead": "Tagged at removal: \u201cReturn initiated\u201d at once, with the tag badge. It leaves when the IA accepts."
+   "lead": "Tagged at removal: “Return initiated” at once, with the tag badge. It leaves when the IA accepts."
   },
   {
    "id": "u45n1",
@@ -5749,17 +5813,17 @@
    "y": 12907,
    "w": 390,
    "style": "body",
-   "text": "2 Request spare \u00b7 ask for another \u00b7 3 Mark fault \u00b7 pick reasons first \u00b7 4 No fault \u00b7 5 Continue \u00b7 return starts",
+   "text": "2 Request spare · ask for another · 3 Mark fault · pick reasons first · 4 No fault · 5 Continue · return starts",
    "keys": [
     [
      "2",
      "tap",
-     "Request spare \u00b7 ask for another"
+     "Request spare · ask for another"
     ],
     [
      "3",
      "tap",
-     "Mark fault \u00b7 pick reasons first"
+     "Mark fault · pick reasons first"
     ],
     [
      "4",
@@ -5769,7 +5833,7 @@
     [
      "5",
      "tap",
-     "Continue \u00b7 return starts"
+     "Continue · return starts"
     ]
    ]
   },
@@ -5832,12 +5896,12 @@
    "y": 12900,
    "w": 390,
    "style": "body",
-   "text": "6 Yes \u00b7 part mismatch, not traced yet \u00b7 7 No",
+   "text": "6 Yes · part mismatch, not traced yet · 7 No",
    "keys": [
     [
      "6",
      "tap",
-     "Yes \u00b7 part mismatch, not traced yet"
+     "Yes · part mismatch, not traced yet"
     ],
     [
      "7",
@@ -5853,6 +5917,312 @@
    "to": "u45c",
    "label": "Return",
    "act": "tap"
+  },
+  {
+   "id": "uwbg",
+   "type": "node",
+   "shape": "group",
+   "x": 4300,
+   "y": 420,
+   "w": 1260,
+   "h": 1160,
+   "text": "1 · Home · Workbench · UI\nThe Workbench shortcuts section is gone from Home (21 Dec, Snapshot 2). One Workbench row under My Tasks opens the full Workbench, which is empty for now: a back button and the title."
+  },
+  {
+   "id": "uwbn0",
+   "type": "text",
+   "x": 4370,
+   "y": 560,
+   "w": 390,
+   "style": "label",
+   "text": "01",
+   "color": "#003CE6"
+  },
+  {
+   "id": "uwbh0",
+   "type": "text",
+   "x": 4370,
+   "y": 584,
+   "w": 390,
+   "style": "h3",
+   "text": "Home"
+  },
+  {
+   "id": "uwbs0",
+   "type": "screen",
+   "x": 4370,
+   "y": 650,
+   "w": 390,
+   "h": 844,
+   "name": "01 Home · Workbench row",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "wbHome"
+    }
+   ],
+   "marks": [
+    {
+     "sel": "[data-pa=\"wb\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "uwbn1",
+   "type": "text",
+   "x": 4910,
+   "y": 560,
+   "w": 390,
+   "style": "label",
+   "text": "02",
+   "color": "#003CE6"
+  },
+  {
+   "id": "uwbh1",
+   "type": "text",
+   "x": 4910,
+   "y": 584,
+   "w": 390,
+   "style": "h3",
+   "text": "Workbench"
+  },
+  {
+   "id": "uwbs1",
+   "type": "screen",
+   "x": 4910,
+   "y": 650,
+   "w": 390,
+   "h": 844,
+   "name": "02 Workbench · empty",
+   "profile": "si",
+   "recipe": [
+    {
+     "use": "wbOpen"
+    }
+   ],
+   "marks": [
+    {
+     "sel": "[data-pa=\"wbback\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "uwbw0",
+   "type": "arrow",
+   "from": "uwbs0",
+   "to": "uwbs1",
+   "label": "Tap Workbench"
+  },
+  {
+   "id": "uwbt0",
+   "type": "text",
+   "x": 5340,
+   "y": 1020,
+   "w": 190,
+   "style": "note",
+   "text": "Back returns to Home."
+  },
+  {
+   "id": "uavg",
+   "type": "node",
+   "shape": "group",
+   "x": 5700,
+   "y": 420,
+   "w": 2240,
+   "h": 1160,
+   "text": "1 · Home · Availability · UI\nFigma: Yuzen Profiles · Start My Day (21 Dec, Snapshot 2). Everyone starts Off Duty. The duty card opens Availability; Role has a dropdown (opens Switch profile). Start puts the person On Duty; End takes them off, but not while a task is still open."
+  },
+  {
+   "id": "uavn0",
+   "type": "text",
+   "x": 5770,
+   "y": 560,
+   "w": 390,
+   "style": "label",
+   "text": "01",
+   "color": "#003CE6"
+  },
+  {
+   "id": "uavh0",
+   "type": "text",
+   "x": 5770,
+   "y": 584,
+   "w": 390,
+   "style": "h3",
+   "text": "Home · Off Duty"
+  },
+  {
+   "id": "uavs0",
+   "type": "screen",
+   "x": 5770,
+   "y": 650,
+   "w": 390,
+   "h": 844,
+   "name": "01 Home · Off Duty",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "wbHome"
+    }
+   ],
+   "marks": [
+    {
+     "sel": "[data-pa=\"avail\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "uavn1",
+   "type": "text",
+   "x": 6310,
+   "y": 560,
+   "w": 390,
+   "style": "label",
+   "text": "02",
+   "color": "#003CE6"
+  },
+  {
+   "id": "uavh1",
+   "type": "text",
+   "x": 6310,
+   "y": 584,
+   "w": 390,
+   "style": "h3",
+   "text": "Availability"
+  },
+  {
+   "id": "uavs1",
+   "type": "screen",
+   "x": 6310,
+   "y": 650,
+   "w": 390,
+   "h": 844,
+   "name": "02 Availability",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "avOpen"
+    }
+   ],
+   "marks": [
+    {
+     "sel": "[data-pa=\"availstart\"]",
+     "n": "1",
+     "act": "tap"
+    },
+    {
+     "sel": ".av-dd",
+     "n": "2",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"availback\"]",
+     "n": "3",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "uavn2",
+   "type": "text",
+   "x": 6850,
+   "y": 560,
+   "w": 390,
+   "style": "label",
+   "text": "03",
+   "color": "#003CE6"
+  },
+  {
+   "id": "uavh2",
+   "type": "text",
+   "x": 6850,
+   "y": 584,
+   "w": 390,
+   "style": "h3",
+   "text": "On Duty"
+  },
+  {
+   "id": "uavs2",
+   "type": "screen",
+   "x": 6850,
+   "y": 650,
+   "w": 390,
+   "h": 844,
+   "name": "03 On Duty",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "avOn"
+    }
+   ],
+   "marks": [
+    {
+     "sel": "[data-pa=\"availend\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "uavn3",
+   "type": "text",
+   "x": 7390,
+   "y": 560,
+   "w": 390,
+   "style": "label",
+   "text": "04",
+   "color": "#003CE6"
+  },
+  {
+   "id": "uavh3",
+   "type": "text",
+   "x": 7390,
+   "y": 584,
+   "w": 390,
+   "style": "h3",
+   "text": "End blocked: task open"
+  },
+  {
+   "id": "uavs3",
+   "type": "screen",
+   "x": 7390,
+   "y": 650,
+   "w": 390,
+   "h": 844,
+   "name": "04 End blocked: task open",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "avBusy"
+    }
+   ]
+  },
+  {
+   "id": "uavw0",
+   "type": "arrow",
+   "from": "uavs0",
+   "to": "uavs1",
+   "label": "Tap the duty card"
+  },
+  {
+   "id": "uavw1",
+   "type": "arrow",
+   "from": "uavs1",
+   "to": "uavs2",
+   "label": "Start"
+  },
+  {
+   "id": "uavw2",
+   "type": "arrow",
+   "from": "uavs2",
+   "to": "uavs3",
+   "label": "End, task open"
   }
  ],
  "rel": 2
