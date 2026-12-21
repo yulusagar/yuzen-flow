@@ -2490,7 +2490,7 @@ html.ds-on,html.ds-on body{overflow:hidden}
 </header>
 <script>/* 18 Dec: app switcher. On the doc space server (port 8440) both apps share one origin, so it switches in place */
 (function(){var w=document.querySelector('.app-sw');if(!w)return;var b=w.querySelector('.brand'),m=w.querySelector('.app-menu'),d=m.querySelector('[data-app="docspace"]'),h=location.hostname,loc=h==='localhost'||h==='127.0.0.1';
-var art=!!window.claude;if(art){d.href='#docspace';d.querySelector('small').textContent='Boards of live screens'}else if(loc&&location.port==='8440')d.href='/docspace/';else if(!loc){d.target='_blank';d.rel='noopener'}
+var art=!!window.claude;if(art){d.href='#docspace';d.querySelector('small').textContent='Boards of live screens'}else if(loc&&location.port==='8440')d.href='/docspace/';else if(!loc){/* 21 Dec: on GitHub Pages the doc space sits beside the deck, at ops/docspace/ (view only) */try{d.href=new URL(/\/deck\//.test(location.pathname)?'../docspace/':'docspace/',location.href).href;d.querySelector('small').textContent='Boards of live screens'}catch(e){}}
 d.addEventListener('click',function(e){if(window.claude&&window.__appSwitch){e.preventDefault();set(false);if(!document.documentElement.classList.contains('ds-on'))window.__appSwitch('docspace')}});
 function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
 b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});

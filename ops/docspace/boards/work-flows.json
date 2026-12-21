@@ -1,0 +1,5859 @@
+{
+ "title": "Work flows \u00b7 V3",
+ "recipes": {
+  "mcStart": [
+   {
+    "click": "[data-pa=\"pool\"][data-i=\"0\"]",
+    "after": 900
+   },
+   {
+    "click": "[data-pa=\"bike\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"bkscan\"][data-v=\"ok\"]",
+    "after": 1000
+   },
+   {
+    "press": "Enter",
+    "on": ".sl-tr",
+    "after": 1600
+   }
+  ],
+  "mcOpen": [
+   {
+    "use": "mcStart"
+   },
+   {
+    "click": "[data-pa=\"open\"]",
+    "text": "Checklist",
+    "after": 1300
+   }
+  ],
+  "mcFault": [
+   {
+    "use": "mcOpen"
+   },
+   {
+    "click": "[data-pa=\"ckmark\"][data-v=\"f\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"ckreason\"]",
+    "after": 600
+   }
+  ],
+  "mcPeriodicDone": [
+   {
+    "use": "mcFault"
+   },
+   {
+    "click": "[data-pa=\"ckrdone\"]",
+    "after": 1300
+   },
+   {
+    "click": "[data-pa=\"ckmark\"][data-v=\"g\"]",
+    "repeat": "all",
+    "after": 450
+   },
+   {
+    "scroll": ".scr.ck",
+    "to": "top"
+   }
+  ],
+  "mcMonsoonDone": [
+   {
+    "use": "mcPeriodicDone"
+   },
+   {
+    "click": "[data-pa=\"cknext\"]",
+    "after": 1300
+   },
+   {
+    "click": "[data-pa=\"ckmark\"][data-v=\"g\"]",
+    "repeat": "all",
+    "after": 450
+   },
+   {
+    "scroll": ".scr.ck",
+    "to": "top"
+   }
+  ],
+  "mcFinished": [
+   {
+    "use": "mcMonsoonDone"
+   },
+   {
+    "click": "[data-pa=\"ckfinish\"]",
+    "after": 1600
+   }
+  ],
+  "rfOpen": [
+   {
+    "use": "mcStart"
+   },
+   {
+    "click": "[data-pa=\"open\"]",
+    "after": 1300,
+    "text": "Resolve"
+   },
+   {
+    "wait": 2600
+   },
+   {
+    "eval": "const x=document.querySelector('[data-pa=\"obres\"]');if(x)x.click();",
+    "after": 900
+   }
+  ],
+  "rfSheet": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+    "after": 1000
+   }
+  ],
+  "rfFixed": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"1\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsfix\"]",
+    "after": 1500
+   },
+   {
+    "eval": "const x=document.querySelector('[data-pa=\"fmsheetx\"]');if(x)x.click();",
+    "after": 1200
+   }
+  ],
+  "rfSwipe": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "swipe": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+    "dx": 170,
+    "hold": true,
+    "after": 500
+   }
+  ],
+  "rfTag": [
+   {
+    "use": "rfSheet"
+   },
+   {
+    "click": "[data-pa=\"rsrm\"]",
+    "after": 1200
+   }
+  ],
+  "rfSerial": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"3\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsrm\"]",
+    "after": 1200
+   }
+  ],
+  "rfSerial2": [
+   {
+    "use": "rfSerial"
+   },
+   {
+    "click": "[data-pa=\"rtsn\"]",
+    "after": 1200
+   }
+  ],
+  "rfOpt": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"4\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsrm\"]",
+    "after": 1200
+   }
+  ],
+  "rfMenu": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "click": "[data-pa=\"rsmore\"]",
+    "after": 1200
+   }
+  ],
+  "rfOOS": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"1\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsrm\"]",
+    "after": 1200
+   }
+  ],
+  "rfReqd": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "eval": "window.__dsBlock=[4000,8000];",
+    "after": 60
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsrm\"]",
+    "after": 1200
+   },
+   {
+    "click": "[data-pa=\"rtscan\"]",
+    "after": 2500
+   },
+   {
+    "click": "[data-pa=\"fmsheetx\"]",
+    "after": 4000
+   }
+  ],
+  "rfReqdSheet": [
+   {
+    "use": "rfReqd"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+    "after": 1300
+   }
+  ],
+  "rfNoReq": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsrm\"]",
+    "after": 1200
+   },
+   {
+    "click": "[data-pa=\"rsreq\"]",
+    "after": 800
+   },
+   {
+    "click": "[data-pa=\"rtscan\"]",
+    "after": 2500
+   },
+   {
+    "click": "[data-pa=\"fmsheetx\"]",
+    "after": 4000
+   }
+  ],
+  "rfNoReqSwipe": [
+   {
+    "use": "rfNoReq"
+   },
+   {
+    "wait": 6000
+   },
+   {
+    "swipe": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+    "dx": -140,
+    "after": 300
+   }
+  ],
+  "rfGapReq": [
+   {
+    "use": "rfNoReq"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+    "after": 1300
+   }
+  ],
+  "rfSc": [
+   {
+    "use": "rfOpen"
+   },
+   {
+    "click": "[data-pa=\"tab\"][data-v=\"sc\"]",
+    "after": 1500
+   }
+  ],
+  "rfScReq": [
+   {
+    "use": "rfSc"
+   },
+   {
+    "click": "[data-pa=\"screq\"]",
+    "after": 1500
+   }
+  ],
+  "rfScMark": [
+   {
+    "use": "rfScReq"
+   },
+   {
+    "click": "[data-pa=\"rqtab\"][data-v=\"Front\"]",
+    "after": 900
+   },
+   {
+    "click": "[data-pa=\"rqbtn\"][data-n=\"Front tyre\"]",
+    "after": 1300
+   }
+  ],
+  "rfRecv": [
+   {
+    "use": "rfTag"
+   },
+   {
+    "click": "[data-pa=\"rtscan\"]",
+    "after": 2500
+   },
+   {
+    "click": "[data-pa=\"fmsheetx\"]",
+    "after": 6000
+   }
+  ],
+  "rfRecvSheet": [
+   {
+    "use": "rfRecv"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+    "after": 1300
+   }
+  ],
+  "rfFitted": [
+   {
+    "use": "rfRecvSheet"
+   },
+   {
+    "click": "[data-pa=\"gapadd\"]",
+    "after": 2500
+   }
+  ],
+  "rfScGood": [
+   {
+    "use": "rfRecv"
+   },
+   {
+    "click": "[data-pa=\"tab\"][data-v=\"sc\"]",
+    "after": 1500
+   }
+  ],
+  "rfScGoodSheet": [
+   {
+    "use": "rfScGood"
+   },
+   {
+    "click": "[data-pa=\"scopen\"]",
+    "after": 1200,
+    "text": "Good part"
+   }
+  ],
+  "rfScSwipe": [
+   {
+    "use": "rfScGood"
+   },
+   {
+    "swipe": "[data-pa=\"scopen\"]",
+    "text": "Good part",
+    "dx": -150,
+    "hold": true,
+    "after": 500
+   }
+  ],
+  "rfRetSheet": [
+   {
+    "use": "rfScGoodSheet"
+   },
+   {
+    "click": "[data-pa=\"spret\"]",
+    "after": 1300
+   }
+  ],
+  "rfDiff": [
+   {
+    "use": "rfScGoodSheet"
+   },
+   {
+    "click": "[data-pa=\"npaskt\"]",
+    "after": 1000
+   }
+  ],
+  "rfScRet": [
+   {
+    "use": "rfReqd"
+   },
+   {
+    "click": "[data-pa=\"tab\"][data-v=\"sc\"]",
+    "after": 1500
+   }
+  ],
+  "rfAll": [
+   {
+    "use": "rfFitted"
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"1\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsfix\"]",
+    "after": 1500
+   },
+   {
+    "eval": "const x=document.querySelector('[data-pa=\"fmsheetx\"]');if(x)x.click();",
+    "after": 1200
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"2\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsfalse\"]",
+    "after": 1500
+   },
+   {
+    "eval": "const x=document.querySelector('[data-pa=\"fmsheetx\"]');if(x)x.click();",
+    "after": 1200
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"3\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsfix\"]",
+    "after": 1500
+   },
+   {
+    "eval": "const x=document.querySelector('[data-pa=\"fmsheetx\"]');if(x)x.click();",
+    "after": 1200
+   },
+   {
+    "click": "[data-pa=\"fmrow\"][data-i=\"4\"]",
+    "after": 1000
+   },
+   {
+    "click": "[data-pa=\"rsfix\"]",
+    "after": 1500
+   },
+   {
+    "eval": "const x=document.querySelector('[data-pa=\"fmsheetx\"]');if(x)x.click();",
+    "after": 1200
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "w": 2400,
+   "style": "h1",
+   "text": "Ops app \u00b7 Work flows"
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 0,
+   "y": 74,
+   "w": 1500,
+   "style": "body",
+   "text": "Start-to-end paths for the modules that took most of the effort, with every branch a person can take. Mapped from the V3 code in deck.html on 16 Dec. Live UI flows go below each diagram."
+  },
+  {
+   "id": "lg3",
+   "type": "node",
+   "shape": "start",
+   "x": 0,
+   "y": 190,
+   "w": 210,
+   "text": "Start"
+  },
+  {
+   "id": "lg4",
+   "type": "node",
+   "shape": "step",
+   "x": 250,
+   "y": 190,
+   "w": 210,
+   "text": "Screen"
+  },
+  {
+   "id": "lg5",
+   "type": "node",
+   "shape": "sheet",
+   "x": 500,
+   "y": 190,
+   "w": 210,
+   "text": "Bottom sheet"
+  },
+  {
+   "id": "lg6",
+   "type": "node",
+   "shape": "decision",
+   "x": 750,
+   "y": 165,
+   "w": 210,
+   "text": "Decision",
+   "h": 100
+  },
+  {
+   "id": "lg7",
+   "type": "node",
+   "shape": "system",
+   "x": 1000,
+   "y": 190,
+   "w": 210,
+   "text": "What the app does"
+  },
+  {
+   "id": "lg8",
+   "type": "node",
+   "shape": "error",
+   "x": 1250,
+   "y": 190,
+   "w": 210,
+   "text": "Blocked / error"
+  },
+  {
+   "id": "lg9",
+   "type": "node",
+   "shape": "end",
+   "x": 1500,
+   "y": 190,
+   "w": 210,
+   "text": "End"
+  },
+  {
+   "id": "g10",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 420,
+   "w": 4130,
+   "h": 1160,
+   "text": "1 \u00b7 Start a task (every role)\nHome \u2192 pick a bike \u2192 RnM home \u2192 work the tasks \u2192 finish. One task runs at a time."
+  },
+  {
+   "id": "n11",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 810,
+   "w": 220,
+   "text": "Home \u00b7 My Tasks\nOne tile per task pool, with its pending count"
+  },
+  {
+   "id": "n12",
+   "type": "node",
+   "shape": "decision",
+   "x": 520,
+   "y": 782,
+   "w": 220,
+   "text": "Only Allocation in this pool?",
+   "h": 130
+  },
+  {
+   "id": "n13",
+   "type": "node",
+   "shape": "step",
+   "x": 510,
+   "y": 1250,
+   "w": 240,
+   "text": "Allocation\nMatch bikes with mechanics"
+  },
+  {
+   "id": "n14",
+   "type": "node",
+   "shape": "end",
+   "x": 970,
+   "y": 1250,
+   "w": 220,
+   "text": "Back to Home"
+  },
+  {
+   "id": "n15",
+   "type": "node",
+   "shape": "step",
+   "x": 960,
+   "y": 810,
+   "w": 240,
+   "text": "Pool bike list\nSearch when more than 10 bikes\nSource / tag chips + Sort when more than 8\nResume bar if a task is paused"
+  },
+  {
+   "id": "n16",
+   "type": "node",
+   "shape": "error",
+   "x": 960,
+   "y": 590,
+   "w": 240,
+   "text": "Not a valid bike QR\n\u201cScan the QR on the bike\u2019s stem.\u201d"
+  },
+  {
+   "id": "n17",
+   "type": "node",
+   "shape": "decision",
+   "x": 1420,
+   "y": 782,
+   "w": 220,
+   "text": "How is the bike picked?",
+   "h": 130
+  },
+  {
+   "id": "n18",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1410,
+   "y": 590,
+   "w": 240,
+   "text": "Scan bike sheet\nScan the stem QR or type the number"
+  },
+  {
+   "id": "n19",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1860,
+   "y": 810,
+   "w": 240,
+   "text": "Start sheet\nBike \u00b7 Scan bike \u00b7 N Work to be done\nSlider unlocks after the scan"
+  },
+  {
+   "id": "n20",
+   "type": "node",
+   "shape": "error",
+   "x": 1860,
+   "y": 1250,
+   "w": 240,
+   "text": "Task ongoing on another bike\n\u201cEnd it to start work on this bike\u201d \u00b7 no scanner, no slider"
+  },
+  {
+   "id": "n21",
+   "type": "node",
+   "shape": "step",
+   "x": 2310,
+   "y": 810,
+   "w": 240,
+   "text": "RnM home\nn/N Open tasks \u00b7 progress ring \u00b7 timer\nDock: RnM home \u00b7 Spares \u00b7 Essentials \u00b7 Info\n\u22ee Pause task \u00b7 End task"
+  },
+  {
+   "id": "n22",
+   "type": "node",
+   "shape": "step",
+   "x": 2760,
+   "y": 590,
+   "w": 240,
+   "text": "Task screen\nChecklist, Penalty, Electrical, Resolve faults\u2026\nIts Finish returns to RnM home"
+  },
+  {
+   "id": "n23",
+   "type": "node",
+   "shape": "decision",
+   "x": 2770,
+   "y": 782,
+   "w": 220,
+   "text": "Every task done?",
+   "h": 130
+  },
+  {
+   "id": "n24",
+   "type": "node",
+   "shape": "sheet",
+   "x": 2310,
+   "y": 1250,
+   "w": 240,
+   "text": "End task sheet\nOpen tasks \u00b7 N\nCancel \u00b7 End task"
+  },
+  {
+   "id": "n25",
+   "type": "node",
+   "shape": "end",
+   "x": 2770,
+   "y": 1250,
+   "w": 220,
+   "text": "Task ended\nJob logged \u00b7 bike marked done"
+  },
+  {
+   "id": "n26",
+   "type": "node",
+   "shape": "decision",
+   "x": 3220,
+   "y": 782,
+   "w": 220,
+   "text": "Sparecard empty?",
+   "h": 130
+  },
+  {
+   "id": "n27",
+   "type": "node",
+   "shape": "error",
+   "x": 3210,
+   "y": 1250,
+   "w": 240,
+   "text": "N items pending in your sparecard\nHand them to Inventory \u00b7 hold \u201cUnblock app\u201d 5 s"
+  },
+  {
+   "id": "n28",
+   "type": "node",
+   "shape": "end",
+   "x": 3670,
+   "y": 810,
+   "w": 220,
+   "text": "Job finished\nBike marked done \u00b7 back to the list"
+  },
+  {
+   "id": "a29",
+   "type": "arrow",
+   "from": "n11",
+   "to": "n12",
+   "label": "Tap a pool tile"
+  },
+  {
+   "id": "a30",
+   "type": "arrow",
+   "from": "n12",
+   "to": "n13",
+   "label": "Yes",
+   "fs": "b",
+   "ts": "t"
+  },
+  {
+   "id": "a31",
+   "type": "arrow",
+   "from": "n13",
+   "to": "n14",
+   "label": ""
+  },
+  {
+   "id": "a32",
+   "type": "arrow",
+   "from": "n12",
+   "to": "n15",
+   "label": "No"
+  },
+  {
+   "id": "a33",
+   "type": "arrow",
+   "from": "n15",
+   "to": "n17",
+   "label": "Choose a bike"
+  },
+  {
+   "id": "a34",
+   "type": "arrow",
+   "from": "n17",
+   "to": "n18",
+   "label": "Scan button",
+   "fs": "t",
+   "ts": "b"
+  },
+  {
+   "id": "a35",
+   "type": "arrow",
+   "from": "n18",
+   "to": "n16",
+   "label": "Invalid QR",
+   "fs": "l",
+   "ts": "r"
+  },
+  {
+   "id": "a36",
+   "type": "arrow",
+   "from": "n16",
+   "to": "n18",
+   "label": "Scan again",
+   "fs": "t",
+   "ts": "t",
+   "dash": true
+  },
+  {
+   "id": "a37",
+   "type": "arrow",
+   "from": "n18",
+   "to": "n19",
+   "label": "Valid scan \u00b7 opens pre-scanned",
+   "fs": "r",
+   "ts": "t"
+  },
+  {
+   "id": "a38",
+   "type": "arrow",
+   "from": "n17",
+   "to": "n19",
+   "label": "Tap a bike row"
+  },
+  {
+   "id": "a39",
+   "type": "arrow",
+   "from": "n19",
+   "to": "n20",
+   "label": "Another bike is ongoing",
+   "fs": "b",
+   "ts": "t",
+   "dash": true
+  },
+  {
+   "id": "a40",
+   "type": "arrow",
+   "from": "n19",
+   "to": "n21",
+   "label": "Scan, then slide \u201cStart task\u201d"
+  },
+  {
+   "id": "a41",
+   "type": "arrow",
+   "from": "n15",
+   "to": "n21",
+   "label": "Tap Resume",
+   "fs": "b",
+   "ts": "b",
+   "dash": true
+  },
+  {
+   "id": "a42",
+   "type": "arrow",
+   "from": "n21",
+   "to": "n23",
+   "label": ""
+  },
+  {
+   "id": "a43",
+   "type": "arrow",
+   "from": "n23",
+   "to": "n22",
+   "label": "No \u00b7 tap a task tile",
+   "fs": "t",
+   "ts": "b"
+  },
+  {
+   "id": "a44",
+   "type": "arrow",
+   "from": "n22",
+   "to": "n21",
+   "label": "Finish",
+   "fs": "l",
+   "ts": "t",
+   "dash": true
+  },
+  {
+   "id": "a45",
+   "type": "arrow",
+   "from": "n23",
+   "to": "n26",
+   "label": "Yes \u00b7 \u201cFinish task\u201d"
+  },
+  {
+   "id": "a46",
+   "type": "arrow",
+   "from": "n26",
+   "to": "n28",
+   "label": "Yes"
+  },
+  {
+   "id": "a47",
+   "type": "arrow",
+   "from": "n26",
+   "to": "n27",
+   "label": "No",
+   "fs": "b",
+   "ts": "t"
+  },
+  {
+   "id": "a48",
+   "type": "arrow",
+   "from": "n27",
+   "to": "n28",
+   "label": "Closes on its own once empty",
+   "fs": "r",
+   "ts": "b",
+   "dash": true
+  },
+  {
+   "id": "a49",
+   "type": "arrow",
+   "from": "n21",
+   "to": "n24",
+   "label": "\u22ee \u203a End task",
+   "fs": "b",
+   "ts": "t"
+  },
+  {
+   "id": "a50",
+   "type": "arrow",
+   "from": "n24",
+   "to": "n25",
+   "label": "End task"
+  },
+  {
+   "id": "t51",
+   "type": "text",
+   "x": 60,
+   "y": 1470,
+   "w": 480,
+   "style": "note",
+   "text": "Pools by role \u00b7 Captain: Assessment, Deploy \u00b7 Service advisor: Assessment & fault marking, QC, Fault marking \u00b7 Mechanic: Repair \u00b7 Shift incharge: Allocation"
+  },
+  {
+   "id": "t52",
+   "type": "text",
+   "x": 580,
+   "y": 1470,
+   "w": 480,
+   "style": "note",
+   "text": "Pause (\u22ee or system back) returns to the list with a Resume bar and stops the clock. The scan button is disabled while a task is ongoing."
+  },
+  {
+   "id": "t53",
+   "type": "text",
+   "x": 1100,
+   "y": 1470,
+   "w": 480,
+   "style": "note",
+   "text": "Gap: a typed bike number is never checked. On the Start sheet any scan is accepted, and in the Scan sheet an unknown number falls back to the first bike."
+  },
+  {
+   "id": "g54",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 1800,
+   "w": 5480,
+   "h": 1160,
+   "text": "2 \u00b7 Checklist\nPart-by-part check across one or more lists (Assessment, Periodic, Monsoon, Quality). Captain: Assessment \u00b7 Mechanic: Periodic + Monsoon \u00b7 Service advisor: Assessment / Quality with \u201cmark all\u201d."
+  },
+  {
+   "id": "n55",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 2190,
+   "w": 220,
+   "text": "Open Checklist\nfrom RnM home",
+   "ui": [
+    "u2a"
+   ]
+  },
+  {
+   "id": "n56",
+   "type": "node",
+   "shape": "decision",
+   "x": 520,
+   "y": 2162,
+   "w": 220,
+   "text": "How many lists assigned?",
+   "h": 130
+  },
+  {
+   "id": "n57",
+   "type": "node",
+   "shape": "step",
+   "x": 960,
+   "y": 1970,
+   "w": 240,
+   "text": "One list\nHeading shows the list name"
+  },
+  {
+   "id": "n58",
+   "type": "node",
+   "shape": "step",
+   "x": 960,
+   "y": 2410,
+   "w": 240,
+   "text": "Several lists\nTabs: Assessment \u00b7 Periodic \u00b7 Monsoon \u00b7 Quality\nProgress counts every list",
+   "ui": [
+    "u2b"
+   ]
+  },
+  {
+   "id": "n59",
+   "type": "node",
+   "shape": "step",
+   "x": 1410,
+   "y": 2190,
+   "w": 240,
+   "text": "Part card (current part)\nPhoto + 2-line description \u00b7 View more\nSkip (if on) \u00b7 Mark fault \u00b7 Good\nGood reads \u201cDone\u201d on Periodic / Monsoon",
+   "ui": [
+    "u2b"
+   ]
+  },
+  {
+   "id": "n60",
+   "type": "node",
+   "shape": "decision",
+   "x": 1870,
+   "y": 2162,
+   "w": 220,
+   "text": "Answer the part",
+   "h": 130
+  },
+  {
+   "id": "n61",
+   "type": "node",
+   "shape": "system",
+   "x": 2310,
+   "y": 1970,
+   "w": 240,
+   "text": "Marked Good\nCard flies off \u00b7 next pending part centred"
+  },
+  {
+   "id": "n62",
+   "type": "node",
+   "shape": "system",
+   "x": 2310,
+   "y": 2190,
+   "w": 240,
+   "text": "Skipped\nListed as \u201cSkipped\u201d, counts as answered"
+  },
+  {
+   "id": "n63",
+   "type": "node",
+   "shape": "decision",
+   "x": 1870,
+   "y": 2602,
+   "w": 220,
+   "text": "\u201cdetails\u201d setting on?",
+   "h": 130
+  },
+  {
+   "id": "n64",
+   "type": "node",
+   "shape": "sheet",
+   "x": 2310,
+   "y": 2630,
+   "w": 240,
+   "text": "Mark-fault sheet\nPart \u00b7 N on bike \u00b7 S/N if serialised\nDamage \u00b7 Worn out \u00b7 Cuts \u00b7 Loose \u00b7 Not working \u00b7 Missing\nMissing clears the others",
+   "ui": [
+    "u2c"
+   ]
+  },
+  {
+   "id": "n65",
+   "type": "node",
+   "shape": "system",
+   "x": 2760,
+   "y": 2630,
+   "w": 240,
+   "text": "Marked faulty\nReasons saved \u00b7 \u201cN faulty\u201d on the counter"
+  },
+  {
+   "id": "n66",
+   "type": "node",
+   "shape": "step",
+   "x": 3210,
+   "y": 2190,
+   "w": 240,
+   "text": "Checked accordion\n\u201cChecked \u00b7 N \u00b7 N faulty\u201d, faulty on top\nTap a row to change its answer",
+   "ui": [
+    "u2d"
+   ]
+  },
+  {
+   "id": "n67",
+   "type": "node",
+   "shape": "decision",
+   "x": 3670,
+   "y": 2162,
+   "w": 220,
+   "text": "Parts pending in this list?",
+   "h": 130
+  },
+  {
+   "id": "n68",
+   "type": "node",
+   "shape": "decision",
+   "x": 4120,
+   "y": 2162,
+   "w": 220,
+   "text": "Last list?",
+   "h": 130
+  },
+  {
+   "id": "n69",
+   "type": "node",
+   "shape": "step",
+   "x": 4110,
+   "y": 1970,
+   "w": 240,
+   "text": "\u201cNext: <list>\u201d\nOpens the next tab",
+   "ui": [
+    "u2e"
+   ]
+  },
+  {
+   "id": "n70",
+   "type": "node",
+   "shape": "step",
+   "x": 4560,
+   "y": 2190,
+   "w": 240,
+   "text": "Finish checklist\nDisabled while any list has pending parts",
+   "ui": [
+    "u2g2"
+   ]
+  },
+  {
+   "id": "n71",
+   "type": "node",
+   "shape": "end",
+   "x": 5020,
+   "y": 2190,
+   "w": 220,
+   "text": "Back to RnM home\nFaults feed Penalty and the fault lists",
+   "ui": [
+    "u2h"
+   ]
+  },
+  {
+   "id": "a72",
+   "type": "arrow",
+   "from": "n55",
+   "to": "n56",
+   "label": ""
+  },
+  {
+   "id": "a73",
+   "type": "arrow",
+   "from": "n56",
+   "to": "n57",
+   "label": "1"
+  },
+  {
+   "id": "a74",
+   "type": "arrow",
+   "from": "n56",
+   "to": "n58",
+   "label": "2 or more"
+  },
+  {
+   "id": "a75",
+   "type": "arrow",
+   "from": "n57",
+   "to": "n59",
+   "label": ""
+  },
+  {
+   "id": "a76",
+   "type": "arrow",
+   "from": "n58",
+   "to": "n59",
+   "label": ""
+  },
+  {
+   "id": "a77",
+   "type": "arrow",
+   "from": "n59",
+   "to": "n60",
+   "label": ""
+  },
+  {
+   "id": "a78",
+   "type": "arrow",
+   "from": "n60",
+   "to": "n61",
+   "label": "Good / swipe right"
+  },
+  {
+   "id": "a79",
+   "type": "arrow",
+   "from": "n60",
+   "to": "n62",
+   "label": "Skip"
+  },
+  {
+   "id": "a80",
+   "type": "arrow",
+   "from": "n60",
+   "to": "n63",
+   "label": "Mark fault / swipe left",
+   "fs": "b",
+   "ts": "t"
+  },
+  {
+   "id": "a81",
+   "type": "arrow",
+   "from": "n63",
+   "to": "n64",
+   "label": "On"
+  },
+  {
+   "id": "a82",
+   "type": "arrow",
+   "from": "n63",
+   "to": "n65",
+   "label": "Off \u00b7 marked at once",
+   "fs": "b",
+   "ts": "b"
+  },
+  {
+   "id": "a83",
+   "type": "arrow",
+   "from": "n64",
+   "to": "n65",
+   "label": "Mark faulty (needs a chip)"
+  },
+  {
+   "id": "a84",
+   "type": "arrow",
+   "from": "n64",
+   "to": "n59",
+   "label": "Cancel",
+   "fs": "t",
+   "ts": "b",
+   "dash": true
+  },
+  {
+   "id": "a85",
+   "type": "arrow",
+   "from": "n61",
+   "to": "n66",
+   "label": ""
+  },
+  {
+   "id": "a86",
+   "type": "arrow",
+   "from": "n62",
+   "to": "n66",
+   "label": ""
+  },
+  {
+   "id": "a87",
+   "type": "arrow",
+   "from": "n65",
+   "to": "n66",
+   "label": "",
+   "fs": "r",
+   "ts": "b"
+  },
+  {
+   "id": "a88",
+   "type": "arrow",
+   "from": "n66",
+   "to": "n67",
+   "label": ""
+  },
+  {
+   "id": "a89",
+   "type": "arrow",
+   "from": "n67",
+   "to": "n59",
+   "label": "Yes \u00b7 next pending part",
+   "fs": "t",
+   "ts": "t",
+   "dash": true
+  },
+  {
+   "id": "a90",
+   "type": "arrow",
+   "from": "n67",
+   "to": "n68",
+   "label": "No"
+  },
+  {
+   "id": "a91",
+   "type": "arrow",
+   "from": "n68",
+   "to": "n69",
+   "label": "No",
+   "fs": "t",
+   "ts": "b"
+  },
+  {
+   "id": "a92",
+   "type": "arrow",
+   "from": "n69",
+   "to": "n59",
+   "label": "Next list",
+   "fs": "t",
+   "ts": "t",
+   "dash": true
+  },
+  {
+   "id": "a93",
+   "type": "arrow",
+   "from": "n68",
+   "to": "n70",
+   "label": "Yes"
+  },
+  {
+   "id": "a94",
+   "type": "arrow",
+   "from": "n70",
+   "to": "n71",
+   "label": "Tap Finish checklist"
+  },
+  {
+   "id": "t95",
+   "type": "text",
+   "x": 60,
+   "y": 2850,
+   "w": 480,
+   "style": "note",
+   "text": "Jump around: tap any pending row to make it the current part."
+  },
+  {
+   "id": "t96",
+   "type": "text",
+   "x": 580,
+   "y": 2850,
+   "w": 480,
+   "style": "note",
+   "text": "\u201cMark all\u201d on (Service advisor / QC): buttons read \u201cMark N remaining as good and continue / finish\u201d and stay enabled."
+  },
+  {
+   "id": "t97",
+   "type": "text",
+   "x": 1100,
+   "y": 2850,
+   "w": 480,
+   "style": "note",
+   "text": "Multi-quantity parts get a stepper sheet only in Mark faults / Add faults, never in the checklist."
+  },
+  {
+   "id": "g98",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 3180,
+   "w": 5030,
+   "h": 1160,
+   "text": "3 \u00b7 Electrical faults + debug flow\nFaults the bike reports. The mechanic debugs each code, marks faulty parts (spares requested), fits them, then runs the check to clear the codes."
+  },
+  {
+   "id": "n99",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 3570,
+   "w": 220,
+   "text": "Open Electrical faults\nCard badge = live fault count"
+  },
+  {
+   "id": "n100",
+   "type": "node",
+   "shape": "step",
+   "x": 510,
+   "y": 3570,
+   "w": 240,
+   "text": "Electrical faults\nLive rows by category: TEL \u00b7 MCS \u00b7 Motor \u00b7 BMS\nTiles: Run electrical check \u00b7 History \u00b7 Add faults\n\u201cHow to resolve electrical faults?\u201d accordion"
+  },
+  {
+   "id": "n101",
+   "type": "node",
+   "shape": "decision",
+   "x": 970,
+   "y": 3542,
+   "w": 220,
+   "text": "What next?",
+   "h": 130
+  },
+  {
+   "id": "n102",
+   "type": "node",
+   "shape": "step",
+   "x": 1410,
+   "y": 3350,
+   "w": 240,
+   "text": "Debug flow\nFault name, then Step 1\u2026n: part + what to check\n\u201ci\u201d shows description + N times in 7 days"
+  },
+  {
+   "id": "n103",
+   "type": "node",
+   "shape": "step",
+   "x": 1410,
+   "y": 3790,
+   "w": 240,
+   "text": "Add faults (Debug spares)\nParts linked to live faults\nEach row: Mark fault / Edit fault"
+  },
+  {
+   "id": "n104",
+   "type": "node",
+   "shape": "step",
+   "x": 1410,
+   "y": 4010,
+   "w": 240,
+   "text": "History\nLast 7 days \u00b7 N times per fault"
+  },
+  {
+   "id": "n105",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1860,
+   "y": 3570,
+   "w": 240,
+   "text": "Mark fault sheet\nNot working \u00b7 Burnt \u00b7 Loose connection \u00b7 Water damage \u00b7 Damage\n\u201cRequest spare\u201d on by default (if in stock)\nCancel \u00b7 Add fault"
+  },
+  {
+   "id": "n106",
+   "type": "node",
+   "shape": "system",
+   "x": 2310,
+   "y": 3570,
+   "w": 240,
+   "text": "Fault added to Resolve faults\nSpare request sent if the toggle is on\nStep shows a Fault badge + reasons"
+  },
+  {
+   "id": "n107",
+   "type": "node",
+   "shape": "step",
+   "x": 2760,
+   "y": 3570,
+   "w": 240,
+   "text": "Fit the spares\nin Resolve faults / Spares"
+  },
+  {
+   "id": "n108",
+   "type": "node",
+   "shape": "step",
+   "x": 3210,
+   "y": 3570,
+   "w": 240,
+   "text": "Run electrical check\n\u201cChecking\u2026 N0%\u201d for ~2.5 s"
+  },
+  {
+   "id": "n109",
+   "type": "node",
+   "shape": "decision",
+   "x": 3670,
+   "y": 3542,
+   "w": 220,
+   "text": "Fitted parts clear the faults?",
+   "h": 130
+  },
+  {
+   "id": "n110",
+   "type": "node",
+   "shape": "system",
+   "x": 4110,
+   "y": 3570,
+   "w": 240,
+   "text": "Rows slide off, come back struck through\n\u201cResolved\u201d"
+  },
+  {
+   "id": "n111",
+   "type": "node",
+   "shape": "end",
+   "x": 4570,
+   "y": 3570,
+   "w": 220,
+   "text": "Finish\nShown only when no live fault remains"
+  },
+  {
+   "id": "a112",
+   "type": "arrow",
+   "from": "n99",
+   "to": "n100",
+   "label": ""
+  },
+  {
+   "id": "a113",
+   "type": "arrow",
+   "from": "n100",
+   "to": "n101",
+   "label": ""
+  },
+  {
+   "id": "a114",
+   "type": "arrow",
+   "from": "n101",
+   "to": "n102",
+   "label": "Tap a live fault"
+  },
+  {
+   "id": "a115",
+   "type": "arrow",
+   "from": "n101",
+   "to": "n103",
+   "label": "Add faults"
+  },
+  {
+   "id": "a116",
+   "type": "arrow",
+   "from": "n101",
+   "to": "n104",
+   "label": "History",
+   "fs": "b",
+   "ts": "l"
+  },
+  {
+   "id": "a117",
+   "type": "arrow",
+   "from": "n102",
+   "to": "n105",
+   "label": "Tap a step"
+  },
+  {
+   "id": "a118",
+   "type": "arrow",
+   "from": "n103",
+   "to": "n105",
+   "label": "Mark fault"
+  },
+  {
+   "id": "a119",
+   "type": "arrow",
+   "from": "n105",
+   "to": "n106",
+   "label": "Add fault"
+  },
+  {
+   "id": "a120",
+   "type": "arrow",
+   "from": "n106",
+   "to": "n107",
+   "label": ""
+  },
+  {
+   "id": "a121",
+   "type": "arrow",
+   "from": "n107",
+   "to": "n108",
+   "label": "Back to the list"
+  },
+  {
+   "id": "a122",
+   "type": "arrow",
+   "from": "n108",
+   "to": "n109",
+   "label": ""
+  },
+  {
+   "id": "a123",
+   "type": "arrow",
+   "from": "n109",
+   "to": "n100",
+   "label": "Some still live",
+   "fs": "t",
+   "ts": "t",
+   "dash": true
+  },
+  {
+   "id": "a124",
+   "type": "arrow",
+   "from": "n109",
+   "to": "n110",
+   "label": "All cleared"
+  },
+  {
+   "id": "a125",
+   "type": "arrow",
+   "from": "n110",
+   "to": "n111",
+   "label": ""
+  },
+  {
+   "id": "t126",
+   "type": "text",
+   "x": 60,
+   "y": 4230,
+   "w": 480,
+   "style": "note",
+   "text": "3 or more fitted parts clear every live fault; fewer clear a share, related faults first. Sample data adds \u201cMotor open phase fault\u201d on the first resolve."
+  },
+  {
+   "id": "t127",
+   "type": "text",
+   "x": 580,
+   "y": 4230,
+   "w": 480,
+   "style": "note",
+   "text": "Dead end: with the debug setting off, tapping a fault opens a sheet whose \u201cRecheck fault\u201d and \u201cMark as unresolved\u201d are both disabled."
+  },
+  {
+   "id": "g223",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 13548,
+   "w": 3230,
+   "h": 760,
+   "text": "5 \u00b7 Penalty\nCaptain and Service advisor put a price on each fault found in the checklist."
+  },
+  {
+   "id": "n224",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 13938,
+   "w": 220,
+   "text": "Open Penalty"
+  },
+  {
+   "id": "n225",
+   "type": "node",
+   "shape": "step",
+   "x": 510,
+   "y": 13938,
+   "w": 240,
+   "text": "Mark penalties\nOne card per checklist fault (3 samples if none)\nCustomer photos carousel"
+  },
+  {
+   "id": "n226",
+   "type": "node",
+   "shape": "step",
+   "x": 960,
+   "y": 13938,
+   "w": 240,
+   "text": "Pick a level per fault\nNo \u00b7 Minor \u00b7 Major\n\u20b90 \u00b7 \u20b9150 \u00b7 \u20b9450 if cost is on"
+  },
+  {
+   "id": "n227",
+   "type": "node",
+   "shape": "decision",
+   "x": 1420,
+   "y": 13910,
+   "w": 220,
+   "text": "Photo needed for this level?",
+   "h": 130
+  },
+  {
+   "id": "n228",
+   "type": "node",
+   "shape": "step",
+   "x": 1860,
+   "y": 13718,
+   "w": 240,
+   "text": "Take photo (required)\nRetake \u00b7 Remove \u00b7 tap to view"
+  },
+  {
+   "id": "n229",
+   "type": "node",
+   "shape": "decision",
+   "x": 2320,
+   "y": 13910,
+   "w": 220,
+   "text": "Every row has a level + required photo?",
+   "h": 130
+  },
+  {
+   "id": "n230",
+   "type": "node",
+   "shape": "end",
+   "x": 2770,
+   "y": 13938,
+   "w": 220,
+   "text": "Finish penalties\nTotal penalty \u20b9X"
+  },
+  {
+   "id": "a232",
+   "type": "arrow",
+   "from": "n224",
+   "to": "n225",
+   "label": ""
+  },
+  {
+   "id": "a233",
+   "type": "arrow",
+   "from": "n225",
+   "to": "n226",
+   "label": ""
+  },
+  {
+   "id": "a234",
+   "type": "arrow",
+   "from": "n226",
+   "to": "n227",
+   "label": ""
+  },
+  {
+   "id": "a235",
+   "type": "arrow",
+   "from": "n227",
+   "to": "n228",
+   "label": "Yes",
+   "fs": "t",
+   "ts": "l"
+  },
+  {
+   "id": "a236",
+   "type": "arrow",
+   "from": "n227",
+   "to": "n229",
+   "label": "No / optional"
+  },
+  {
+   "id": "a237",
+   "type": "arrow",
+   "from": "n228",
+   "to": "n229",
+   "label": "",
+   "fs": "r",
+   "ts": "t"
+  },
+  {
+   "id": "a238",
+   "type": "arrow",
+   "from": "n229",
+   "to": "n226",
+   "label": "No \u00b7 Finish stays disabled",
+   "fs": "b",
+   "ts": "b",
+   "dash": true
+  },
+  {
+   "id": "a239",
+   "type": "arrow",
+   "from": "n229",
+   "to": "n230",
+   "label": "Yes"
+  },
+  {
+   "id": "g241",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 14528,
+   "w": 2330,
+   "h": 410,
+   "text": "6 \u00b7 Remove battery\nTake the pack out. The setting makes it mandatory or optional (optional in both Assessment pools)."
+  },
+  {
+   "id": "n242",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 14698,
+   "w": 220,
+   "text": "Open Remove battery"
+  },
+  {
+   "id": "n243",
+   "type": "node",
+   "shape": "step",
+   "x": 510,
+   "y": 14698,
+   "w": 240,
+   "text": "Remove battery card\n\u201cRequired\u201d / \u201cOptional\u201d tag\n\u201cTake the pack out of <bike>.\u201d"
+  },
+  {
+   "id": "n244",
+   "type": "node",
+   "shape": "decision",
+   "x": 970,
+   "y": 14670,
+   "w": 220,
+   "text": "Setting: mandatory?",
+   "h": 130
+  },
+  {
+   "id": "n245",
+   "type": "node",
+   "shape": "step",
+   "x": 1410,
+   "y": 14698,
+   "w": 240,
+   "text": "Tap \u201cRemove battery\u201d\n\u201cBattery removed \u2713\u201d \u00b7 Undo"
+  },
+  {
+   "id": "n246",
+   "type": "node",
+   "shape": "end",
+   "x": 1870,
+   "y": 14698,
+   "w": 220,
+   "text": "Finish"
+  },
+  {
+   "id": "a247",
+   "type": "arrow",
+   "from": "n242",
+   "to": "n243",
+   "label": ""
+  },
+  {
+   "id": "a248",
+   "type": "arrow",
+   "from": "n243",
+   "to": "n244",
+   "label": ""
+  },
+  {
+   "id": "a249",
+   "type": "arrow",
+   "from": "n244",
+   "to": "n245",
+   "label": "Mandatory"
+  },
+  {
+   "id": "a250",
+   "type": "arrow",
+   "from": "n245",
+   "to": "n246",
+   "label": "Finish enabled"
+  },
+  {
+   "id": "a251",
+   "type": "arrow",
+   "from": "n244",
+   "to": "n246",
+   "label": "Optional \u00b7 Finish enabled at once",
+   "fs": "b",
+   "ts": "b",
+   "dash": true
+  },
+  {
+   "id": "u2g",
+   "type": "node",
+   "shape": "group",
+   "x": 5700,
+   "y": 1800,
+   "w": 2690,
+   "h": 1320,
+   "text": "2 \u00b7 Checklist \u00b7 UI flow\nThe block diagram on the left, as the Mechanic sees it (Periodic + Monsoon). Pink rings are the CTAs, numbered; arrows carry the gesture."
+  },
+  {
+   "id": "u2an",
+   "type": "text",
+   "x": 5770,
+   "y": 1950,
+   "w": 390,
+   "style": "label",
+   "color": "#003CE6",
+   "text": "01"
+  },
+  {
+   "id": "u2ah",
+   "type": "text",
+   "x": 5770,
+   "y": 1974,
+   "w": 390,
+   "style": "h3",
+   "text": "Open Checklist"
+  },
+  {
+   "id": "u2a",
+   "type": "screen",
+   "x": 5770,
+   "y": 2060,
+   "w": 390,
+   "h": 180,
+   "name": "01 Open Checklist \u00b7 RnM home \u00b7 Open tasks",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "mcStart"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 570,
+    "w": 390,
+    "h": 180
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"open\"]",
+     "text": "Checklist",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u2ak",
+   "type": "text",
+   "x": 5770,
+   "y": 2260,
+   "w": 390,
+   "style": "body",
+   "text": "1 Checklist tile \u00b7 the badge counts its lists",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Checklist tile \u00b7 the badge counts its lists"
+    ]
+   ]
+  },
+  {
+   "id": "u2bn",
+   "type": "text",
+   "x": 6310,
+   "y": 1950,
+   "w": 390,
+   "style": "label",
+   "color": "#003CE6",
+   "text": "02"
+  },
+  {
+   "id": "u2bh",
+   "type": "text",
+   "x": 6310,
+   "y": 1974,
+   "w": 390,
+   "style": "h3",
+   "text": "Part card"
+  },
+  {
+   "id": "u2b",
+   "type": "screen",
+   "x": 6310,
+   "y": 2060,
+   "w": 390,
+   "h": 672,
+   "name": "02 Part card \u00b7 Checklist \u00b7 Periodic",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "mcOpen"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 672
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"cktab\"][data-t=\"monsoon\"]",
+     "n": "1",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"ckmore\"]",
+     "n": "2",
+     "act": "tap",
+     "pad": 2
+    },
+    {
+     "sel": "[data-pa=\"ckmark\"][data-v=\"f\"]",
+     "n": "3",
+     "act": [
+      "tap",
+      "swipe-l"
+     ],
+     "pad": 3
+    },
+    {
+     "sel": "[data-pa=\"ckmark\"][data-v=\"g\"]",
+     "n": "4",
+     "act": [
+      "tap",
+      "swipe-r"
+     ],
+     "pad": 3
+    },
+    {
+     "sel": "[data-pa=\"ckcur\"]",
+     "n": "5",
+     "act": "tap",
+     "pad": 0
+    }
+   ]
+  },
+  {
+   "id": "u2bk",
+   "type": "text",
+   "x": 6310,
+   "y": 2752,
+   "w": 390,
+   "style": "body",
+   "text": "1 Switch list \u00b7 Periodic, Monsoon \u00b7 2 View more of the check hint \u00b7 3 Mark fault, or swipe the card left \u00b7 4 Done, or swipe the card right \u00b7 5 Jump to any part in the list",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Switch list \u00b7 Periodic, Monsoon"
+    ],
+    [
+     "2",
+     "tap",
+     "View more of the check hint"
+    ],
+    [
+     "3",
+     [
+      "tap",
+      "swipe-l"
+     ],
+     "Mark fault, or swipe the card left"
+    ],
+    [
+     "4",
+     [
+      "tap",
+      "swipe-r"
+     ],
+     "Done, or swipe the card right"
+    ],
+    [
+     "5",
+     "tap",
+     "Jump to any part in the list"
+    ]
+   ],
+   "lead": "Skip shows on the card when its setting is on."
+  },
+  {
+   "id": "u2cn",
+   "type": "text",
+   "x": 6850,
+   "y": 1950,
+   "w": 390,
+   "style": "label",
+   "color": "#003CE6",
+   "text": "03"
+  },
+  {
+   "id": "u2ch",
+   "type": "text",
+   "x": 6850,
+   "y": 1974,
+   "w": 390,
+   "style": "h3",
+   "text": "Mark-fault sheet"
+  },
+  {
+   "id": "u2c",
+   "type": "screen",
+   "x": 6850,
+   "y": 2060,
+   "w": 390,
+   "h": 348,
+   "name": "03 Mark-fault sheet \u00b7 Reason picked",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "mcFault"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 496,
+    "w": 390,
+    "h": 348
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"ckreason\"]",
+     "n": "1",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"cksheetx\"].ca",
+     "n": "2",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"ckrdone\"]",
+     "n": "3",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u2ck",
+   "type": "text",
+   "x": 6850,
+   "y": 2428,
+   "w": 390,
+   "style": "body",
+   "text": "1 Pick reasons \u00b7 Missing clears the rest \u00b7 2 Cancel \u00b7 3 Mark faulty \u00b7 on once a reason is picked",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Pick reasons \u00b7 Missing clears the rest"
+    ],
+    [
+     "2",
+     "tap",
+     "Cancel"
+    ],
+    [
+     "3",
+     "tap",
+     "Mark faulty \u00b7 on once a reason is picked"
+    ]
+   ]
+  },
+  {
+   "id": "u2dn",
+   "type": "text",
+   "x": 6850,
+   "y": 2548,
+   "w": 390,
+   "style": "label",
+   "color": "#003CE6",
+   "text": "04"
+  },
+  {
+   "id": "u2dh",
+   "type": "text",
+   "x": 6850,
+   "y": 2572,
+   "w": 390,
+   "style": "h3",
+   "text": "Checked accordion \u00b7 Next list"
+  },
+  {
+   "id": "u2d",
+   "type": "screen",
+   "x": 6850,
+   "y": 2658,
+   "w": 390,
+   "h": 115,
+   "name": "04 Periodic done \u00b7 Checked",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "mcPeriodicDone"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 150,
+    "w": 390,
+    "h": 115
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"ckdone\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u2e",
+   "type": "screen",
+   "x": 6850,
+   "y": 2797,
+   "w": 390,
+   "h": 96,
+   "name": "04 Periodic done \u00b7 Next",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "mcPeriodicDone"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 660,
+    "w": 390,
+    "h": 96
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"cknext\"]",
+     "n": "2",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u2dk",
+   "type": "text",
+   "x": 6850,
+   "y": 2913,
+   "w": 390,
+   "style": "body",
+   "text": "1 Expand Checked to change an answer \u00b7 2 Next: Monsoon \u00b7 off while parts are pending",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Expand Checked to change an answer"
+    ],
+    [
+     "2",
+     "tap",
+     "Next: Monsoon \u00b7 off while parts are pending"
+    ]
+   ],
+   "lead": "Every part in the list is answered."
+  },
+  {
+   "id": "u2fn",
+   "type": "text",
+   "x": 7390,
+   "y": 2548,
+   "w": 390,
+   "style": "label",
+   "color": "#003CE6",
+   "text": "05"
+  },
+  {
+   "id": "u2fh",
+   "type": "text",
+   "x": 7390,
+   "y": 2572,
+   "w": 390,
+   "style": "h3",
+   "text": "Last list \u00b7 Finish checklist"
+  },
+  {
+   "id": "u2f",
+   "type": "screen",
+   "x": 7390,
+   "y": 2658,
+   "w": 390,
+   "h": 195,
+   "name": "05 Monsoon done",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "mcMonsoonDone"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 70,
+    "w": 390,
+    "h": 195
+   },
+   "marks": []
+  },
+  {
+   "id": "u2g2",
+   "type": "screen",
+   "x": 7390,
+   "y": 2877,
+   "w": 390,
+   "h": 96,
+   "name": "05 Finish checklist",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "mcMonsoonDone"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 660,
+    "w": 390,
+    "h": 96
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"ckfinish\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u2fk",
+   "type": "text",
+   "x": 7390,
+   "y": 2993,
+   "w": 390,
+   "style": "body",
+   "text": "1 Finish checklist \u00b7 off while any list is pending",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Finish checklist \u00b7 off while any list is pending"
+    ]
+   ],
+   "lead": "Monsoon is answered the same way."
+  },
+  {
+   "id": "u2hn",
+   "type": "text",
+   "x": 7930,
+   "y": 2658,
+   "w": 390,
+   "style": "label",
+   "color": "#003CE6",
+   "text": "06"
+  },
+  {
+   "id": "u2hh",
+   "type": "text",
+   "x": 7930,
+   "y": 2682,
+   "w": 390,
+   "style": "h3",
+   "text": "Back to RnM home"
+  },
+  {
+   "id": "u2h",
+   "type": "screen",
+   "x": 7930,
+   "y": 2768,
+   "w": 390,
+   "h": 180,
+   "name": "06 Back to RnM home",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "mcFinished"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 570,
+    "w": 390,
+    "h": 180
+   },
+   "marks": []
+  },
+  {
+   "id": "u2hk",
+   "type": "text",
+   "x": 7930,
+   "y": 2968,
+   "w": 390,
+   "style": "body",
+   "text": "Checklist shows done; its faults feed Penalty and the fault lists."
+  },
+  {
+   "id": "u2w0",
+   "type": "arrow",
+   "from": "u2a",
+   "to": "u2b",
+   "label": "Tap Checklist",
+   "act": "tap"
+  },
+  {
+   "id": "u2w1",
+   "type": "arrow",
+   "from": "u2b",
+   "to": "u2c",
+   "label": "Mark fault \u00b7 swipe left",
+   "act": [
+    "tap",
+    "swipe-l"
+   ]
+  },
+  {
+   "id": "u2w2",
+   "type": "arrow",
+   "from": "u2c",
+   "to": "u2b",
+   "label": "Mark faulty \u00b7 next part",
+   "act": "tap",
+   "fs": "t",
+   "ts": "t",
+   "dash": true
+  },
+  {
+   "id": "u2w3",
+   "type": "arrow",
+   "from": "u2b",
+   "to": "u2d",
+   "label": "Answer every part",
+   "act": [
+    "tap",
+    "swipe-r"
+   ]
+  },
+  {
+   "id": "u2w4",
+   "type": "arrow",
+   "from": "u2e",
+   "to": "u2f",
+   "label": "Next: Monsoon",
+   "act": "tap"
+  },
+  {
+   "id": "u2w5",
+   "type": "arrow",
+   "from": "u2g2",
+   "to": "u2h",
+   "label": "Finish checklist",
+   "act": "tap"
+  },
+  {
+   "id": "u45",
+   "type": "node",
+   "shape": "group",
+   "x": 3340,
+   "y": 12228,
+   "w": 2150,
+   "h": 923,
+   "text": "4.5 \u00b7 Return parts \u00b7 UI"
+  },
+  {
+   "id": "u44",
+   "type": "node",
+   "shape": "group",
+   "x": 2660,
+   "y": 10750,
+   "w": 1610,
+   "h": 1318,
+   "text": "4.4 \u00b7 Fit the spare \u00b7 UI"
+  },
+  {
+   "id": "u43",
+   "type": "node",
+   "shape": "group",
+   "x": 3800,
+   "y": 9030,
+   "w": 2690,
+   "h": 1372,
+   "text": "4.3 \u00b7 Request a spare \u00b7 UI"
+  },
+  {
+   "id": "u42",
+   "type": "node",
+   "shape": "group",
+   "x": 3380,
+   "y": 7064,
+   "w": 2150,
+   "h": 1806,
+   "text": "4.2 \u00b7 Remove the part \u00b7 UI"
+  },
+  {
+   "id": "u41",
+   "type": "node",
+   "shape": "group",
+   "x": 2200,
+   "y": 6020,
+   "w": 1610,
+   "h": 884,
+   "text": "4.1 \u00b7 Fix it on the bike \u00b7 UI"
+  },
+  {
+   "id": "u40",
+   "type": "node",
+   "shape": "group",
+   "x": 3780,
+   "y": 4560,
+   "w": 1070,
+   "h": 1300,
+   "text": "4 \u00b7 Resolve faults \u00b7 UI\nThe list as the Mechanic sees it. Pink rings are the CTAs, numbered; arrows carry the gesture."
+  },
+  {
+   "id": "g128",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 4560,
+   "w": 3560,
+   "text": "4 \u00b7 Resolve faults\nEvery fault marked on the bike (checklist, electrical, Mark faults). Fix it in place, or remove the part, get a spare and fit it. Old parts and unused spares go back to inventory. Each blue button opens that part of the flow.",
+   "h": 980
+  },
+  {
+   "id": "r40",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 4940,
+   "w": 220,
+   "text": "Open Resolve faults\nfrom RnM home"
+  },
+  {
+   "id": "r41",
+   "type": "node",
+   "shape": "step",
+   "x": 510,
+   "y": 4940,
+   "w": 240,
+   "text": "Resolve faults list\nRow colour = state: red fault \u00b7 blue fixed / false \u00b7 \u201c?\u201d empty slot \u00b7 amber good part"
+  },
+  {
+   "id": "r42",
+   "type": "node",
+   "shape": "decision",
+   "x": 970,
+   "y": 4912,
+   "w": 220,
+   "text": "What does the fault need?",
+   "h": 130
+  },
+  {
+   "id": "o41",
+   "type": "node",
+   "shape": "step",
+   "x": 1430,
+   "y": 4670,
+   "w": 240,
+   "text": "4.1 Fix it on the bike\nFixed \u00b7 False issue",
+   "go": "g41",
+   "goLabel": "Open 4.1"
+  },
+  {
+   "id": "o42",
+   "type": "node",
+   "shape": "step",
+   "x": 1430,
+   "y": 4940,
+   "w": 240,
+   "text": "4.2 Remove the part\nTap or swipe right \u00b7 the tag scan depends on the part",
+   "go": "g42",
+   "goLabel": "Open 4.2"
+  },
+  {
+   "id": "o43",
+   "type": "node",
+   "shape": "step",
+   "x": 1890,
+   "y": 4940,
+   "w": 240,
+   "text": "4.3 Request a spare\nFive ways in \u00b7 out of stock",
+   "go": "g43",
+   "goLabel": "Open 4.3"
+  },
+  {
+   "id": "o44",
+   "type": "node",
+   "shape": "step",
+   "x": 2350,
+   "y": 4940,
+   "w": 240,
+   "text": "4.4 Fit the spare\nFrom the list or the Sparecard",
+   "go": "g44",
+   "goLabel": "Open 4.4"
+  },
+  {
+   "id": "o45",
+   "type": "node",
+   "shape": "step",
+   "x": 1890,
+   "y": 5230,
+   "w": 240,
+   "text": "4.5 Return parts\nOld parts and unused spares go back to the IA",
+   "go": "g45",
+   "goLabel": "Open 4.5"
+  },
+  {
+   "id": "r43",
+   "type": "node",
+   "shape": "decision",
+   "x": 2810,
+   "y": 4912,
+   "w": 220,
+   "text": "Every fault resolved?",
+   "h": 130
+  },
+  {
+   "id": "r44",
+   "type": "node",
+   "shape": "end",
+   "x": 3250,
+   "y": 4940,
+   "w": 240,
+   "text": "Finish\nShown once every row is blue or amber"
+  },
+  {
+   "id": "ao40",
+   "type": "arrow",
+   "from": "r40",
+   "to": "r41",
+   "label": ""
+  },
+  {
+   "id": "ao41",
+   "type": "arrow",
+   "from": "r41",
+   "to": "r42",
+   "label": ""
+  },
+  {
+   "id": "ao42",
+   "type": "arrow",
+   "from": "r42",
+   "to": "o41",
+   "label": "Fixable in place"
+  },
+  {
+   "id": "ao43",
+   "type": "arrow",
+   "from": "r42",
+   "to": "o42",
+   "label": "Needs a new part"
+  },
+  {
+   "id": "ao44",
+   "type": "arrow",
+   "from": "o42",
+   "to": "o43",
+   "label": "No spare yet"
+  },
+  {
+   "id": "ao45",
+   "type": "arrow",
+   "from": "o43",
+   "to": "o44",
+   "label": "Spare received"
+  },
+  {
+   "id": "ao46",
+   "type": "arrow",
+   "from": "o44",
+   "to": "r43",
+   "label": ""
+  },
+  {
+   "id": "ao47",
+   "type": "arrow",
+   "from": "o41",
+   "to": "r43",
+   "label": "Row turns blue",
+   "fs": "r",
+   "ts": "t"
+  },
+  {
+   "id": "ao48",
+   "type": "arrow",
+   "from": "o42",
+   "to": "o45",
+   "label": "Old part",
+   "fs": "b",
+   "ts": "l",
+   "dash": true
+  },
+  {
+   "id": "ao49",
+   "type": "arrow",
+   "from": "o44",
+   "to": "o45",
+   "label": "Spare not needed",
+   "fs": "b",
+   "ts": "r",
+   "dash": true
+  },
+  {
+   "id": "ao50",
+   "type": "arrow",
+   "from": "r43",
+   "to": "r41",
+   "label": "No",
+   "fs": "b",
+   "ts": "b"
+  },
+  {
+   "id": "ao51",
+   "type": "arrow",
+   "from": "r43",
+   "to": "r44",
+   "label": "Yes"
+  },
+  {
+   "id": "t161",
+   "type": "text",
+   "x": 60,
+   "y": 5420,
+   "w": 640,
+   "style": "note",
+   "text": "V3 has no \u201cReplaced\u201d or \u201cUnresolved\u201d action: a part counts as replaced when a received spare is fitted."
+  },
+  {
+   "id": "t162",
+   "type": "text",
+   "x": 740,
+   "y": 5420,
+   "w": 720,
+   "style": "note",
+   "text": "\u22ee menu: Learn \u00b7 Auto request removed parts (off by default) \u00b7 Pause \u00b7 End task. \u201c+ Add faults\u201d shows only if its setting is on."
+  },
+  {
+   "id": "u40n0",
+   "type": "text",
+   "x": 3850,
+   "y": 4700,
+   "w": 390,
+   "style": "label",
+   "text": "01",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u40h0",
+   "type": "text",
+   "x": 3850,
+   "y": 4724,
+   "w": 390,
+   "style": "h3",
+   "text": "Faults to resolve"
+  },
+  {
+   "id": "u40a",
+   "type": "screen",
+   "x": 3850,
+   "y": 4810,
+   "w": 390,
+   "h": 760,
+   "name": "01 Faults to resolve",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfOpen"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 760
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+     "n": "1",
+     "act": "tap",
+     "pad": 0
+    },
+    {
+     "sel": "[data-pa=\"fmrow\"][data-i=\"1\"]",
+     "n": "2",
+     "act": "swipe-r",
+     "pad": 0
+    },
+    {
+     "sel": "[data-pa=\"fmadd\"]",
+     "n": "3",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u40k0",
+   "type": "text",
+   "x": 3850,
+   "y": 5590,
+   "w": 390,
+   "style": "body",
+   "text": "1 Tap a row: Resolve sheet (4.1, 4.2) \u00b7 2 Swipe right: remove the part (4.2) \u00b7 3 Add faults \u00b7 when its setting is on",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Tap a row: Resolve sheet (4.1, 4.2)"
+    ],
+    [
+     "2",
+     "swipe-r",
+     "Swipe right: remove the part (4.2)"
+    ],
+    [
+     "3",
+     "tap",
+     "Add faults \u00b7 when its setting is on"
+    ]
+   ],
+   "lead": "Red rows are open faults, grouped by who marked them."
+  },
+  {
+   "id": "u40n1",
+   "type": "text",
+   "x": 4390,
+   "y": 4700,
+   "w": 390,
+   "style": "label",
+   "text": "02",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u40h1",
+   "type": "text",
+   "x": 4390,
+   "y": 4724,
+   "w": 390,
+   "style": "h3",
+   "text": "Every row resolved"
+  },
+  {
+   "id": "u40b",
+   "type": "screen",
+   "x": 4390,
+   "y": 4810,
+   "w": 390,
+   "h": 760,
+   "name": "02 Every row resolved",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfAll"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 760
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"fmfinish\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u40k1",
+   "type": "text",
+   "x": 4390,
+   "y": 5590,
+   "w": 390,
+   "style": "body",
+   "text": "1 Finish \u00b7 shows once nothing is red",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Finish \u00b7 shows once nothing is red"
+    ]
+   ],
+   "lead": "Amber: spare fitted (4.4). Blue: fixed or false issue (4.1)."
+  },
+  {
+   "id": "u40w0",
+   "type": "arrow",
+   "from": "u40a",
+   "to": "u40b",
+   "label": "Resolve every row"
+  },
+  {
+   "id": "g41",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 6020,
+   "w": 1980,
+   "text": "4.1 \u00b7 Fix it on the bike\nThe fault is sorted without a new part: fixed in place, or not a fault after all.",
+   "h": 760
+  },
+  {
+   "id": "g41bk",
+   "type": "text",
+   "x": 1650,
+   "y": 6048,
+   "w": 290,
+   "style": "body",
+   "text": "\u2191 Resolve faults overview",
+   "go": "g128"
+  },
+  {
+   "id": "n411",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 6400,
+   "w": 220,
+   "text": "Fault row (red)\nin Resolve faults"
+  },
+  {
+   "id": "n412",
+   "type": "node",
+   "shape": "sheet",
+   "x": 510,
+   "y": 6400,
+   "w": 240,
+   "text": "Resolve sheet\nRemove part \u00b7 Fixed \u00b7 False issue \u00b7 Edit fault \u00b7 \u24d8 part info"
+  },
+  {
+   "id": "n413",
+   "type": "node",
+   "shape": "system",
+   "x": 970,
+   "y": 6400,
+   "w": 240,
+   "text": "Row turns blue\n\u201cFixed: \u2026\u201d or \u201cFalse issues: \u2026\u201d \u00b7 counts as resolved"
+  },
+  {
+   "id": "n414",
+   "type": "node",
+   "shape": "sheet",
+   "x": 970,
+   "y": 6630,
+   "w": 240,
+   "text": "Edit fault\nChange the reasons, or Delete fault"
+  },
+  {
+   "id": "n415",
+   "type": "node",
+   "shape": "step",
+   "x": 970,
+   "y": 6170,
+   "w": 240,
+   "text": "Remove the part instead\nsee 4.2",
+   "go": "g42",
+   "goLabel": "Open 4.2"
+  },
+  {
+   "id": "n416",
+   "type": "node",
+   "shape": "end",
+   "x": 1430,
+   "y": 6400,
+   "w": 220,
+   "text": "Resolved"
+  },
+  {
+   "id": "a411",
+   "type": "arrow",
+   "from": "n411",
+   "to": "n412",
+   "label": "Tap the row"
+  },
+  {
+   "id": "a412",
+   "type": "arrow",
+   "from": "n412",
+   "to": "n413",
+   "label": "Fixed \u00b7 False issue"
+  },
+  {
+   "id": "a413",
+   "type": "arrow",
+   "from": "n412",
+   "to": "n414",
+   "label": "Edit fault"
+  },
+  {
+   "id": "a414",
+   "type": "arrow",
+   "from": "n412",
+   "to": "n415",
+   "label": "Remove part"
+  },
+  {
+   "id": "a415",
+   "type": "arrow",
+   "from": "n413",
+   "to": "n416",
+   "label": ""
+  },
+  {
+   "id": "t411",
+   "type": "text",
+   "x": 60,
+   "y": 6670,
+   "w": 860,
+   "style": "note",
+   "text": "Fixed is off for a Missing fault: a missing part has to be fitted (4.3, 4.4)."
+  },
+  {
+   "id": "u41n0",
+   "type": "text",
+   "x": 2270,
+   "y": 6160,
+   "w": 390,
+   "style": "label",
+   "text": "01",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u41h0",
+   "type": "text",
+   "x": 2270,
+   "y": 6184,
+   "w": 390,
+   "style": "h3",
+   "text": "Fault row"
+  },
+  {
+   "id": "u41a",
+   "type": "screen",
+   "x": 2270,
+   "y": 6270,
+   "w": 390,
+   "h": 250,
+   "name": "01 Fault row",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfOpen"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 100,
+    "w": 390,
+    "h": 250
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+     "n": "1",
+     "act": "tap",
+     "pad": 0
+    }
+   ]
+  },
+  {
+   "id": "u41k0",
+   "type": "text",
+   "x": 2270,
+   "y": 6540,
+   "w": 390,
+   "style": "body",
+   "text": "1 Tap a fault row",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Tap a fault row"
+    ]
+   ]
+  },
+  {
+   "id": "u41n1",
+   "type": "text",
+   "x": 2810,
+   "y": 6160,
+   "w": 390,
+   "style": "label",
+   "text": "02",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u41h1",
+   "type": "text",
+   "x": 2810,
+   "y": 6184,
+   "w": 390,
+   "style": "h3",
+   "text": "Resolve sheet"
+  },
+  {
+   "id": "u41b",
+   "type": "screen",
+   "x": 2810,
+   "y": 6270,
+   "w": 390,
+   "h": 336,
+   "name": "02 Resolve sheet",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfSheet"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 508,
+    "w": 390,
+    "h": 336
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rsfix\"]",
+     "n": "1",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"rsfalse\"]",
+     "n": "2",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"rsedit\"]",
+     "n": "3",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"rsrm\"]",
+     "n": "4",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"afi\"]",
+     "n": "5",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u41k1",
+   "type": "text",
+   "x": 2810,
+   "y": 6626,
+   "w": 390,
+   "style": "body",
+   "text": "1 Fixed \u00b7 2 False issue \u00b7 3 Edit fault \u00b7 4 Remove part \u00b7 4.2 \u00b7 5 Part info",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Fixed"
+    ],
+    [
+     "2",
+     "tap",
+     "False issue"
+    ],
+    [
+     "3",
+     "tap",
+     "Edit fault"
+    ],
+    [
+     "4",
+     "tap",
+     "Remove part \u00b7 4.2"
+    ],
+    [
+     "5",
+     "tap",
+     "Part info"
+    ]
+   ]
+  },
+  {
+   "id": "u41n2",
+   "type": "text",
+   "x": 3350,
+   "y": 6160,
+   "w": 390,
+   "style": "label",
+   "text": "03",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u41h2",
+   "type": "text",
+   "x": 3350,
+   "y": 6184,
+   "w": 390,
+   "style": "h3",
+   "text": "Row turns blue"
+  },
+  {
+   "id": "u41c",
+   "type": "screen",
+   "x": 3350,
+   "y": 6270,
+   "w": 390,
+   "h": 128,
+   "name": "03 Row turns blue",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfFixed"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 220,
+    "w": 390,
+    "h": 128
+   },
+   "marks": []
+  },
+  {
+   "id": "u41k2",
+   "type": "text",
+   "x": 3350,
+   "y": 6418,
+   "w": 390,
+   "style": "body",
+   "text": "\u201cFixed: \u2026\u201d with a blue tick. The row now counts as resolved.",
+   "keys": [],
+   "lead": "\u201cFixed: \u2026\u201d with a blue tick. The row now counts as resolved."
+  },
+  {
+   "id": "u41w0",
+   "type": "arrow",
+   "from": "u41a",
+   "to": "u41b",
+   "label": "Tap a fault row",
+   "act": "tap"
+  },
+  {
+   "id": "u41w1",
+   "type": "arrow",
+   "from": "u41b",
+   "to": "u41c",
+   "label": "Fixed \u00b7 False issue",
+   "act": "tap"
+  },
+  {
+   "id": "g42",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 7064,
+   "w": 3160,
+   "text": "4.2 \u00b7 Remove the part\nTwo ways in: the Resolve sheet, or a swipe. The scan that follows depends on the part.",
+   "h": 1120
+  },
+  {
+   "id": "g42bk",
+   "type": "text",
+   "x": 2830,
+   "y": 7092,
+   "w": 290,
+   "style": "body",
+   "text": "\u2191 Resolve faults overview",
+   "go": "g128"
+  },
+  {
+   "id": "n421",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 7534,
+   "w": 220,
+   "text": "Fault row (red)"
+  },
+  {
+   "id": "n422",
+   "type": "node",
+   "shape": "sheet",
+   "x": 510,
+   "y": 7334,
+   "w": 240,
+   "text": "Resolve sheet\nTap Remove part"
+  },
+  {
+   "id": "n423",
+   "type": "node",
+   "shape": "decision",
+   "x": 970,
+   "y": 7506,
+   "w": 220,
+   "text": "Which part?",
+   "h": 130
+  },
+  {
+   "id": "n424",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1430,
+   "y": 7234,
+   "w": 240,
+   "text": "Scan tag\nMost parts: add a new tag and scan it \u00b7 mandatory"
+  },
+  {
+   "id": "n425",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1430,
+   "y": 7474,
+   "w": 240,
+   "text": "Serialised part\n1 Scan serial code (or type it) \u00b7 2 Scan tag\nHub motor \u00b7 Controller (MCU) \u00b7 IoT unit"
+  },
+  {
+   "id": "n426",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1430,
+   "y": 7734,
+   "w": 240,
+   "text": "Tag optional\nBrake levers, multi-qty parts\n\u201cScan tag (optional)\u201d \u00b7 Continue untagged"
+  },
+  {
+   "id": "n427",
+   "type": "node",
+   "shape": "system",
+   "x": 1430,
+   "y": 7964,
+   "w": 240,
+   "text": "Tags off (setting)\nRemoved at once, no scan"
+  },
+  {
+   "id": "n428",
+   "type": "node",
+   "shape": "system",
+   "x": 1890,
+   "y": 7534,
+   "w": 240,
+   "text": "Moved to the Sparecard\nReturn starts at once \u00b7 spare requested if the tick is on"
+  },
+  {
+   "id": "n429",
+   "type": "node",
+   "shape": "step",
+   "x": 2350,
+   "y": 7534,
+   "w": 240,
+   "text": "Empty slot row \u201c?\u201d\nRemoved \u00b7 Spare requested / received"
+  },
+  {
+   "id": "n42a",
+   "type": "node",
+   "shape": "step",
+   "x": 2810,
+   "y": 7334,
+   "w": 220,
+   "text": "4.3 Request a spare",
+   "go": "g43",
+   "goLabel": "Open 4.3"
+  },
+  {
+   "id": "n42b",
+   "type": "node",
+   "shape": "step",
+   "x": 2810,
+   "y": 7594,
+   "w": 220,
+   "text": "4.4 Fit the spare",
+   "go": "g44",
+   "goLabel": "Open 4.4"
+  },
+  {
+   "id": "n42c",
+   "type": "node",
+   "shape": "step",
+   "x": 2350,
+   "y": 7834,
+   "w": 220,
+   "text": "4.5 Return parts\nthe old part",
+   "go": "g45",
+   "goLabel": "Open 4.5"
+  },
+  {
+   "id": "a421",
+   "type": "arrow",
+   "from": "n421",
+   "to": "n422",
+   "label": "Tap the row"
+  },
+  {
+   "id": "a422",
+   "type": "arrow",
+   "from": "n421",
+   "to": "n423",
+   "label": "Swipe right"
+  },
+  {
+   "id": "a423",
+   "type": "arrow",
+   "from": "n422",
+   "to": "n423",
+   "label": "Remove part"
+  },
+  {
+   "id": "a424",
+   "type": "arrow",
+   "from": "n423",
+   "to": "n424",
+   "label": "Most parts",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a425",
+   "type": "arrow",
+   "from": "n423",
+   "to": "n425",
+   "label": "Serialised",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a426",
+   "type": "arrow",
+   "from": "n423",
+   "to": "n426",
+   "label": "Tag optional",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a427",
+   "type": "arrow",
+   "from": "n423",
+   "to": "n427",
+   "label": "Tags off",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a428",
+   "type": "arrow",
+   "from": "n424",
+   "to": "n428",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a429",
+   "type": "arrow",
+   "from": "n425",
+   "to": "n428",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a42x2",
+   "type": "arrow",
+   "from": "n426",
+   "to": "n428",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a42x3",
+   "type": "arrow",
+   "from": "n427",
+   "to": "n428",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a42y",
+   "type": "arrow",
+   "from": "n428",
+   "to": "n429",
+   "label": ""
+  },
+  {
+   "id": "a42z",
+   "type": "arrow",
+   "from": "n429",
+   "to": "n42a",
+   "label": "No spare yet"
+  },
+  {
+   "id": "a42q",
+   "type": "arrow",
+   "from": "n429",
+   "to": "n42b",
+   "label": "Spare received"
+  },
+  {
+   "id": "a42r",
+   "type": "arrow",
+   "from": "n428",
+   "to": "n42c",
+   "label": "Old part",
+   "dash": true
+  },
+  {
+   "id": "t421",
+   "type": "text",
+   "x": 60,
+   "y": 8074,
+   "w": 1300,
+   "style": "note",
+   "text": "Every scan sheet carries the Request spare tick (4.3) and Cancel, which steps back: tag \u2192 serial \u2192 Resolve sheet."
+  },
+  {
+   "id": "u42n0",
+   "type": "text",
+   "x": 3450,
+   "y": 7204,
+   "w": 390,
+   "style": "label",
+   "text": "01",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u42h0",
+   "type": "text",
+   "x": 3450,
+   "y": 7228,
+   "w": 390,
+   "style": "h3",
+   "text": "Fault rows"
+  },
+  {
+   "id": "u42a",
+   "type": "screen",
+   "x": 3450,
+   "y": 7314,
+   "w": 390,
+   "h": 250,
+   "name": "01 Fault rows",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfOpen"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 100,
+    "w": 390,
+    "h": 250
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+     "n": "1",
+     "act": "tap",
+     "pad": 0
+    },
+    {
+     "sel": "[data-pa=\"fmrow\"][data-i=\"1\"]",
+     "n": "2",
+     "act": "swipe-r",
+     "pad": 0
+    }
+   ]
+  },
+  {
+   "id": "u42k0",
+   "type": "text",
+   "x": 3450,
+   "y": 7584,
+   "w": 390,
+   "style": "body",
+   "text": "1 Tap a row: Resolve sheet \u00b7 2 Or swipe it right: straight to the scan",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Tap a row: Resolve sheet"
+    ],
+    [
+     "2",
+     "swipe-r",
+     "Or swipe it right: straight to the scan"
+    ]
+   ]
+  },
+  {
+   "id": "u42n1",
+   "type": "text",
+   "x": 3990,
+   "y": 7204,
+   "w": 390,
+   "style": "label",
+   "text": "02",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u42h1",
+   "type": "text",
+   "x": 3990,
+   "y": 7228,
+   "w": 390,
+   "style": "h3",
+   "text": "Two ways in"
+  },
+  {
+   "id": "u42bl",
+   "type": "text",
+   "x": 3990,
+   "y": 7314,
+   "w": 390,
+   "style": "label",
+   "text": "Resolve sheet"
+  },
+  {
+   "id": "u42b",
+   "type": "screen",
+   "x": 3990,
+   "y": 7344,
+   "w": 390,
+   "h": 336,
+   "name": "02 Resolve sheet",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfSheet"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 508,
+    "w": 390,
+    "h": 336
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rsrm\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u42cl",
+   "type": "text",
+   "x": 3990,
+   "y": 7708,
+   "w": 390,
+   "style": "label",
+   "text": "Mid swipe: the row slides off to the right"
+  },
+  {
+   "id": "u42c",
+   "type": "screen",
+   "x": 3990,
+   "y": 7738,
+   "w": 390,
+   "h": 140,
+   "name": "02 Mid swipe: the row slides off to the right",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfSwipe"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 100,
+    "w": 390,
+    "h": 140
+   },
+   "marks": []
+  },
+  {
+   "id": "u42k1",
+   "type": "text",
+   "x": 3990,
+   "y": 7898,
+   "w": 390,
+   "style": "body",
+   "text": "1 Remove part",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Remove part"
+    ]
+   ]
+  },
+  {
+   "id": "u42n2",
+   "type": "text",
+   "x": 4530,
+   "y": 7204,
+   "w": 390,
+   "style": "label",
+   "text": "03",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u42h2",
+   "type": "text",
+   "x": 4530,
+   "y": 7228,
+   "w": 390,
+   "style": "h3",
+   "text": "Scan, by part"
+  },
+  {
+   "id": "u42dl",
+   "type": "text",
+   "x": 4530,
+   "y": 7314,
+   "w": 390,
+   "style": "label",
+   "text": "Most parts \u00b7 tag mandatory"
+  },
+  {
+   "id": "u42d",
+   "type": "screen",
+   "x": 4530,
+   "y": 7344,
+   "w": 390,
+   "h": 421,
+   "name": "03 Most parts \u00b7 tag mandatory",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfTag"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 423,
+    "w": 390,
+    "h": 421
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rsreq\"]",
+     "n": "1",
+     "act": "tap",
+     "pad": 0
+    },
+    {
+     "sel": "[data-pa=\"rtscan\"]",
+     "n": "2",
+     "act": "scan"
+    },
+    {
+     "sel": "[data-pa=\"rtx\"]",
+     "n": "3",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u42el",
+   "type": "text",
+   "x": 4530,
+   "y": 7793,
+   "w": 390,
+   "style": "label",
+   "text": "Serialised \u00b7 serial code first, then the tag"
+  },
+  {
+   "id": "u42e",
+   "type": "screen",
+   "x": 4530,
+   "y": 7823,
+   "w": 390,
+   "h": 448,
+   "name": "03 Serialised \u00b7 serial code first, then the tag",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfSerial"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 396,
+    "w": 390,
+    "h": 448
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rtsn\"]",
+     "n": "4",
+     "act": "scan"
+    }
+   ]
+  },
+  {
+   "id": "u42fl",
+   "type": "text",
+   "x": 4530,
+   "y": 8299,
+   "w": 390,
+   "style": "label",
+   "text": "Brake levers \u00b7 tag optional"
+  },
+  {
+   "id": "u42f",
+   "type": "screen",
+   "x": 4530,
+   "y": 8329,
+   "w": 390,
+   "h": 209,
+   "name": "03 Brake levers \u00b7 tag optional",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfOpt"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 635,
+    "w": 390,
+    "h": 209
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rtopt\"]",
+     "n": "5",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"rtskip\"]",
+     "n": "6",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u42k2",
+   "type": "text",
+   "x": 4530,
+   "y": 8558,
+   "w": 390,
+   "style": "body",
+   "text": "1 Request spare tick \u00b7 4.3 \u00b7 2 Scan a new tag on the part \u00b7 3 Cancel \u00b7 steps back \u00b7 4 Scan or type the serial code \u00b7 5 Open to scan a tag \u00b7 6 Continue untagged",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Request spare tick \u00b7 4.3"
+    ],
+    [
+     "2",
+     "scan",
+     "Scan a new tag on the part"
+    ],
+    [
+     "3",
+     "tap",
+     "Cancel \u00b7 steps back"
+    ],
+    [
+     "4",
+     "scan",
+     "Scan or type the serial code"
+    ],
+    [
+     "5",
+     "tap",
+     "Open to scan a tag"
+    ],
+    [
+     "6",
+     "tap",
+     "Continue untagged"
+    ]
+   ]
+  },
+  {
+   "id": "u42n3",
+   "type": "text",
+   "x": 5070,
+   "y": 7204,
+   "w": 390,
+   "style": "label",
+   "text": "04",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u42h3",
+   "type": "text",
+   "x": 5070,
+   "y": 7228,
+   "w": 390,
+   "style": "h3",
+   "text": "Empty slot row"
+  },
+  {
+   "id": "u42g",
+   "type": "screen",
+   "x": 5070,
+   "y": 7314,
+   "w": 390,
+   "h": 128,
+   "name": "04 Empty slot row",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfReqd"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 108,
+    "w": 390,
+    "h": 128
+   },
+   "marks": []
+  },
+  {
+   "id": "u42k3",
+   "type": "text",
+   "x": 5070,
+   "y": 7462,
+   "w": 390,
+   "style": "body",
+   "text": "The part moved to the Sparecard and its return started. The slot shows the spare: requested, received or out of stock.",
+   "keys": [],
+   "lead": "The part moved to the Sparecard and its return started. The slot shows the spare: requested, received or out of stock."
+  },
+  {
+   "id": "u42w0",
+   "type": "arrow",
+   "from": "u42a",
+   "to": "u42b",
+   "label": "Tap a fault row",
+   "act": "tap"
+  },
+  {
+   "id": "u42w1",
+   "type": "arrow",
+   "from": "u42a",
+   "to": "u42c",
+   "label": "Swipe right",
+   "act": "swipe-r"
+  },
+  {
+   "id": "u42w2",
+   "type": "arrow",
+   "from": "u42b",
+   "to": "u42d",
+   "label": "Remove part",
+   "act": "tap"
+  },
+  {
+   "id": "u42w3",
+   "type": "arrow",
+   "from": "u42c",
+   "to": "u42d",
+   "label": "Straight to the scan",
+   "dash": true,
+   "act": "swipe-r"
+  },
+  {
+   "id": "u42w4",
+   "type": "arrow",
+   "from": "u42d",
+   "to": "u42g",
+   "label": "Scanned",
+   "act": "scan"
+  },
+  {
+   "id": "g43",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 9030,
+   "w": 3580,
+   "text": "4.3 \u00b7 Request a spare\nFive ways to ask. Every request lands with the inventory associate (IA), who issues the part to the Sparecard.",
+   "h": 1560
+  },
+  {
+   "id": "g43bk",
+   "type": "text",
+   "x": 3250,
+   "y": 9058,
+   "w": 290,
+   "style": "body",
+   "text": "\u2191 Resolve faults overview",
+   "go": "g128"
+  },
+  {
+   "id": "n431",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 9750,
+   "w": 220,
+   "text": "Needs a spare part"
+  },
+  {
+   "id": "n432",
+   "type": "node",
+   "shape": "decision",
+   "x": 510,
+   "y": 9722,
+   "w": 220,
+   "text": "Where is it asked for?",
+   "h": 130
+  },
+  {
+   "id": "n433",
+   "type": "node",
+   "shape": "sheet",
+   "x": 970,
+   "y": 9190,
+   "w": 240,
+   "text": "While removing (4.2)\n\u201cRequest spare\u201d tick on the scan sheet\nOn when in stock \u00b7 default from \u22ee Auto request removed parts"
+  },
+  {
+   "id": "n434",
+   "type": "node",
+   "shape": "step",
+   "x": 970,
+   "y": 9420,
+   "w": 240,
+   "text": "Empty slot row, no spare\nSwipe left \u2192 Request spare button"
+  },
+  {
+   "id": "n435",
+   "type": "node",
+   "shape": "sheet",
+   "x": 970,
+   "y": 9650,
+   "w": 240,
+   "text": "Gap sheet\nTap the empty slot \u2192 Request spare"
+  },
+  {
+   "id": "n437",
+   "type": "node",
+   "shape": "system",
+   "x": 970,
+   "y": 9880,
+   "w": 240,
+   "text": "Electrical mark-fault sheet (flow 3)\n\u201cRequest spare\u201d on by default"
+  },
+  {
+   "id": "n436",
+   "type": "node",
+   "shape": "step",
+   "x": 970,
+   "y": 10110,
+   "w": 240,
+   "text": "Spares tab \u203a Request spare\nRecommended \u00b7 Consumables \u00b7 Front \u00b7 Middle \u00b7 Rear \u00b7 Electronics \u00b7 Saddle \u00b7 Search"
+  },
+  {
+   "id": "n438",
+   "type": "node",
+   "shape": "error",
+   "x": 970,
+   "y": 10370,
+   "w": 240,
+   "text": "Out of stock\nNo Request button \u00b7 the tick is off \u00b7 sheets say \u201cOut of stock\u201d"
+  },
+  {
+   "id": "n439",
+   "type": "node",
+   "shape": "decision",
+   "x": 1430,
+   "y": 10110,
+   "w": 220,
+   "text": "Fault already marked on the part?",
+   "h": 150
+  },
+  {
+   "id": "n43a",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1430,
+   "y": 10370,
+   "w": 240,
+   "text": "Mark and request\nPick the faults on the part (stepper for multi-qty)\nCancel \u00b7 Mark and request"
+  },
+  {
+   "id": "n43b",
+   "type": "node",
+   "shape": "system",
+   "x": 1890,
+   "y": 9650,
+   "w": 240,
+   "text": "Request sent\nRow: \u201cSpare requested\u201d \u00b7 gap sheet: \u201cCollect spare from IA\u201d (off)"
+  },
+  {
+   "id": "n43c",
+   "type": "node",
+   "shape": "step",
+   "x": 2350,
+   "y": 9650,
+   "w": 240,
+   "text": "IA issues the part\nIssue new \u00b7 Issue refurbished (arrives tagged)\nIssued = received, no collect scan"
+  },
+  {
+   "id": "n43d",
+   "type": "node",
+   "shape": "system",
+   "x": 2810,
+   "y": 9650,
+   "w": 240,
+   "text": "Spare received\nGood part lands in the Sparecard"
+  },
+  {
+   "id": "n43e",
+   "type": "node",
+   "shape": "step",
+   "x": 3270,
+   "y": 9650,
+   "w": 240,
+   "text": "4.4 Fit the spare",
+   "go": "g44",
+   "goLabel": "Open 4.4"
+  },
+  {
+   "id": "a431",
+   "type": "arrow",
+   "from": "n431",
+   "to": "n432",
+   "label": ""
+  },
+  {
+   "id": "a432",
+   "type": "arrow",
+   "from": "n432",
+   "to": "n433",
+   "label": "While removing",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a433",
+   "type": "arrow",
+   "from": "n432",
+   "to": "n434",
+   "label": "Empty slot \u00b7 swipe",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a434",
+   "type": "arrow",
+   "from": "n432",
+   "to": "n435",
+   "label": "Empty slot \u00b7 tap",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a435",
+   "type": "arrow",
+   "from": "n432",
+   "to": "n437",
+   "label": "While debugging",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a436",
+   "type": "arrow",
+   "from": "n432",
+   "to": "n436",
+   "label": "Spares tab",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a437",
+   "type": "arrow",
+   "from": "n432",
+   "to": "n438",
+   "label": "Out of stock",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a43s0",
+   "type": "arrow",
+   "from": "n433",
+   "to": "n43b",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a43s1",
+   "type": "arrow",
+   "from": "n434",
+   "to": "n43b",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a43s2",
+   "type": "arrow",
+   "from": "n435",
+   "to": "n43b",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a43s3",
+   "type": "arrow",
+   "from": "n437",
+   "to": "n43b",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a43t",
+   "type": "arrow",
+   "from": "n436",
+   "to": "n439",
+   "label": "Tap Request"
+  },
+  {
+   "id": "a43u",
+   "type": "arrow",
+   "from": "n439",
+   "to": "n43b",
+   "label": "Yes \u00b7 sent at once",
+   "fs": "r",
+   "ts": "b"
+  },
+  {
+   "id": "a43v",
+   "type": "arrow",
+   "from": "n439",
+   "to": "n43a",
+   "label": "No"
+  },
+  {
+   "id": "a43w",
+   "type": "arrow",
+   "from": "n43a",
+   "to": "n43b",
+   "label": "Mark and request",
+   "fs": "r",
+   "ts": "b"
+  },
+  {
+   "id": "a43x",
+   "type": "arrow",
+   "from": "n43b",
+   "to": "n43c",
+   "label": ""
+  },
+  {
+   "id": "a43y",
+   "type": "arrow",
+   "from": "n43c",
+   "to": "n43d",
+   "label": "Issue"
+  },
+  {
+   "id": "a43z",
+   "type": "arrow",
+   "from": "n43d",
+   "to": "n43e",
+   "label": ""
+  },
+  {
+   "id": "t431",
+   "type": "text",
+   "x": 60,
+   "y": 10480,
+   "w": 900,
+   "style": "note",
+   "text": "Without the IA panel (no Resolve faults or Sparecard in the flow), requests auto-issue after 4 s."
+  },
+  {
+   "id": "u43n0",
+   "type": "text",
+   "x": 3870,
+   "y": 9170,
+   "w": 390,
+   "style": "label",
+   "text": "01",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u43h0",
+   "type": "text",
+   "x": 3870,
+   "y": 9194,
+   "w": 390,
+   "style": "h3",
+   "text": "While removing"
+  },
+  {
+   "id": "u43al",
+   "type": "text",
+   "x": 3870,
+   "y": 9280,
+   "w": 390,
+   "style": "label",
+   "text": "Scan sheet"
+  },
+  {
+   "id": "u43a",
+   "type": "screen",
+   "x": 3870,
+   "y": 9310,
+   "w": 390,
+   "h": 196,
+   "name": "01 Scan sheet",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfTag"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 283,
+    "w": 390,
+    "h": 196
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rsreq\"]",
+     "n": "1",
+     "act": "tap",
+     "pad": 0
+    }
+   ]
+  },
+  {
+   "id": "u43bl",
+   "type": "text",
+   "x": 3870,
+   "y": 9534,
+   "w": 390,
+   "style": "label",
+   "text": "\u22ee menu sets the default"
+  },
+  {
+   "id": "u43b",
+   "type": "screen",
+   "x": 3870,
+   "y": 9564,
+   "w": 390,
+   "h": 354,
+   "name": "01 \u22ee menu sets the default",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfMenu"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 490,
+    "w": 390,
+    "h": 354
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rsmreq\"]",
+     "n": "2",
+     "act": "tap",
+     "pad": 0
+    }
+   ]
+  },
+  {
+   "id": "u43cl",
+   "type": "text",
+   "x": 3870,
+   "y": 9946,
+   "w": 390,
+   "style": "label",
+   "text": "Out of stock: the tick is off"
+  },
+  {
+   "id": "u43c",
+   "type": "screen",
+   "x": 3870,
+   "y": 9976,
+   "w": 390,
+   "h": 196,
+   "name": "01 Out of stock: the tick is off",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfOOS"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 283,
+    "w": 390,
+    "h": 196
+   },
+   "marks": []
+  },
+  {
+   "id": "u43k0",
+   "type": "text",
+   "x": 3870,
+   "y": 10192,
+   "w": 390,
+   "style": "body",
+   "text": "1 Request spare tick \u00b7 on when in stock \u00b7 2 Auto request removed parts",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Request spare tick \u00b7 on when in stock"
+    ],
+    [
+     "2",
+     "tap",
+     "Auto request removed parts"
+    ]
+   ]
+  },
+  {
+   "id": "u43n1",
+   "type": "text",
+   "x": 4410,
+   "y": 9170,
+   "w": 390,
+   "style": "label",
+   "text": "02",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u43h1",
+   "type": "text",
+   "x": 4410,
+   "y": 9194,
+   "w": 390,
+   "style": "h3",
+   "text": "Empty slot, no spare"
+  },
+  {
+   "id": "u43dl",
+   "type": "text",
+   "x": 4410,
+   "y": 9280,
+   "w": 390,
+   "style": "label",
+   "text": "Swipe the row left"
+  },
+  {
+   "id": "u43d",
+   "type": "screen",
+   "x": 4410,
+   "y": 9310,
+   "w": 390,
+   "h": 140,
+   "name": "02 Swipe the row left",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfNoReqSwipe"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 100,
+    "w": 390,
+    "h": 140
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rsspare\"]",
+     "n": "3",
+     "act": "swipe-l"
+    }
+   ]
+  },
+  {
+   "id": "u43el",
+   "type": "text",
+   "x": 4410,
+   "y": 9478,
+   "w": 390,
+   "style": "label",
+   "text": "Or tap it: gap sheet"
+  },
+  {
+   "id": "u43e",
+   "type": "screen",
+   "x": 4410,
+   "y": 9508,
+   "w": 390,
+   "h": 229,
+   "name": "02 Or tap it: gap sheet",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfGapReq"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 615,
+    "w": 390,
+    "h": 229
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"gapreq\"]",
+     "n": "4",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u43k1",
+   "type": "text",
+   "x": 4410,
+   "y": 9757,
+   "w": 390,
+   "style": "body",
+   "text": "3 Request spare, pulled in by the swipe \u00b7 4 Request spare",
+   "keys": [
+    [
+     "3",
+     "swipe-l",
+     "Request spare, pulled in by the swipe"
+    ],
+    [
+     "4",
+     "tap",
+     "Request spare"
+    ]
+   ]
+  },
+  {
+   "id": "u43n2",
+   "type": "text",
+   "x": 4950,
+   "y": 9170,
+   "w": 390,
+   "style": "label",
+   "text": "03",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u43h2",
+   "type": "text",
+   "x": 4950,
+   "y": 9194,
+   "w": 390,
+   "style": "h3",
+   "text": "From the Spares tab"
+  },
+  {
+   "id": "u43fl",
+   "type": "text",
+   "x": 4950,
+   "y": 9280,
+   "w": 390,
+   "style": "label",
+   "text": "Sparecard"
+  },
+  {
+   "id": "u43f",
+   "type": "screen",
+   "x": 4950,
+   "y": 9310,
+   "w": 390,
+   "h": 244,
+   "name": "03 Sparecard",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfSc"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 600,
+    "w": 390,
+    "h": 244
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"screq\"]",
+     "n": "5",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u43gl",
+   "type": "text",
+   "x": 4950,
+   "y": 9582,
+   "w": 390,
+   "style": "label",
+   "text": "Request spare page"
+  },
+  {
+   "id": "u43g",
+   "type": "screen",
+   "x": 4950,
+   "y": 9612,
+   "w": 390,
+   "h": 560,
+   "name": "03 Request spare page",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfScReq"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 560
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rqbtn\"][data-n=\"Front wheel\"]",
+     "n": "6",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"rqtab\"][data-v=\"Front\"]",
+     "n": "7",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u43k2",
+   "type": "text",
+   "x": 4950,
+   "y": 10192,
+   "w": 390,
+   "style": "body",
+   "text": "5 Request spare \u00b7 6 Request \u00b7 sent at once if the fault is marked \u00b7 7 Browse by area, or search",
+   "keys": [
+    [
+     "5",
+     "tap",
+     "Request spare"
+    ],
+    [
+     "6",
+     "tap",
+     "Request \u00b7 sent at once if the fault is marked"
+    ],
+    [
+     "7",
+     "tap",
+     "Browse by area, or search"
+    ]
+   ]
+  },
+  {
+   "id": "u43n3",
+   "type": "text",
+   "x": 5490,
+   "y": 9170,
+   "w": 390,
+   "style": "label",
+   "text": "04",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u43h3",
+   "type": "text",
+   "x": 5490,
+   "y": 9194,
+   "w": 390,
+   "style": "h3",
+   "text": "Not marked yet"
+  },
+  {
+   "id": "u43h",
+   "type": "screen",
+   "x": 5490,
+   "y": 9280,
+   "w": 390,
+   "h": 348,
+   "name": "04 Not marked yet",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfScMark"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 496,
+    "w": 390,
+    "h": 348
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"rqr\"][data-v=\"Damage\"]",
+     "n": "8",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"rqgo\"]",
+     "n": "9",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u43k3",
+   "type": "text",
+   "x": 5490,
+   "y": 9648,
+   "w": 390,
+   "style": "body",
+   "text": "8 Pick what is wrong with the part \u00b7 9 Mark and request",
+   "keys": [
+    [
+     "8",
+     "tap",
+     "Pick what is wrong with the part"
+    ],
+    [
+     "9",
+     "tap",
+     "Mark and request"
+    ]
+   ]
+  },
+  {
+   "id": "u43n4",
+   "type": "text",
+   "x": 6030,
+   "y": 9170,
+   "w": 390,
+   "style": "label",
+   "text": "05",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u43h4",
+   "type": "text",
+   "x": 6030,
+   "y": 9194,
+   "w": 390,
+   "style": "h3",
+   "text": "Request sent"
+  },
+  {
+   "id": "u43il",
+   "type": "text",
+   "x": 6030,
+   "y": 9280,
+   "w": 390,
+   "style": "label",
+   "text": "Slot row"
+  },
+  {
+   "id": "u43i",
+   "type": "screen",
+   "x": 6030,
+   "y": 9310,
+   "w": 390,
+   "h": 128,
+   "name": "05 Slot row",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfReqd"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 108,
+    "w": 390,
+    "h": 128
+   },
+   "marks": []
+  },
+  {
+   "id": "u43jl",
+   "type": "text",
+   "x": 6030,
+   "y": 9466,
+   "w": 390,
+   "style": "label",
+   "text": "Gap sheet"
+  },
+  {
+   "id": "u43j",
+   "type": "screen",
+   "x": 6030,
+   "y": 9496,
+   "w": 390,
+   "h": 229,
+   "name": "05 Gap sheet",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfReqdSheet"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 615,
+    "w": 390,
+    "h": 229
+   },
+   "marks": []
+  },
+  {
+   "id": "u43k4",
+   "type": "text",
+   "x": 6030,
+   "y": 9745,
+   "w": 390,
+   "style": "body",
+   "text": "\u201cSpare requested\u201d. Collect spare from IA stays off until the IA issues it; then the slot reads \u201cSpare received\u201d (4.4).",
+   "keys": [],
+   "lead": "\u201cSpare requested\u201d. Collect spare from IA stays off until the IA issues it; then the slot reads \u201cSpare received\u201d (4.4)."
+  },
+  {
+   "id": "u43w0",
+   "type": "arrow",
+   "from": "u43a",
+   "to": "u43i",
+   "label": "Scan the tag",
+   "fs": "t",
+   "ts": "t",
+   "dash": true,
+   "act": "scan"
+  },
+  {
+   "id": "u43w1",
+   "type": "arrow",
+   "from": "u43f",
+   "to": "u43g",
+   "label": "Request spare",
+   "fs": "b",
+   "ts": "t",
+   "act": "tap"
+  },
+  {
+   "id": "u43w2",
+   "type": "arrow",
+   "from": "u43g",
+   "to": "u43h",
+   "label": "Request (no fault yet)",
+   "act": "tap"
+  },
+  {
+   "id": "u43w3",
+   "type": "arrow",
+   "from": "u43h",
+   "to": "u43i",
+   "label": "Mark and request",
+   "act": "tap"
+  },
+  {
+   "id": "g44",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 10750,
+   "w": 2440,
+   "text": "4.4 \u00b7 Fit the spare\nA received spare goes on the bike from the Resolve faults list or from the Sparecard. The slot must be empty.",
+   "h": 960
+  },
+  {
+   "id": "g44bk",
+   "type": "text",
+   "x": 2110,
+   "y": 10778,
+   "w": 290,
+   "style": "body",
+   "text": "\u2191 Resolve faults overview",
+   "go": "g128"
+  },
+  {
+   "id": "n441",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 11190,
+   "w": 220,
+   "text": "Spare received\nGood part in the Sparecard"
+  },
+  {
+   "id": "n442",
+   "type": "node",
+   "shape": "decision",
+   "x": 510,
+   "y": 11162,
+   "w": 220,
+   "text": "Where from?",
+   "h": 130
+  },
+  {
+   "id": "n443",
+   "type": "node",
+   "shape": "step",
+   "x": 970,
+   "y": 10960,
+   "w": 240,
+   "text": "Resolve faults list\nSlot row \u201cSpare received\u201d"
+  },
+  {
+   "id": "n444",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1430,
+   "y": 10960,
+   "w": 240,
+   "text": "Gap sheet\nAdd spare"
+  },
+  {
+   "id": "n445",
+   "type": "node",
+   "shape": "step",
+   "x": 970,
+   "y": 11390,
+   "w": 240,
+   "text": "Sparecard\nRow \u201cGood part\u201d"
+  },
+  {
+   "id": "n446",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1430,
+   "y": 11390,
+   "w": 240,
+   "text": "Part sheet\nAdd spare \u00b7 Return \u00b7 Received a different part?"
+  },
+  {
+   "id": "n447",
+   "type": "node",
+   "shape": "end",
+   "x": 1890,
+   "y": 11190,
+   "w": 240,
+   "text": "Fitted \u00b7 fault resolved\nRow turns amber \u201cGood part\u201d"
+  },
+  {
+   "id": "n448",
+   "type": "node",
+   "shape": "step",
+   "x": 1890,
+   "y": 11520,
+   "w": 240,
+   "text": "4.5 Return parts",
+   "go": "g45",
+   "goLabel": "Open 4.5"
+  },
+  {
+   "id": "a441",
+   "type": "arrow",
+   "from": "n441",
+   "to": "n442",
+   "label": ""
+  },
+  {
+   "id": "a442",
+   "type": "arrow",
+   "from": "n442",
+   "to": "n443",
+   "label": "Resolve faults",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a443",
+   "type": "arrow",
+   "from": "n442",
+   "to": "n445",
+   "label": "Spares tab",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a444",
+   "type": "arrow",
+   "from": "n443",
+   "to": "n444",
+   "label": "Tap the row"
+  },
+  {
+   "id": "a445",
+   "type": "arrow",
+   "from": "n443",
+   "to": "n447",
+   "label": "Swipe left",
+   "fs": "b",
+   "ts": "l"
+  },
+  {
+   "id": "a446",
+   "type": "arrow",
+   "from": "n444",
+   "to": "n447",
+   "label": "Add spare"
+  },
+  {
+   "id": "a447",
+   "type": "arrow",
+   "from": "n445",
+   "to": "n446",
+   "label": "Tap the row"
+  },
+  {
+   "id": "a448",
+   "type": "arrow",
+   "from": "n445",
+   "to": "n447",
+   "label": "Swipe left",
+   "fs": "t",
+   "ts": "l"
+  },
+  {
+   "id": "a449",
+   "type": "arrow",
+   "from": "n446",
+   "to": "n447",
+   "label": "Add spare"
+  },
+  {
+   "id": "a44a",
+   "type": "arrow",
+   "from": "n446",
+   "to": "n448",
+   "label": "Return",
+   "dash": true
+  },
+  {
+   "id": "t441",
+   "type": "text",
+   "x": 60,
+   "y": 11600,
+   "w": 1400,
+   "style": "note",
+   "text": "A faulty part can\u2019t be installed: \u201cGive it to inventory.\u201d Received a different part? Part mismatch, not traced yet (4.5)."
+  },
+  {
+   "id": "u44n0",
+   "type": "text",
+   "x": 2730,
+   "y": 10890,
+   "w": 390,
+   "style": "label",
+   "text": "01",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u44h0",
+   "type": "text",
+   "x": 2730,
+   "y": 10914,
+   "w": 390,
+   "style": "h3",
+   "text": "From the list"
+  },
+  {
+   "id": "u44al",
+   "type": "text",
+   "x": 2730,
+   "y": 11000,
+   "w": 390,
+   "style": "label",
+   "text": "Slot row"
+  },
+  {
+   "id": "u44a",
+   "type": "screen",
+   "x": 2730,
+   "y": 11030,
+   "w": 390,
+   "h": 128,
+   "name": "01 Slot row",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfRecv"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 108,
+    "w": 390,
+    "h": 128
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"fmrow\"][data-i=\"0\"]",
+     "n": "1",
+     "act": [
+      "tap",
+      "swipe-l"
+     ],
+     "pad": 0
+    }
+   ]
+  },
+  {
+   "id": "u44bl",
+   "type": "text",
+   "x": 2730,
+   "y": 11186,
+   "w": 390,
+   "style": "label",
+   "text": "Gap sheet"
+  },
+  {
+   "id": "u44b",
+   "type": "screen",
+   "x": 2730,
+   "y": 11216,
+   "w": 390,
+   "h": 229,
+   "name": "01 Gap sheet",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfRecvSheet"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 615,
+    "w": 390,
+    "h": 229
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"gapadd\"]",
+     "n": "2",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u44k0",
+   "type": "text",
+   "x": 2730,
+   "y": 11465,
+   "w": 390,
+   "style": "body",
+   "text": "1 Tap the row, or swipe left to fit at once \u00b7 2 Add spare",
+   "keys": [
+    [
+     "1",
+     [
+      "tap",
+      "swipe-l"
+     ],
+     "Tap the row, or swipe left to fit at once"
+    ],
+    [
+     "2",
+     "tap",
+     "Add spare"
+    ]
+   ]
+  },
+  {
+   "id": "u44n1",
+   "type": "text",
+   "x": 3270,
+   "y": 10890,
+   "w": 390,
+   "style": "label",
+   "text": "02",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u44h1",
+   "type": "text",
+   "x": 3270,
+   "y": 10914,
+   "w": 390,
+   "style": "h3",
+   "text": "Fitted"
+  },
+  {
+   "id": "u44f",
+   "type": "screen",
+   "x": 3270,
+   "y": 11000,
+   "w": 390,
+   "h": 128,
+   "name": "02 Fitted",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfFitted"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 108,
+    "w": 390,
+    "h": 128
+   },
+   "marks": []
+  },
+  {
+   "id": "u44k1",
+   "type": "text",
+   "x": 3270,
+   "y": 11148,
+   "w": 390,
+   "style": "body",
+   "text": "The slot turns amber, \u201cGood part\u201d: the fault is resolved and the Sparecard row is gone.",
+   "keys": [],
+   "lead": "The slot turns amber, \u201cGood part\u201d: the fault is resolved and the Sparecard row is gone."
+  },
+  {
+   "id": "u44n2",
+   "type": "text",
+   "x": 3810,
+   "y": 10890,
+   "w": 390,
+   "style": "label",
+   "text": "03",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u44h2",
+   "type": "text",
+   "x": 3810,
+   "y": 10914,
+   "w": 390,
+   "style": "h3",
+   "text": "From the Sparecard"
+  },
+  {
+   "id": "u44cl",
+   "type": "text",
+   "x": 3810,
+   "y": 11000,
+   "w": 390,
+   "style": "label",
+   "text": "Spares tab"
+  },
+  {
+   "id": "u44c",
+   "type": "screen",
+   "x": 3810,
+   "y": 11030,
+   "w": 390,
+   "h": 200,
+   "name": "03 Spares tab",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfScGood"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 200
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"scopen\"]",
+     "n": "3",
+     "act": [
+      "tap",
+      "swipe-l"
+     ],
+     "pad": 0,
+     "text": "Good part"
+    }
+   ]
+  },
+  {
+   "id": "u44dl",
+   "type": "text",
+   "x": 3810,
+   "y": 11258,
+   "w": 390,
+   "style": "label",
+   "text": "Swiping left pulls in Add spare"
+  },
+  {
+   "id": "u44d",
+   "type": "screen",
+   "x": 3810,
+   "y": 11288,
+   "w": 390,
+   "h": 112,
+   "name": "03 Swiping left pulls in Add spare",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfScSwipe"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 80,
+    "w": 390,
+    "h": 112
+   },
+   "marks": []
+  },
+  {
+   "id": "u44el",
+   "type": "text",
+   "x": 3810,
+   "y": 11428,
+   "w": 390,
+   "style": "label",
+   "text": "Part sheet"
+  },
+  {
+   "id": "u44e",
+   "type": "screen",
+   "x": 3810,
+   "y": 11458,
+   "w": 390,
+   "h": 346,
+   "name": "03 Part sheet",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfScGoodSheet"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 498,
+    "w": 390,
+    "h": 346
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"spinst\"]",
+     "n": "4",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"spret\"]",
+     "n": "5",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"npaskt\"]",
+     "n": "6",
+     "act": "tap",
+     "pad": 0
+    }
+   ]
+  },
+  {
+   "id": "u44k2",
+   "type": "text",
+   "x": 3810,
+   "y": 11824,
+   "w": 390,
+   "style": "body",
+   "text": "3 Tap the part, or swipe left \u00b7 4 Add spare \u00b7 5 Return \u00b7 4.5 \u00b7 6 Received a different part?",
+   "keys": [
+    [
+     "3",
+     [
+      "tap",
+      "swipe-l"
+     ],
+     "Tap the part, or swipe left"
+    ],
+    [
+     "4",
+     "tap",
+     "Add spare"
+    ],
+    [
+     "5",
+     "tap",
+     "Return \u00b7 4.5"
+    ],
+    [
+     "6",
+     "tap",
+     "Received a different part?"
+    ]
+   ]
+  },
+  {
+   "id": "u44w0",
+   "type": "arrow",
+   "from": "u44a",
+   "to": "u44b",
+   "label": "Tap",
+   "act": "tap"
+  },
+  {
+   "id": "u44w1",
+   "type": "arrow",
+   "from": "u44b",
+   "to": "u44f",
+   "label": "Add spare",
+   "act": "tap"
+  },
+  {
+   "id": "u44w2",
+   "type": "arrow",
+   "from": "u44a",
+   "to": "u44f",
+   "label": "Swipe left",
+   "dash": true,
+   "act": "swipe-l"
+  },
+  {
+   "id": "u44w3",
+   "type": "arrow",
+   "from": "u44c",
+   "to": "u44f",
+   "label": "Swipe left",
+   "dash": true,
+   "act": "swipe-l"
+  },
+  {
+   "id": "u44w4",
+   "type": "arrow",
+   "from": "u44e",
+   "to": "u44f",
+   "label": "Add spare",
+   "fs": "l",
+   "ts": "b",
+   "act": "tap"
+  },
+  {
+   "id": "g45",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 12228,
+   "w": 3120,
+   "text": "4.5 \u00b7 Return parts \u00b7 edge cases\nOld parts removed from the bike, and good parts that weren\u2019t used, go back to the IA through the Sparecard.",
+   "h": 1160
+  },
+  {
+   "id": "g45bk",
+   "type": "text",
+   "x": 2790,
+   "y": 12256,
+   "w": 290,
+   "style": "body",
+   "text": "\u2191 Resolve faults overview",
+   "go": "g128"
+  },
+  {
+   "id": "n451",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 12668,
+   "w": 240,
+   "text": "Part in the Sparecard\nRemoved old part, or unused good part"
+  },
+  {
+   "id": "n452",
+   "type": "node",
+   "shape": "decision",
+   "x": 510,
+   "y": 12640,
+   "w": 220,
+   "text": "Which part?",
+   "h": 130
+  },
+  {
+   "id": "n453",
+   "type": "node",
+   "shape": "system",
+   "x": 970,
+   "y": 12438,
+   "w": 240,
+   "text": "Old part, tagged at removal (4.2)\nReturn starts at once"
+  },
+  {
+   "id": "n454",
+   "type": "node",
+   "shape": "sheet",
+   "x": 970,
+   "y": 12668,
+   "w": 240,
+   "text": "Unused good part\nTap \u2192 Return \u2192 Mark fault / No fault \u00b7 Request spare tick \u00b7 Continue"
+  },
+  {
+   "id": "n455",
+   "type": "node",
+   "shape": "step",
+   "x": 970,
+   "y": 12908,
+   "w": 240,
+   "text": "Untagged at removal\nRow: \u201cScan tag to return\u201d (\u201cReturn part\u201d if tags are off) \u2192 scan as in 4.2"
+  },
+  {
+   "id": "n456",
+   "type": "node",
+   "shape": "error",
+   "x": 970,
+   "y": 13138,
+   "w": 240,
+   "text": "Received a different part?\nOn the part sheet \u00b7 Yes / No \u00b7 not traced yet"
+  },
+  {
+   "id": "n457",
+   "type": "node",
+   "shape": "system",
+   "x": 1430,
+   "y": 12668,
+   "w": 240,
+   "text": "Return initiated\nRow stays in the Sparecard \u00b7 Re-tag possible"
+  },
+  {
+   "id": "n458",
+   "type": "node",
+   "shape": "step",
+   "x": 1890,
+   "y": 12668,
+   "w": 240,
+   "text": "IA accepts\nScan (tagged) \u00b7 Accept (untagged)"
+  },
+  {
+   "id": "n459",
+   "type": "node",
+   "shape": "end",
+   "x": 2350,
+   "y": 12668,
+   "w": 240,
+   "text": "In inventory\n\u201cReturned at hh:mm\u201d \u00b7 leaves the Sparecard"
+  },
+  {
+   "id": "a451",
+   "type": "arrow",
+   "from": "n451",
+   "to": "n452",
+   "label": ""
+  },
+  {
+   "id": "a452",
+   "type": "arrow",
+   "from": "n452",
+   "to": "n453",
+   "label": "Old part, tagged",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a453",
+   "type": "arrow",
+   "from": "n452",
+   "to": "n454",
+   "label": "Good part",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a454",
+   "type": "arrow",
+   "from": "n452",
+   "to": "n455",
+   "label": "Untagged",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a455",
+   "type": "arrow",
+   "from": "n452",
+   "to": "n456",
+   "label": "Wrong part",
+   "fs": "r",
+   "ts": "l",
+   "dash": true
+  },
+  {
+   "id": "a45s0",
+   "type": "arrow",
+   "from": "n453",
+   "to": "n457",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a45s1",
+   "type": "arrow",
+   "from": "n454",
+   "to": "n457",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a45s2",
+   "type": "arrow",
+   "from": "n455",
+   "to": "n457",
+   "label": "",
+   "fs": "r",
+   "ts": "l"
+  },
+  {
+   "id": "a456",
+   "type": "arrow",
+   "from": "n457",
+   "to": "n458",
+   "label": ""
+  },
+  {
+   "id": "a457",
+   "type": "arrow",
+   "from": "n458",
+   "to": "n459",
+   "label": "Accepted"
+  },
+  {
+   "id": "t451",
+   "type": "text",
+   "x": 60,
+   "y": 13278,
+   "w": 1500,
+   "style": "note",
+   "text": "The Sparecard completes itself once every task above it is done and every item has a return started. Finishing the job with parts still held shows \u201cUnblock app\u201d."
+  },
+  {
+   "id": "u45n0",
+   "type": "text",
+   "x": 3410,
+   "y": 12368,
+   "w": 390,
+   "style": "label",
+   "text": "01",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u45h0",
+   "type": "text",
+   "x": 3410,
+   "y": 12392,
+   "w": 390,
+   "style": "h3",
+   "text": "Old part"
+  },
+  {
+   "id": "u45a",
+   "type": "screen",
+   "x": 3410,
+   "y": 12478,
+   "w": 390,
+   "h": 200,
+   "name": "01 Old part",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfScRet"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 200
+   },
+   "marks": []
+  },
+  {
+   "id": "u45k0",
+   "type": "text",
+   "x": 3410,
+   "y": 12698,
+   "w": 390,
+   "style": "body",
+   "text": "Tagged at removal: \u201cReturn initiated\u201d at once, with the tag badge. It leaves when the IA accepts.",
+   "keys": [],
+   "lead": "Tagged at removal: \u201cReturn initiated\u201d at once, with the tag badge. It leaves when the IA accepts."
+  },
+  {
+   "id": "u45n1",
+   "type": "text",
+   "x": 3950,
+   "y": 12368,
+   "w": 390,
+   "style": "label",
+   "text": "02",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u45h1",
+   "type": "text",
+   "x": 3950,
+   "y": 12392,
+   "w": 390,
+   "style": "h3",
+   "text": "Unused good part"
+  },
+  {
+   "id": "u45b",
+   "type": "screen",
+   "x": 3950,
+   "y": 12478,
+   "w": 390,
+   "h": 346,
+   "name": "02 Unused good part",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfScGoodSheet"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 498,
+    "w": 390,
+    "h": 346
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"spret\"]",
+     "n": "1",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u45k1",
+   "type": "text",
+   "x": 3950,
+   "y": 12844,
+   "w": 390,
+   "style": "body",
+   "text": "1 Return",
+   "keys": [
+    [
+     "1",
+     "tap",
+     "Return"
+    ]
+   ]
+  },
+  {
+   "id": "u45n2",
+   "type": "text",
+   "x": 4490,
+   "y": 12368,
+   "w": 390,
+   "style": "label",
+   "text": "03",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u45h2",
+   "type": "text",
+   "x": 4490,
+   "y": 12392,
+   "w": 390,
+   "style": "h3",
+   "text": "Return sheet"
+  },
+  {
+   "id": "u45c",
+   "type": "screen",
+   "x": 4490,
+   "y": 12478,
+   "w": 390,
+   "h": 409,
+   "name": "03 Return sheet",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfRetSheet"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 435,
+    "w": 390,
+    "h": 409
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"sprq\"]",
+     "n": "2",
+     "act": "tap",
+     "pad": 0
+    },
+    {
+     "sel": "[data-pa=\"sprmk\"]",
+     "n": "3",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"sprnf\"]",
+     "n": "4",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"sprgo\"]",
+     "n": "5",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u45k2",
+   "type": "text",
+   "x": 4490,
+   "y": 12907,
+   "w": 390,
+   "style": "body",
+   "text": "2 Request spare \u00b7 ask for another \u00b7 3 Mark fault \u00b7 pick reasons first \u00b7 4 No fault \u00b7 5 Continue \u00b7 return starts",
+   "keys": [
+    [
+     "2",
+     "tap",
+     "Request spare \u00b7 ask for another"
+    ],
+    [
+     "3",
+     "tap",
+     "Mark fault \u00b7 pick reasons first"
+    ],
+    [
+     "4",
+     "tap",
+     "No fault"
+    ],
+    [
+     "5",
+     "tap",
+     "Continue \u00b7 return starts"
+    ]
+   ]
+  },
+  {
+   "id": "u45n3",
+   "type": "text",
+   "x": 5030,
+   "y": 12368,
+   "w": 390,
+   "style": "label",
+   "text": "04",
+   "color": "#003CE6"
+  },
+  {
+   "id": "u45h3",
+   "type": "text",
+   "x": 5030,
+   "y": 12392,
+   "w": 390,
+   "style": "h3",
+   "text": "Different part?"
+  },
+  {
+   "id": "u45d",
+   "type": "screen",
+   "x": 5030,
+   "y": 12478,
+   "w": 390,
+   "h": 402,
+   "name": "04 Different part?",
+   "profile": "mc",
+   "recipe": [
+    {
+     "use": "rfDiff"
+    }
+   ],
+   "crop": {
+    "x": 0,
+    "y": 442,
+    "w": 390,
+    "h": 402
+   },
+   "marks": [
+    {
+     "sel": "[data-pa=\"npask\"][data-v=\"yes\"]",
+     "n": "6",
+     "act": "tap"
+    },
+    {
+     "sel": "[data-pa=\"npask\"][data-v=\"no\"]",
+     "n": "7",
+     "act": "tap"
+    }
+   ]
+  },
+  {
+   "id": "u45k3",
+   "type": "text",
+   "x": 5030,
+   "y": 12900,
+   "w": 390,
+   "style": "body",
+   "text": "6 Yes \u00b7 part mismatch, not traced yet \u00b7 7 No",
+   "keys": [
+    [
+     "6",
+     "tap",
+     "Yes \u00b7 part mismatch, not traced yet"
+    ],
+    [
+     "7",
+     "tap",
+     "No"
+    ]
+   ]
+  },
+  {
+   "id": "u45w0",
+   "type": "arrow",
+   "from": "u45b",
+   "to": "u45c",
+   "label": "Return",
+   "act": "tap"
+  }
+ ],
+ "rel": 2
+}
