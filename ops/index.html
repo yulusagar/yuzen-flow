@@ -2487,24 +2487,48 @@ html.ops body .hm-main .hm-shift{gap:16px;padding:8px 16px}
 @media (max-width:820px){.bar-top .bar-in .bar-mid{grid-column:1/-1;grid-row:2;justify-self:stretch;flex-wrap:wrap;gap:8px 16px}}
 .ov-dlg .rel-l{display:flex;flex-direction:column;gap:8px;margin:16px 0 0;font:600 12px var(--font-body);color:#666;text-align:left}
 .ov-dlg .rel-sel{font:500 15px var(--font-body);padding:12px 8px;border:1px solid #D5D8E2;border-radius:12px;background:#fff;color:#222}
+/* 18 Dec: app switcher. The brand is a button; its menu swaps between the Ops control deck and the Doc space */
+.app-sw{position:relative;justify-self:start}
+.bar-in .app-sw{padding-bottom:6px}
+.bar-in .app-sw .brand{display:flex;align-items:center;gap:12px;margin:0 0 0 -4px;padding:2px 8px 2px 4px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.app-sw .brand:hover,.app-sw .brand[aria-expanded="true"]{background:var(--surface2)}
+.app-sw .chev{width:16px;height:16px;flex:none;color:var(--muted);transition:transform .15s}
+.app-sw .brand[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.app-menu{position:absolute;top:100%;left:-4px;z-index:40;width:max-content;min-width:280px;max-width:calc(100vw - 32px);display:flex;flex-direction:column;gap:4px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 36px rgba(14,18,48,.18)}
+.app-menu[hidden]{display:none}
+#dsFrame{position:fixed;left:0;right:0;bottom:0;top:var(--shell-h,58px);width:100%;height:calc(100% - var(--shell-h,58px));border:0;z-index:15;background:#F3F4F6}
+html.ds-on main#app,html.ds-on #phone,html.ds-on #layer{display:none}
+html.ds-on .bar-top .bar-mid{visibility:hidden}
+#dsFrame[hidden]{display:none}
+html.ds-on,html.ds-on body{overflow:hidden}
+.app-menu a{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;color:var(--ink);text-decoration:none}
+.app-menu a:hover{background:var(--surface2)}
+.app-menu a[aria-current="page"]{background:var(--accent-soft)}
+.app-menu .ai{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--surface2);color:var(--accent)}
+.app-menu a[aria-current="page"] .ai{background:var(--accent);color:var(--accent-ink)}
+.app-menu .ai svg{width:18px;height:18px}
+.app-menu .at{display:flex;flex-direction:column;gap:2px;min-width:0}
+.app-menu .at b{font:600 14px var(--font-body);color:var(--ink)}
+.app-menu .at small{font-size:12px;color:var(--muted)}
 </style>
 
 <header class="bar-top">
   <div class="bar-in">
-    <div class="brand"><span class="hx"><i>y</i></span><div><b>Ops control deck</b><span>Modules, workflows, YC flows</span></div></div>
+    <div class="app-sw"><!-- 18 Dec: app switcher; the same component sits in docspace/index.html --><button class="brand" type="button" aria-haspopup="menu" aria-expanded="false" title="Switch app"><span class="hx"><i>y</i></span><div><b>Ops control deck</b><span>Modules, workflows, YC flows</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="app-menu" role="menu" hidden><a role="menuitem" href="#" aria-current="page"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="at"><b>Ops control deck</b><small>Modules, workflows, YC flows</small></span></a><a role="menuitem" href="http://localhost:8440/docspace/" data-app="docspace"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="11" rx="1.5"/><rect x="14" y="9" width="7" height="11" rx="1.5"/><path d="M10 9.5h4" stroke-linecap="round"/></svg></span><span class="at"><b>Doc space</b><small>Boards of live screens · runs on this Mac</small></span></a></div></div>
   <div class="bar-mid">
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" type="button" data-act="tab" data-tab="library" id="t-library">Library</button>
     <button class="tab" role="tab" type="button" data-act="tab" data-tab="builder" id="t-builder">Workflow builder</button>
     <button class="tab" role="tab" type="button" data-act="tab" data-tab="yc" id="t-yc">YC flows</button>
   </nav>
-  <div class="seg rel-sw" role="group" aria-label="App version">
-    <button type="button" data-act="rel" data-v="1" aria-pressed="false" title="The app as it stood on 17 Dec 2026">Version 1</button>
-    <button type="button" data-act="rel" data-v="2" aria-pressed="true" title="Version 1 plus every change logged since">Version 2</button>
-  </div>
+
   </div>
     <div class="bar-ctl">
-    <div class="ctl">Skin
+  <div class="seg rel-sw" role="group" aria-label="Snapshot">
+    <button type="button" data-act="rel" data-v="1" aria-pressed="false" title="The app as it stood on 17 Dec 2026">Snapshot 1</button>
+    <button type="button" data-act="rel" data-v="2" aria-pressed="true" title="Snapshot 1 plus every change logged since">Snapshot 2</button>
+  </div>
+    <div class="ctl" hidden>Skin<!-- 18 Dec: hidden for now (artifact comment) -->
       <div class="seg" role="group" aria-label="Skin">
         <button type="button" data-act="skin" data-v="midnight" aria-pressed="true">Midnight</button>
         <button type="button" data-act="skin" data-v="lagoon" aria-pressed="false">Lagoon</button>
@@ -2514,6 +2538,16 @@ html.ops body .hm-main .hm-shift{gap:16px;padding:8px 16px}
     </div>
   </div>
 </header>
+<script>/* 18 Dec: app switcher. On the doc space server (port 8440) both apps share one origin, so it switches in place */
+(function(){var w=document.querySelector('.app-sw');if(!w)return;var b=w.querySelector('.brand'),m=w.querySelector('.app-menu'),d=m.querySelector('[data-app="docspace"]'),h=location.hostname,loc=h==='localhost'||h==='127.0.0.1';
+var art=!!window.claude;if(art){d.href='#docspace';d.querySelector('small').textContent='Boards of live screens'}else if(loc&&location.port==='8440')d.href='/docspace/';else if(!loc){d.target='_blank';d.rel='noopener'}
+d.addEventListener('click',function(e){if(window.claude&&window.__appSwitch){e.preventDefault();set(false);if(!document.documentElement.classList.contains('ds-on'))window.__appSwitch('docspace')}});
+function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
+b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+m.querySelector('a').addEventListener('click',function(e){e.preventDefault();set(false);if(window.__appSwitch&&document.documentElement.classList.contains('ds-on'))window.__appSwitch('deck')});
+document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();
+</script>
 
 <main id="app" aria-live="polite" data-skin="midnight"></main>
 <div id="layer"></div>
@@ -2545,7 +2579,7 @@ var MODS=[
   out:OUT_ASSESS},
  {id:'penalty',n:2,name:'Penalty',art:B.wheel,fit:'',grad:'linear-gradient(160deg,#E8508A,#7E1E5E)',summary:'A price put against each fault found: no, minor or major.',
   state:['Washed','Assessed'],block:'Assessment checklist (last step)',
-  knobs:[{id:'photo',l:'Take photo',opts:[['all','All penalties'],['mm','Minor and major'],['minor','Minor only'],['major','Major only'],['none','None'],['optional','Optional']],d:'optional',s:'Controls'},{id:'add',l:'Allow adding more penalties',d:true,s:'Controls'},{id:'cost',l:'Show penalty cost',d:true,s:'Controls'}],
+  knobs:[{id:'photo',l:'Take photo',opts:[['all','All penalties'],['mm','Minor and major'],['minor','Minor only'],['major','Major only'],['none','None'],['optional','Optional']],d:'optional',s:'Controls'},{id:'add',l:'Allow adding more penalties',d:true,s:'Controls',v1:true/* 18 Dec: Add penalty removed in Snapshot 2 */},{id:'cost',l:'Show penalty cost',d:true,s:'Controls'}],
   parts:{card:null,entry:{t:'A Penalties tab beside the assessment, with a count of priced faults.',shots:[['row',B.rPenalty,'Entry point']]},
    job:{t:'Every faulty part listed, with a No, Minor or Major choice against it.',shots:[['phone',B.phPenalties,'Mark penalties']]},summary:null,item:null},
   out:OUT_ASSESS},
@@ -3510,7 +3544,7 @@ document.addEventListener('click',function(e){
   if(el.tagName==='INPUT'||el.tagName==='SELECT')return;
   switch(a){
    case 'tab':setTab(el.dataset.tab);break;
-   case 'rel':setRel(el.dataset.v);break;
+   case 'rel':if(document.documentElement.classList.contains('ds-on')){var dsf=document.getElementById('dsFrame');try{dsf.contentWindow.__dsSetRel(+el.dataset.v)}catch(e){}shellRel()}else setRel(el.dataset.v);break;
    case 'skin':S.skin=el.dataset.v;try{localStorage.setItem('ocd-skin2',S.skin)}catch(x){}render();break;
    case 'lens':S.lens=el.dataset.v;render();break;
    case 'open':S.drawer=el.dataset.m;render();/* the screen has no header of its own (the section title names it), so it is always open */var ah=document.querySelector('.drawer .acc-h[aria-expanded=false]');if(ah)ah.click();break;
@@ -4190,10 +4224,10 @@ var OV_WHEEL='<svg class="glyph wl" viewBox="0 0 24 24" aria-hidden="true"><path
 function scFireRoot(a,d){var r=document.querySelector(':is(#phone,#ckinline) .scr')||document.body;var b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.pa=a;Object.keys(d||{}).forEach(function(k){b.dataset[k]=d[k]});r.appendChild(b);b.click();if(b.parentNode)b.parentNode.removeChild(b)}
 /* another task picked while one is ongoing: say so; starting the new one discards everything marked on the ongoing task */
 function swDlg(){var on=(P.ongoing&&P.ongoing.no)||BIKE.no;return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg" role="alertdialog" aria-modal="true" aria-labelledby="swdt"><p class="ov-dt" id="swdt">Ongoing task</p><p class="ov-db">You have an ongoing task on <strong>'+esc(on)+'</strong>. End it first to start another task.</p><div class="ov-da"><button type="button" class="ov-p" data-pa="swok">Okay</button></div></section>'}/* info only: one task at a time, no switching from here */
-function avDlg(){return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg rel-dlg" role="dialog" aria-modal="true" aria-labelledby="avdt"><p class="ov-dt" id="avdt">App version</p><p class="ov-db">Version 1 is the app as it stood on '+REL_V1+'. Version 2 has every change made since.</p><label class="rel-l">Version<select class="rel-sel" data-act="relsel">'+[1,2].map(function(v){return '<option value="'+v+'"'+(v===REL?' selected':'')+'>'+esc(relLbl(v))+'</option>'}).join('')+'</select></label><div class="ov-da"><button type="button" class="ov-p" data-pa="ovdlgx">Done</button></div></section>'}/* 15 Dec: the simulate switches moved to the side panel (simPanel) */
+function avDlg(){return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg rel-dlg" role="dialog" aria-modal="true" aria-labelledby="avdt"><p class="ov-dt" id="avdt">Snapshot</p><p class="ov-db">Snapshot 1 is the app as it stood on '+REL_V1+'. Snapshot 2 has every change made since.</p><label class="rel-l">Snapshot<select class="rel-sel" data-act="relsel">'+[1,2].map(function(v){return '<option value="'+v+'"'+(v===REL?' selected':'')+'>'+esc(relLbl(v))+'</option>'}).join('')+'</select></label><div class="ov-da"><button type="button" class="ov-p" data-pa="ovdlgx">Done</button></div></section>'}/* 15 Dec: the simulate switches moved to the side panel (simPanel) */
 function offSim(){try{return localStorage.getItem('ops-offsim')==='1'}catch(e){return false}}
 function wrongSim(){try{return localStorage.getItem('ops-wrongsim')==='1'}catch(e){return false}}
-function relPanel(){return '<div class="pm-ctl pm-rel"><div class="pm-crow"><span class="grow">Version<small>'+(relLock()?'This screen is only in Version 2':esc(relLbl(REL)))+'</small></span><div class="seg rel-sw" role="group" aria-label="App version">'+[1,2].map(function(v){return '<button type="button" data-act="rel" data-v="'+v+'" aria-pressed="'+(v===REL)+'"'+(relLock()?' disabled':'')+'>Version '+v+'</button>'}).join('')+'</div></div></div>'}/* 17 Dec: the release switch beside the phone (the header is dimmed while a profile plays) */
+function relPanel(){return '<div class="pm-ctl pm-rel"><div class="pm-crow"><span class="grow">Snapshot<small>'+(relLock()?'This screen is only in Snapshot 2':esc(relLbl(REL)))+'</small></span><div class="seg rel-sw" role="group" aria-label="Snapshot">'+[1,2].map(function(v){return '<button type="button" data-act="rel" data-v="'+v+'" aria-pressed="'+(v===REL)+'"'+(relLock()?' disabled':'')+'>Snapshot '+v+'</button>'}).join('')+'</div></div></div>'}/* 17 Dec: the release switch beside the phone (the header is dimmed while a profile plays) */
 function simPanel(){var row=function(pa,l,on,sub){return '<div class="pm-crow"><span class="grow">'+l+(sub?'<small>'+sub+'</small>':'')+'</span><button type="button" class="switch" role="switch" aria-checked="'+on+'" aria-label="'+l+'" data-pa="'+pa+'"></button></div>'};
   return '<div class="pm-ctl pm-sim"><h4>Testing</h4>'+row('offsim','Simulate no internet',offSim(),'Submitting fails with the offline message')+row('wrongsim','Simulate wrong scans',wrongSim(),'Every scan reads as a wrong tag or QR')+(function(){var j=P&&P.scr==='job'&&pcard(),d=P&&P.scr==='dash';return '<div class="pm-crow"><span class="grow">'+(j?'Finish this task':d?'Finish all tasks':'Finish task')+'<small>'+(j?'Does every step the way a person would, ready to submit':d?'Runs every task with its real steps and settles the sparecard':'Open a task, or the bike’s task home, to use this')+'</small></span><button type="button" class="btn pm-wrapb" data-pa="simwrap"'+(j||d?'':' disabled')+'>Finish</button></div>'})()+'</div>'}
 function ovDlg(){return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg" role="alertdialog" aria-modal="true" aria-labelledby="ovdt"><p class="ov-dt" id="ovdt">Discard this task?</p><p class="ov-db">Your progress on <strong>'+esc((P.ongoing&&P.ongoing.no)||BIKE.no)+'</strong> will be lost. The bike goes back on the list for anyone to pick up.</p><div class="ov-da"><button type="button" class="ov-p" data-pa="ovdiscardgo">Discard task</button><button type="button" class="ov-s" data-pa="ovdlgx">Cancel</button></div></section>'}
@@ -4209,10 +4243,11 @@ var APPV=3;/* v829: Version 3 is the only version. V1/V2 live on in archive/deck
 var REL_V1='17 Dec 2026',REL_V2_ONLY={};
 var REL=(function(){try{if(localStorage.getItem('ops-rel')==='1')return 1}catch(e){}return 2})();
 function relLock(){return !!(P&&REL_V2_ONLY[P.scr])}
-function relLbl(v){return v===1?'Version 1 · '+REL_V1:'Version 2 · latest'}
+function relLbl(v){return v===1?'Snapshot 1 · '+REL_V1:'Snapshot 2 · latest'}
+function relKnobs(){Object.keys(MOD).forEach(function(id){var m=MOD[id];if(!m||!m.knobs)return;m._kAll=m._kAll||m.knobs;m.knobs=REL>1?m._kAll.filter(function(k){return !k.v1}):m._kAll})}/* knobs marked v1 exist only in Snapshot 1; with the knob gone, kon() reads false and its UI drops out */
 function relCls(){document.documentElement.classList.toggle('rel2',REL>1);document.querySelectorAll('[data-act="rel"]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.v===REL))})}
-function setRel(v){v=+v===1?1:2;if(v===REL||relLock())return;REL=v;try{localStorage.setItem('ops-rel',String(v))}catch(e){}relCls();render();if(P&&!P.inline)phoneRender();toast(relLbl(v))}
-relCls();
+function setRel(v){v=+v===1?1:2;if(v===REL||relLock())return;REL=v;try{localStorage.setItem('ops-rel',String(v))}catch(e){}relKnobs();relCls();render();if(P&&!P.inline)phoneRender();toast(relLbl(v))}
+relKnobs();relCls();
 function essLk(){return APPV>=2?ESS_LOOK:'orig'}
 (function(){var st=document.createElement('style');document.head.appendChild(st);var urls={city:ESS_BG.city,fluid:ESS_BG.fluid,light:ESS_BG.fluid};
   var paint=function(){var css='';Object.keys(urls).forEach(function(k){if(k==='light'){css+='.scr.ess-on.lk-light{background:radial-gradient(ellipse 80% 34% at 50% 27%,rgba(255,255,255,.7),rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(246,247,252,.80) 0%,rgba(246,247,252,.84) 45%,rgba(246,247,252,.93) 100%),url('+urls[k]+') center/cover no-repeat,#F4F5FA!important}';return}css+='.scr.ess-on.lk-'+k+'{background:'+(k==='fluid'?'radial-gradient(ellipse 75% 32% at 50% 27%,rgba(5,8,26,.55),rgba(5,8,26,0) 100%),':'')+'linear-gradient(180deg,rgba(5,8,26,.10) 0%,rgba(5,8,26,.30) 42%,rgba(5,8,26,.72) 100%),url('+urls[k]+') center/cover no-repeat,#070B1F!important}'});st.textContent=css};paint();
@@ -5333,11 +5368,11 @@ function penScreen(c){
 function penSide(){
   var c=P.cards[0],ph=kon(c,'photo');
   return '<div class="pm-ctl"><div class="pm-crow"><span class="grow">Take photo</span><select class="sel" data-act="penpsel" aria-label="Take photo">'+PEN_PHOTO.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===ph?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'+
-   [['add','Allow adding more penalties'],['cost','Show penalty cost']].map(function(x){var on=kon(c,x[0]);return '<div class="pm-crow"><span class="grow">'+x[1]+'</span><button type="button" class="switch" role="switch" aria-checked="'+on+'" aria-label="'+x[1]+'" data-pa="penknob" data-k="'+x[0]+'"></button></div>'}).join('')+'<p style="font-size:12.5px">Flip these to change the phone live.</p></div>';
+   [['add','Allow adding more penalties'],['cost','Show penalty cost']].filter(function(x){return MOD.penalty.knobs.some(function(k){return k.id===x[0]})}).map(function(x){var on=kon(c,x[0]);return '<div class="pm-crow"><span class="grow">'+x[1]+'</span><button type="button" class="switch" role="switch" aria-checked="'+on+'" aria-label="'+x[1]+'" data-pa="penknob" data-k="'+x[0]+'"></button></div>'}).join('')+'<p style="font-size:12.5px">Flip these to change the phone live.</p></div>';
 }
 function penaltyDrawer(m){
   var ctlH='<div class="ctl-row"><span class="grow"><b>Take photo</b><small>When the person has to photograph the faulty part.</small></span><select class="sel" data-act="pensel" aria-label="Take photo">'+PEN_PHOTO.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===S.pn.photo?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'+
-   [['add','Allow adding more penalties','Shows an Add penalty action at the end of the list.','On','Off'],['cost','Show penalty cost','Shows the cost against each level, and a total.','Yes','No']].map(function(x){var on=S.pn[x[0]];return '<div class="ctl-row"><span class="grow"><b>'+x[1]+'</b><small>'+x[2]+'</small></span><span class="st">'+(on?x[3]:x[4])+'</span><button type="button" class="switch" role="switch" aria-checked="'+on+'" aria-label="'+x[1]+'" data-act="penctl" data-k="'+x[0]+'"></button></div>'}).join('');
+   [['add','Allow adding more penalties','Shows an Add penalty action at the end of the list.','On','Off'],['cost','Show penalty cost','Shows the cost against each level, and a total.','Yes','No']].filter(function(x){return MOD.penalty.knobs.some(function(k){return k.id===x[0]})}).map(function(x){var on=S.pn[x[0]];return '<div class="ctl-row"><span class="grow"><b>'+x[1]+'</b><small>'+x[2]+'</small></span><span class="st">'+(on?x[3]:x[4])+'</span><button type="button" class="switch" role="switch" aria-checked="'+on+'" aria-label="'+x[1]+'" data-act="penctl" data-k="'+x[0]+'"></button></div>'}).join('');
   var open=S.penOpen==='faulty';
   var acc='<div class="acc"><button type="button" class="acc-h" aria-expanded="'+open+'" data-act="penacc" data-t="faulty"><span class="grow"><b>Penalties on faulty parts</b></span><span class="chev" aria-hidden="true">⌄</span></button>'+(open?'<div class="acc-b"><div class="ck-dark" id="ckinline"></div></div>':'')+'</div>';
   return '<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dttl">'+
@@ -7507,7 +7542,44 @@ function cmSheet(c){
 /* boot */
 restoreView();
 (function(){var h=(location.hash||'').replace('#','');if(/^(library|builder|yc)$/.test(h)&&!hasView())S.tab=h})();
-window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(/^(library|builder|yc)$/.test(h)&&h!==S.tab){S.tab=h;S.sel=null;S.confirm=null;render()}});
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(h==='docspace'&&window.claude){appSwitch('docspace');return}if(document.documentElement.classList.contains('ds-on'))appSwitch('deck');if(/^(library|builder|yc)$/.test(h)&&h!==S.tab){S.tab=h;S.sel=null;S.confirm=null;render()}});
+/* 18 Dec: the Doc space runs inside this artifact (docspace.html in a full-page frame). This page hosts it:
+   boards live in the database under docspace/<name> (live for every viewer), and its live screens (phone.html) read the flows from here */
+function dbReady(){return new Promise(function(res){(function w(n){if(DB)return res(DB);if(n>200||!(window.claude&&window.claude.use))return res(null);setTimeout(function(){w(n+1)},100)})(0)})}
+/* boards I (Claude) prepare ship beside the page as boards/<name>.json, listed with a hash in boards/index.json.
+   A new hash is imported into the database once; a board someone edited since is kept as <name>-before-<hash> first. */
+var seedP=null;
+function syncSeeds(db){if(seedP)return seedP;seedP=fetch('boards/index.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(ix){
+  var gone=ix._removed||[];delete ix._removed;
+  return Promise.all(gone.map(function(n){return db.collection('docspace').get().then(function(q){return Promise.all(q.docs.filter(function(d){return d.id===n||d.id.indexOf(n+'-before-')===0}).map(function(d){return db.doc('docspace/'+d.id).delete()}))}).catch(function(){})}).concat(Object.keys(ix).map(function(n){var h=ix[n],ref=db.doc('docspace/'+n);return ref.get().then(function(d){var cur=d.exists?d.data():null;if(cur&&cur._seed===h)return;
+    return fetch('boards/'+n+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(b){b._seed=h;delete b._edited;
+      return (cur&&cur._edited?db.doc('docspace/'+n+'-before-'+h).set(Object.assign({},cur,{title:(cur.title||n)+' (before '+h+')'})):Promise.resolve()).then(function(){return ref.set(b)})})}).catch(function(){})})))});return seedP}
+window.__dsHost={
+  list:function(){return dbReady().then(function(db){if(!db)return [];return syncSeeds(db).then(function(){return db.collection('docspace').get().then(function(q){return q.docs.map(function(d){var v=d.data()||{};return {name:d.id,title:v.title||d.id}})})})})},
+  get:function(n){return dbReady().then(function(db){if(!db)return null;return syncSeeds(db).then(function(){return db.doc('docspace/'+n).get()}).then(function(d){return d.exists?JSON.parse(JSON.stringify(d.data())):null})})},/* the store hands out frozen objects; the doc space edits its board in place */
+  put:function(n,v){return dbReady().then(function(db){if(!db)throw new Error('no database');return db.doc('docspace/'+n).set(v).then(function(){return {ok:true}})})},
+  watch:function(n,fn){dbReady().then(function(db){if(db)db.doc('docspace/'+n).onSnapshot(function(d){if(d&&d.exists)fn(JSON.parse(JSON.stringify(d.data())))},function(){})})},
+  diag:function(o){dbReady().then(function(db){if(db)db.doc('diag/ds').set(JSON.parse(JSON.stringify(o))).catch(function(){})})},
+  switchApp:function(a){appSwitch(a)}
+};
+window.__opsCfg=function(){return dbReady().then(function(){return new Promise(function(res){(function w(n){if(draftReady||n>80)return res();setTimeout(function(){w(n+1)},100)})(0)})}).then(function(){
+  var yc={},df={};Object.keys(S.remote||{}).forEach(function(k){if(S.remote[k]&&S.remote[k].workflow)yc[k]=S.remote[k].workflow});Object.keys(S.defs||{}).forEach(function(k){df[k]=S.defs[k]});
+  return JSON.parse(JSON.stringify({version:'live',yc:yc,defaults:df,builder:{def:S.bdef,drafts:S.bdr}}))})};
+function shellH(){var h=document.querySelector('.bar-top');if(h)document.documentElement.style.setProperty('--shell-h',Math.round(h.getBoundingClientRect().bottom)+'px')}
+window.addEventListener('resize',shellH);
+function shellHead(on){var b=document.querySelector('.app-sw .brand');if(b){b.querySelector(':scope>div>b').textContent=on?'Doc space':'Ops control deck';b.querySelector(':scope>div>span').textContent=on?'Boards of live screens':'Modules, workflows, YC flows'}
+  document.querySelectorAll('.app-menu a').forEach(function(x,i){if((i===1)===on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});shellRel()}
+function shellRel(){var on=document.documentElement.classList.contains('ds-on'),f=document.getElementById('dsFrame'),v=REL;try{if(on&&f&&f.contentWindow.__dsRel)v=f.contentWindow.__dsRel()}catch(e){}
+  document.querySelectorAll('[data-act="rel"]').forEach(function(x){x.setAttribute('aria-pressed',String(+x.dataset.v===v))})}
+window.__shellRel=shellRel;
+function appSwitch(a){var f=document.getElementById('dsFrame'),on=a==='docspace';
+  if(on&&!f){f=document.createElement('iframe');f.id='dsFrame';f.title='Doc space';f.src='docspace.html';f.addEventListener('load',function(){setTimeout(shellRel,4000)});document.body.appendChild(f)}
+  if(f)f.hidden=!on;document.documentElement.classList.toggle('ds-on',on);shellH();shellHead(on);
+  try{history.replaceState(null,'','#'+(on?'docspace':S.tab))}catch(e){}}
+window.__appSwitch=appSwitch;
+
+if(!window.__docspace&&location.hash==='#docspace'&&window.claude)appSwitch('docspace');
+try{var hot=!window.__docspace&&window.claude&&window.claude.hot;if(hot&&hot.snapshot){hot.snapshot(function(){return {app:document.documentElement.classList.contains('ds-on')?'docspace':'deck'}});if(hot.ready)hot.ready(function(d){if(d&&d.app==='docspace')appSwitch('docspace')})}}catch(e){}
 render();
 /* ───────── Ops app: runs the deck's phone as the installed app ─────────
    On open it fetches config.json (the flows and defaults published from the control deck) and then loads.
@@ -7548,7 +7620,7 @@ phoneRender=function(){
   if(h&&window.OPS_SEL&&!h.dataset.ops){h.dataset.ops='1';h.setAttribute('role','button');h.setAttribute('tabindex','0');h.style.cursor='pointer';
     /* icon | role over the YC | On Duty | chevron, all centred on one line */
     var ic=h.querySelector('.hm-ico'),nm=h.children[1],on=h.querySelector('.hm-on');
-    h.innerHTML=(ic?ic.outerHTML:'')+'<span class="ops-tx"><b>'+(nm?nm.innerHTML:'')+'</b><small class="ops-where">'+esc(ycName(OPS_SEL.yc))+' · Version '+REL+'</small></span>'+(on?on.outerHTML:'')+'<span class="ops-chev" aria-hidden="true">›</span>'}
+    h.innerHTML=(ic?ic.outerHTML:'')+'<span class="ops-tx"><b>'+(nm?nm.innerHTML:'')+'</b><small class="ops-where">'+esc(ycName(OPS_SEL.yc))+' · Snapshot '+REL+'</small></span>'+(on?on.outerHTML:'')+'<span class="ops-chev" aria-hidden="true">›</span>'}
 };
 function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function openPicker(){
@@ -7563,7 +7635,7 @@ function openPicker(){
     var sel=function(id,label,items,val){return '<label>'+label+'<select data-k="'+id+'">'+items.map(function(i){return '<option value="'+esc2(i[0])+'"'+(i[0]===val?' selected':'')+'>'+esc2(i[1])+'</option>'}).join('')+'</select></label>'};
     d.innerHTML='<div class="ops-bd"></div><div class="ops-sh" role="dialog" aria-label="Choose profile"><span class="ops-grab"></span><div class="ops-hd"><b>Switch profile</b><button type="button" class="ops-def"'+(isD?' disabled':'')+'>View default</button></div><small>See the app as this person sees it at this YC.</small>'+
       sel('city','City',[[DEF,'Default']].concat(CITIES.map(function(c){return [c.id,c.name]})),st.city)+sel('cluster','Cluster',isD?[[DEF,'Default']]:ct.clusters.map(function(k){return [k.id,k.name]}),st.cluster)+
-      sel('yc','YC',isD?[[DEF,'Default']]:cl.ycs.map(function(y){return [y,ycName(y)]}),st.yc)+sel('pid','Profile',ps.map(function(p){return [p.id,p.n]}),st.pid)+sel('rel','Version',[['1',relLbl(1)],['2',relLbl(2)]],st.rel)+sel('offsim','Internet (testing)',[['0','Normal'],['1','Simulate no internet']],st.offsim)+
+      sel('yc','YC',isD?[[DEF,'Default']]:cl.ycs.map(function(y){return [y,ycName(y)]}),st.yc)+sel('pid','Profile',ps.map(function(p){return [p.id,p.n]}),st.pid)+sel('rel','Snapshot',[['1',relLbl(1)],['2',relLbl(2)]],st.rel)+sel('offsim','Internet (testing)',[['0','Normal'],['1','Simulate no internet']],st.offsim)+
       '<button type="button" class="ops-go"'+(st.pid?'':' disabled')+'>Load</button></div>';
   }
   d.addEventListener('change',function(e){var k=e.target.getAttribute('data-k');if(!k)return;st[k]=e.target.value;if(k==='offsim'){try{localStorage.setItem('ops-offsim',st.offsim)}catch(x){}}if(k==='rel')setRel(st.rel);/* switches at once, on the screen behind the sheet *//* applies at once: submits check it live */if(k==='city'&&st.city!==DEF)st.cluster=cityO().clusters[0].id;paint()});
@@ -7574,7 +7646,7 @@ function openPicker(){
 }
 document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#phone .hm-shift');if(h&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='716571343091',pendingUI=false;
+var OPS_BUILD='c2ce1aeca177',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
