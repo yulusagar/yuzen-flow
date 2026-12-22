@@ -618,7 +618,7 @@
    "y": 420,
    "w": 4130,
    "h": 1160,
-   "text": "1 · Start a task (every role)\nHome → pick a bike → RnM home → work the tasks → finish. One task runs at a time."
+   "text": "1 · Start a task (every role)\nHome → pick a bike → Tasks → work the tasks → finish. One task per pool: a paused task stays in its pool while you work in another."
   },
   {
    "id": "n11",
@@ -719,7 +719,7 @@
    "x": 2310,
    "y": 810,
    "w": 240,
-   "text": "RnM home\nn/N Open tasks · progress ring · timer\nDock: RnM home · Spares · Essentials · Info\n⋮ Pause task · End task"
+   "text": "Tasks\nOpen tasks · progress ring · timer\nDock: Tasks · Spares · Essentials · Info\n⋮ Pause task · End task"
   },
   {
    "id": "n22",
@@ -728,7 +728,7 @@
    "x": 2760,
    "y": 590,
    "w": 240,
-   "text": "Task screen\nChecklist, Penalty, Electrical, Resolve faults…\nIts Finish returns to RnM home"
+   "text": "Task screen\nChecklist, Penalty, Electrical, Resolve faults…\nIts Finish returns to Tasks"
   },
   {
    "id": "n23",
@@ -1013,7 +1013,7 @@
    "x": 70,
    "y": 2190,
    "w": 220,
-   "text": "Open Checklist\nfrom RnM home",
+   "text": "Open Checklist\nfrom Tasks",
    "ui": [
     "u2a"
    ]
@@ -1183,7 +1183,7 @@
    "x": 5020,
    "y": 2190,
    "w": 220,
-   "text": "Back to RnM home\nFaults feed Penalty and the fault lists",
+   "text": "Back to Tasks\nFaults feed Penalty and the fault lists",
    "ui": [
     "u2h"
    ]
@@ -2258,7 +2258,7 @@
    "y": 2682,
    "w": 390,
    "style": "h3",
-   "text": "Back to RnM home"
+   "text": "Back to Tasks"
   },
   {
    "id": "u2h",
@@ -2425,7 +2425,7 @@
    "x": 70,
    "y": 4940,
    "w": 220,
-   "text": "Open Resolve faults\nfrom RnM home"
+   "text": "Open Resolve faults\nfrom Tasks"
   },
   {
    "id": "r41",
