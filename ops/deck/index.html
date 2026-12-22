@@ -2531,6 +2531,7 @@ html.rel2 .tk-ch.tk-dot{min-width:0;width:14px;height:14px;padding:0;border-radi
 @keyframes elpop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}html.rel2 .el-pop{opacity:0;animation:elpop .3s ease forwards}
 html.rel2 .el-body:has(.el-pop) .el-ft,html.rel2 .scr:has(.el-pop) .el-fabw{opacity:0;animation:elpop .3s ease 1.5s forwards}
 html.rel2 .ta-bd.ta-dot{min-width:0;width:16px;height:16px;padding:0;font-size:0}
+.pen-none{display:flex;flex-direction:column;gap:6px;padding:24px 8px;text-align:center;color:#6b7080;font:400 14px var(--font-body)}.pen-none b{color:#222;font:600 16px var(--font-body)}
 html.rel2 .el-hcta{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:16px 16px 0;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#f3f4f7;color:#222;font:500 15px var(--font-body);text-align:left;cursor:pointer}
 html.rel2 .el-hcta span{flex:1}html.rel2 .el-hcta small{color:#6b7080;font-size:13px}html.rel2 .el-hcta::after{content:'';width:8px;height:8px;border:solid #6b7080;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
 html.rel2 .el-hcta svg{width:20px;height:20px}
@@ -5415,7 +5416,7 @@ function checklistDrawer(m){
 
 /* ───────── penalty: library details and phone flow ───────── */
 var PEN_R=[['Front brake pad','Worn out'],['Chain','Loose connector · Corroded'],['Rear tyre','Damaged']];/* sample faults when no assessment checklist ran in this flow */
-function penRows(){var ck=ckFaults();return ck.length?ck.map(function(f){return [f.n,f.r.join(' · ')]}):PEN_R}/* the faults marked during the assessment checklist */
+function penRows(){var ck=ckFaults();return ck.length?ck.map(function(f){return [f.n,f.r.join(' · ')]}):(REL>1?[]:PEN_R)}/* 22 Dec (S2): only what the checklist marked faulty; no stand-in rows *//* the faults marked during the assessment checklist */
 var PEN_COST={No:0,Minor:150,Major:450};
 var PEN_PHOTO=[['all','All penalties'],['mm','Minor and major'],['minor','Minor only'],['major','Major only'],['none','None'],['optional','Optional']];
 function penReq(c,lv){var p=kon(c,'photo');return p==='all'||(lv&&((p==='mm'&&(lv==='Minor'||lv==='Major'))||(p==='minor'&&lv==='Minor')||(p==='major'&&lv==='Major')))}
@@ -5440,10 +5441,10 @@ function penScreen(c){
   }).join('');
   var cpv=cpViewer(s);
   var sheet=s.sheet==='view'&&s.ph[s.vi]?'<div class="px-bd" data-pa="pensheetx"></div><div class="ck-sheet px-fs">'+pxX('pensheetx')+'<b>'+esc(PR[s.vi][0])+'</b><div class="pp-big" style="background-image:url('+img(PEN_SHOTS[(s.phn&&s.phn[s.vi]||0)%PEN_SHOTS.length])+')"></div><button type="button" class="pm-btn" data-pa="penphr" data-i="'+s.vi+'">Retake</button><button type="button" class="pm-btn" style="color:#B5432A!important;border-color:#B5432A" data-pa="penphx" data-i="'+s.vi+'">Remove</button></div>':s.sheet==='add'?'<div class="ck-sheet"><b>Add a penalty</b><p style="margin:0;color:#777;font-size:14px">What happens here is still to be defined.</p><button type="button" class="pm-btn" data-pa="pensheetx">Close</button></div>':'';
-  var pct=Math.round(done/n*100);
+  var pct=n?Math.round(done/n*100):100;
   return sbHTML()+'<div class="ck-stk"><div class="ck-hd"><button type="button" class="ck-back" data-pa="back" aria-label="Back">‹</button><p>'+BIKE.no+' <span>/ Mark penalties</span></p>'+moreDots()+'</div>'+
    '<div class="ck-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+done+'" aria-label="Penalty progress"><i style="width:'+pct+'%"></i></div>'+
-   '</div><div class="ck-body">'+penPhotos(s)+cards+(kon(c,'add')?'<button type="button" class="pen-add" data-pa="penadd">+ Add penalty</button>':'')+(cost?'<div class="pen-total"><span>Total penalty</span><b>₹'+total+'</b></div>':'')+
+   '</div><div class="ck-body">'+penPhotos(s)+(n?cards:'<div class="pen-none"><b>No faults marked in the checklist</b><span>Penalties come from the parts marked faulty during the assessment checklist.</span></div>')+(kon(c,'add')?'<button type="button" class="pen-add" data-pa="penadd">+ Add penalty</button>':'')+(cost?'<div class="pen-total"><span>Total penalty</span><b>₹'+total+'</b></div>':'')+
    '<button type="button" class="pm-cta ck-end" data-pa="penfinish"'+(done<n?' disabled':'')+'>Finish penalties</button></div>'+sheet+cpv;
 }
 function penSide(){
