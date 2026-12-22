@@ -6439,7 +6439,7 @@ function frScreen(c,s){
   var T=frToastHTML(!!s.sheet||!!s.menu)+(P.frPick&&!s.sheet?frPickSheet(c,s):'')+(s.menu?frMenuSheet(c,s):'');
   if(P.frAnim){var fa=P.frAnim;setTimeout(function(){if(P&&P.frAnim===fa)P.frAnim=null},500)}
   return sbHTML()+'<div class="ck-stk"><div class="fr-hd"><button type="button" class="fr-bk" data-pa="back" aria-label="Back">'+FR_ICON_BACK+'</button><span class="fr-t"><b>Resolve faults</b><small>'+BIKE.no+'</small></span><span class="ck-mw"><button type="button" class="ck-more" data-pa="rsmore" aria-label="More options">\u22EE</button></span></div><div class="ck-prog" role="progressbar" aria-label="Faults resolved" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+r+'"><i style="width:'+(n?Math.round(r/n*100):0)+'%"></i></div></div>'+
-   '<div class="fr-body"><div class="fr-list">'+(rows||'<p style="color:#888;padding:16px">No faults to resolve.</p>')+'</div><div class="fr-ft">'+(kon(c,'addf')?'<button type="button" class="pen-add" data-pa="fmadd">+ Add faults</button>':'')+(r+stuck>=n?'<button type="button" class="pm-cta ck-end" data-pa="fmfinish">Finish</button>':'')/* Finish shows only once every fault is resolved */+'</div></div>'+T+fmSheet(c,s)+(obWants(c,s)?obHTML(c,s):'')+(P.obList&&!s.sheet?obListSheet():'');
+   '<div class="fr-body"><div class="fr-list">'+(rows||'<p style="color:#888;padding:16px">No faults to resolve.</p>')+'</div><div class="fr-ft">'+((kon(c,'addf')||(REL>1&&isRes(c)))?'<button type="button" class="pen-add" data-pa="fmadd">+ Add faults</button>':'')+(r+stuck>=n?'<button type="button" class="pm-cta ck-end" data-pa="fmfinish">Finish</button>':'')/* Finish shows only once every fault is resolved */+'</div></div>'+T+fmSheet(c,s)+(obWants(c,s)?obHTML(c,s):'')+(P.obList&&!s.sheet?obListSheet():'');
 }
 (function(){
   var d=null;
@@ -6540,7 +6540,7 @@ function fmScreen(c){
   return sbHTML()+'<div class="ck-stk"><div class="ck-hd"><button type="button" class="ck-back" data-pa="back" aria-label="Back">‹</button><p>'+BIKE.no+'</p>'+moreDots()+'</div>'+
    
    (res?'<div class="ck-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+r+'" aria-label="Faults resolved"><i style="width:'+(n?Math.round(r/n*100):0)+'%"></i></div>':'')+
-   '</div><div class="ck-body">'+(rows?'<div class="fr-list fm-list">'+rows+'</div>':'<p style="color:#888">'+(res?'No faults to resolve.':'No faults marked yet.')+'</p>')+'<div class="fr-ft fm-ft">'+(kon(c,'addf')?'<button type="button" class="pen-add" data-pa="fmadd">+ Add faults</button>':'')+'<button type="button" class="pm-cta ck-end" data-pa="fmfinish"'+(kon(c,'reqres')&&res&&r<n?' disabled':'')+'>Finish</button></div></div>'+fmSheet(c,s);/* Add faults + Finish sit at the bottom, as in Resolve faults */
+   '</div><div class="ck-body">'+(rows?'<div class="fr-list fm-list">'+rows+'</div>':'<p style="color:#888">'+(res?'No faults to resolve.':'No faults marked yet.')+'</p>')+'<div class="fr-ft fm-ft">'+((kon(c,'addf')||(REL>1&&isRes(c)))?'<button type="button" class="pen-add" data-pa="fmadd">+ Add faults</button>':'')+'<button type="button" class="pm-cta ck-end" data-pa="fmfinish"'+(kon(c,'reqres')&&res&&r<n?' disabled':'')+'>Finish</button></div></div>'+fmSheet(c,s);/* Add faults + Finish sit at the bottom, as in Resolve faults */
 }
 function fmSide(){
   var c=P.cards[0];
@@ -7810,7 +7810,7 @@ function openPicker(){
 document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('#phone [data-pa="availpick"]')&&!document.getElementById('opspick')){e.stopPropagation();openPicker();return}/* 21 Dec: Availability's profile dropdown opens the switcher */
   var h=e.target.closest('#phone .hm-shift');if(h&&REL<2&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);/* Snapshot 2: the card opens Availability instead */
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='bf3350b06b54',pendingUI=false;
+var OPS_BUILD='21a368a8fbc2',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
