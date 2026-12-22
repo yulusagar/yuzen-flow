@@ -1419,7 +1419,7 @@
    "x": 510,
    "y": 3570,
    "w": 240,
-   "text": "Electrical faults\nLive rows by category: TEL · MCS · Motor · BMS\nRun electrical check button on top · History button under the list · Add faults floating button, bottom left\n“How to resolve electrical faults?” accordion"
+   "text": "Electrical faults\nLive rows by category: TEL · MCS · Motor · BMS\nRun electrical check button on top · History row under the list · Add faults floating button, bottom right (same as other FABs)\nRequest spare in the mark sheet only when the stage’s control is on (mechanics)\n“How to resolve electrical faults?” accordion"
   },
   {
    "id": "n101",
