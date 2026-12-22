@@ -2532,6 +2532,7 @@ html.rel2 .tk-ch.tk-dot{min-width:0;width:14px;height:14px;padding:0;border-radi
 html.rel2 .el-body:has(.el-pop) .el-ft,html.rel2 .scr:has(.el-pop) .el-fabw{opacity:0;animation:elpop .3s ease 1.5s forwards}
 html.rel2 .ta-bd.ta-dot{min-width:0;width:16px;height:16px;padding:0;font-size:0}
 .pen-none{display:flex;flex-direction:column;gap:6px;padding:24px 8px;text-align:center;color:#6b7080;font:400 14px var(--font-body)}.pen-none b{color:#222;font:600 16px var(--font-body)}
+html.rel2 .af-ro{margin:8px 24px 24px;color:#6b7080;font:400 14px var(--font-body)}
 html.rel2 .el-hcta{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:16px 16px 0;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#f3f4f7;color:#222;font:500 15px var(--font-body);text-align:left;cursor:pointer}
 html.rel2 .el-hcta span{flex:1}html.rel2 .el-hcta small{color:#6b7080;font-size:13px}html.rel2 .el-hcta::after{content:'';width:8px;height:8px;border:solid #6b7080;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
 html.rel2 .el-hcta svg{width:20px;height:20px}
@@ -5482,8 +5483,13 @@ function fmSync(s){
   var ck=ckFaults();
   s.faults=s.faults.filter(function(f){return !f.ck||ck.some(function(x){return x.n===f.n})});
   ck.forEach(function(x){var f=s.faults.filter(function(y){return y.n===x.n})[0];
-    if(!f)s.faults.push({n:x.n,r:x.r.slice(),ex:1,ck:1});
+    if(!f)s.faults.push({n:x.n,r:x.r.slice(),ex:REL>1?0:1,ck:1});/* 22 Dec (S2): 'existing' hides only earlier faults, never the checklist's */
     else if(f.ck)x.r.forEach(function(r){if(f.r.indexOf(r)<0)f.r.push(r)})});
+  if(REL>1){/* 22 Dec (S2): parts marked in Electrical faults (debug flow / Add faults) show in Mark faults too, under the catalogue name */
+    var em={},EL_NM={'Battery':'Battery pack','MCU':'Controller (MCU)','Motor':'Hub motor','Display unit':'Display'};
+    pAllCards().forEach(function(k){if(k.module!=='electrical')return;var es=P.st[k.id];if(es&&es.eaf)Object.keys(es.eaf).forEach(function(n){if(es.eaf[n].length)em[EL_NM[n]||n]=es.eaf[n]})});
+    s.faults=s.faults.filter(function(f){return !f.elx||em[f.n]});
+    Object.keys(em).forEach(function(n){var f=s.faults.filter(function(y){return y.n===n})[0];if(!f)s.faults.push({n:n,r:em[n].slice(),elx:1});else if(f.elx)f.r=em[n].slice();else em[n].forEach(function(r){if(f.r.indexOf(r)<0)f.r.push(r)})})}
 }
 function fmS(c){var s=pst(c.id);if(!s.faults){s.faults=clone(FM_EXIST);s.view='list';s.tabF='Recommended'}fmSync(s);return s}
 function fmShown(c,s){var ex=isRes(c)||kon(c,'existing');return s.faults.map(function(f,i){return {f:f,i:i}}).filter(function(x){return !x.f.ex||ex})}
@@ -5600,7 +5606,8 @@ function fmAddSheet(c,s){
   var head='<div class="af-hd'+(a.mode==='view'?' v':'')+'"><span class="fr-th'+(marked&&cur[0]==='Missing'?' d':'')+'">'+frThumb(n)+(marked?(cur[0]==='Missing'?FR_BADGE.miss:FR_BADGE.fault):'')+'</span><span class="fr-tx"><b>'+pnm(n,null)+'</b>'+(a.mode==='view'&&sub?'<small>'+esc(sub)+'</small>':a.mode==='edit'&&sub?'<small>'+esc(sub)+'</small>':'')+'</span></div>';
   var chips=function(){return '<div class="af-chips">'+FM_REASONS.concat(['Missing']).map(function(r){return '<button type="button" class="af-chip'+(a.r.indexOf(r)>=0?' on':'')+'" data-pa="afr" data-v="'+esc(r)+'">'+esc(r)+'</button>'}).join('')+'</div>'};
   var body,bar='';
-  if(a.mode==='view'){
+  if(a.mode==='view'&&REL>1&&c.module==='faults'&&rc&&!(rc.f.added||(kon(c,'delex')&&rc.f.ex&&!rc.f.ck&&!rc.f.elx))){body='<p class="af-ro">'+(rc.f.ck?'Change it in the checklist.':rc.f.elx?'Change it in Electrical faults.':'Marked earlier on this bike.')+'</p>'}/* 22 Dec (S2) */
+  else if(a.mode==='view'){
     body='<div class="af-list"><div class="af-row"><button type="button" class="af-act" data-pa="afedit">'+AF_ICON_EDIT+'Edit fault</button></div><div class="af-row"><button type="button" class="af-act neg" data-pa="afdel">'+FR_ICON_DEL+'Delete fault</button></div></div>';
   }else{
     var chg=a.mode==='mark'?a.r.length>0:(a.r.length>0&&a.r.join('|')!==cur.join('|'));
@@ -6473,7 +6480,7 @@ function fmScreen(c){
   var sh=fmShown(c,s),res=isRes(c),n=sh.length,r=sh.filter(function(x){return x.f.res}).length;
   var rows=sh.map(function(x){var f=x.f;
     var pp=pxP(pxS(c),f.n),miss=pp.miss||f.r.indexOf('Missing')>=0,done=res?(!!f.res&&f.res.act!=='Unresolved'&&!(f.res.act==='Replaced'&&!pp.recv)):true;
-    var sub=(f.res?f.res.act+' • ':'')+(f.r.filter(function(r){return r!=='Missing'}).join(' • ')||'Missing')+(f.ck?' • From checklist':'');
+    var sub=(f.res?f.res.act+' • ':'')+(f.r.filter(function(r){return r!=='Missing'}).join(' • ')||'Missing')+(f.ck?' • From checklist':f.elx?' • From electrical':'');
     return '<div class="fr-w"><button type="button" class="fr" data-pa="fmrow" data-i="'+x.i+'"><span class="fr-th'+(miss?' d':'')+'">'+frThumb(f.n)+(miss?FR_BADGE.miss:FR_BADGE.fault)+'</span>'+frSubs(sub,'<b>'+pnm(f.n,PART_QTY[pbase(f.n)]?(f.q||1):null)+'</b>')+'</button></div>'/* same row as Resolve faults: big thumbnail with the fault badge, name, reasons */}).join('');
   return sbHTML()+'<div class="ck-stk"><div class="ck-hd"><button type="button" class="ck-back" data-pa="back" aria-label="Back">‹</button><p>'+BIKE.no+'</p>'+moreDots()+'</div>'+
    

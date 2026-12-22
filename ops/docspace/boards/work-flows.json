@@ -6133,6 +6133,102 @@
    "from": "uavs2",
    "to": "uavs3",
    "label": "End, task open"
+  },
+  {
+   "id": "gmf1",
+   "type": "node",
+   "shape": "group",
+   "x": 0,
+   "y": 14500,
+   "w": 3000,
+   "h": 560,
+   "text": "Mark faults (fault marking roles)\nReview every fault on the bike and add any missing. Nothing is requested or resolved here."
+  },
+  {
+   "id": "nmf1",
+   "type": "node",
+   "shape": "start",
+   "x": 70,
+   "y": 14700,
+   "w": 240,
+   "text": "Open Mark faults\nTile badge 1 until Finish"
+  },
+  {
+   "id": "nmf2",
+   "type": "node",
+   "shape": "system",
+   "x": 420,
+   "y": 14680,
+   "w": 300,
+   "text": "List = one row per part\nChecklist faults • From checklist\nElectrical marks • From electrical\nEarlier faults (Show existing faults)\nAdded here"
+  },
+  {
+   "id": "nmf3",
+   "type": "node",
+   "shape": "step",
+   "x": 830,
+   "y": 14560,
+   "w": 280,
+   "text": "+ Add faults (FAB, bottom right)\nArea rail: Front · Middle · Rear · Electronics · Saddle\nSearch above 10 parts"
+  },
+  {
+   "id": "nmf4",
+   "type": "node",
+   "shape": "sheet",
+   "x": 1220,
+   "y": 14560,
+   "w": 280,
+   "text": "Mark sheet\nDamage · Worn out · Cuts · Loose · Not working · Missing\nCancel · Mark fault"
+  },
+  {
+   "id": "nmf5",
+   "type": "node",
+   "shape": "sheet",
+   "x": 830,
+   "y": 14830,
+   "w": 300,
+   "text": "Tap a row\nAdded here (or earlier + edit existing on): Edit fault · Delete fault (Undo)\nChecklist / electrical: read-only, change at source"
+  },
+  {
+   "id": "nmf6",
+   "type": "node",
+   "shape": "end",
+   "x": 1640,
+   "y": 14700,
+   "w": 240,
+   "text": "Finish (always enabled)\nBack to Tasks, tile Done"
+  },
+  {
+   "id": "amf1",
+   "type": "arrow",
+   "from": "nmf1",
+   "to": "nmf2"
+  },
+  {
+   "id": "amf2",
+   "type": "arrow",
+   "from": "nmf2",
+   "to": "nmf3",
+   "label": "addf on"
+  },
+  {
+   "id": "amf3",
+   "type": "arrow",
+   "from": "nmf3",
+   "to": "nmf4",
+   "label": "Tap a part"
+  },
+  {
+   "id": "amf4",
+   "type": "arrow",
+   "from": "nmf2",
+   "to": "nmf5"
+  },
+  {
+   "id": "amf5",
+   "type": "arrow",
+   "from": "nmf2",
+   "to": "nmf6"
   }
  ],
  "rel": 2
