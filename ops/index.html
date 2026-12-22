@@ -7573,7 +7573,7 @@ function dtTabDepth(id){var onSc=scDockOn();
   return 0}
 function dtBarOne(){var onSc=scDockOn(),sk=scDockCard(),tl=dashTabs(),on=P.scr==='job'?(onSc?'sc':'work'):P.tab,ix=Math.max(0,tl.map(function(t){return t[0]}).indexOf(on)),fr=P.dtLast==null||P.dtLast<0?ix:P.dtLast;P.dtLast=ix;P.dtIcB=P.dtIcB||{};
   return '<div class="dt-bar dt-one'+(P.scr==='job'?' jt':'')+'"><div class="dt-dock eq" role="tablist"'+(fr!==ix?' data-to="'+ix+'"':'')+' style="--n:'+tl.length+'"><i class="dt-pill" aria-hidden="true" style="--f:'+fr+';--t:'+ix+dtPill3(fr,ix,tl.length,tl,true,false)+'"></i>'+
-    tl.map(function(t){var id=t[0],sel=on===id,d=dtTabDepth(id),bk=sel&&d>0,was=!!P.dtIcB[id];P.dtIcB[id]=bk;var ic=(DT_IC3[id]||DT_IC[id]||''),lb=(id==='work'?(REL>1?'Tasks':'RnM home')/* 22 Dec (S2): the dock's first tab reads Tasks */:t[1])+new Array(d+1).join('/');
+    tl.map(function(t){var id=t[0],sel=on===id,d=dtTabDepth(id),bk=sel&&d>0,was=!!P.dtIcB[id];P.dtIcB[id]=bk;var ic=(DT_IC3[id]||DT_IC[id]||''),lb=(id==='work'?'Tasks'/* 22 Dec: the dock's first tab reads Tasks, both snapshots (asked) */:t[1])+new Array(d+1).join('/');
       return '<button type="button" role="tab" aria-selected="'+sel+'" class="dt-tab'+(sel?' on':'')+'" data-pa="'+(bk?'dtback':'tab')+'" data-v="'+id+'"'+(bk?' aria-label="Back"':'')+'><span class="dt-ic'+(bk?(was?' bk':' bkgo'):(was?' bkret':''))+'" aria-hidden="true"><svg class="dt-io" viewBox="0 0 24 24">'+ic+'</svg><svg class="dt-ib" viewBox="0 0 24 24">'+DT_BK_SVG+'</svg></span>'+(id==='sc'?dtScBadges(sk):'')+'<span>'+esc(lb)+'</span></button>'}).join('')+'</div></div>'}
 function dtBar(){if(DT_ONE&&APPV===3)return dtBarOne();if(DT_SPLIT&&APPV===3)return dtBarSplit();if(P.scr==='job'&&P.cur){var _ac=pcard();if(_ac&&isFm(_ac)&&pst(_ac.id).view==='add')return '';}/* 10 Dec: electrical Add faults keeps the bottom nav (Task//) *//* Add faults: no bottom nav, the header back returns */var _onSc=scDockOn(),_scSub=scDockSub(),deep=_onSc?(!!scFromTask()||_scSub):(P.scr==='job'||!!P.jobKeep),v3=APPV===3,in3=v3&&deep,none=false,/* inside a task Task stays selected; the back is its own button */_sk=scDockCard(),on=none?null:(P.scr==='job'?(_sk&&P.cur===_sk.id?'sc':'work'):P.tab),tl=dashTabs(),ix=Math.max(0,tl.map(function(t){return t[0]}).indexOf(on)),fr=P.dtLast==null||P.dtLast<0?ix:P.dtLast;
   if(none){ix=fr}var wasNone=!!P.dtNone,eqPrev=!!P.dtEq;P.dtLast=none?-1:ix;P.dtNone=none;P.dtEq=v3;/* V3: equal tabs in every view, so icons never shift when the selection moves */
@@ -7610,7 +7610,7 @@ function pgAnim(){if(!P||APPV!==3)return;var hm=P.scr==='home'||P.scr==='list';i
   sc.classList.add(A.c);sc.classList.toggle('pg-l1',!!A.l1);sc.style.setProperty('--pgd',(-el)+'ms');setTimeout(function(){sc.classList.remove('pg-in','pg-back','pg-l1')},380-el+20)}
 function dtAfter(){try{dtAfter0()}catch(e){}try{obPin()}catch(e){}try{pgAnim()}catch(e){console.warn('pgAnim',e)}}
 function dtAfter0(){if(!P)return;if(scDockOn()){var t0=document.querySelector(':is(#phone,#ckinline) .dt-tab[data-v="work"] span');if(t0&&!DT_ONE)t0.textContent=scFromTask()?dtKeptLbl():'Task';return}/* Spares keeps the task's trail as it was */if(P.scr==='job'){var g=dtSig();if(!g)return;var k=P.jStk||[];if(k.length&&k[0].split('|')[0]!==String(P.cur||''))k=[];var i=k.indexOf(g);if(i>=0)k.length=i+1;else k.push(g);P.jStk=k}else if(!P.jobKeep)P.jStk=null;
-  var t=document.querySelector(':is(#phone,#ckinline) .dt-tab[data-v="work"] span:not(.dt-ic)');if(t&&(P.scr==='job'||P.jobKeep))t.textContent=DT_ONE?(REL>1?'Tasks':'RnM home')+new Array(dtTabDepth('work')+1).join('/'):dtLbl()}
+  var t=document.querySelector(':is(#phone,#ckinline) .dt-tab[data-v="work"] span:not(.dt-ic)');if(t&&(P.scr==='job'||P.jobKeep))t.textContent=DT_ONE?'Tasks'+new Array(dtTabDepth('work')+1).join('/'):dtLbl()}
 /* 10 Dec trial: the Sparecard moves from the task header into the bottom nav. SC_DOCK=false puts it back in the header */
 var SC_DOCK=true;
 function scDockCard(){if(!SC_DOCK||APPV!==3||!P||!P.cards||!TK_APP_V3.partex)return null;return P.cards.filter(function(c){return c.module==='partex'})[0]||null}
@@ -7765,7 +7765,7 @@ function openPicker(){
 document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('#phone [data-pa="availpick"]')&&!document.getElementById('opspick')){e.stopPropagation();openPicker();return}/* 21 Dec: Availability's profile dropdown opens the switcher */
   var h=e.target.closest('#phone .hm-shift');if(h&&REL<2&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);/* Snapshot 2: the card opens Availability instead */
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='e57ddd6b5ff5',pendingUI=false;
+var OPS_BUILD='8e5357fa5392',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
