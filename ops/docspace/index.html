@@ -389,12 +389,12 @@ async function boot2(){
   boardName=decodeURIComponent(location.hash.slice(1))||(list[0]&&list[0].name)||'untitled';
   step('board '+boardName);try{B=await api('board/'+boardName)}catch(e){step('board missing: '+e.message);B={title:'Untitled board',recipes:{},items:[]};if(!list.some(l=>l.name===boardName))list.push({name:boardName,title:B.title});save(true)}
   B.recipes=B.recipes||{};B.items=B.items||[];
-  /* 22 Dec: the version is the viewer's pick (dropdown), default Version 1 (frozen), remembered in this browser */
-  try{B.rel=+(localStorage.getItem('ds-ver')||1)===2?2:1}catch(e){B.rel=1}
+  /* 22 Dec: the version is the viewer's pick (dropdown), default Version 2 (in progress), remembered in this browser */
+  try{B.rel=+(localStorage.getItem('ds-ver')||2)===1?1:2}catch(e){B.rel=2}
   const s=$('#boardSel');s.innerHTML=list.map(l=>`<option value="${esc(l.name)}">${esc(l.title)}</option>`).join('')+(STATIC?'':'<option value="__new">+ New board</option>');s.value=boardName;if(STATIC)$('#saveSt').textContent='View only';
   s.onchange=()=>{if(s.value==='__new'){location.hash='board-'+Date.now().toString(36)}else location.hash=s.value;location.reload()};
   window.__dsSetRel=v=>{v=+v===1?1:2;if(!B||v===(B.rel||2))return;B.rel=v;try{localStorage.setItem('ds-ver',v)}catch(e){}relPaint();toast('Showing Version '+B.rel+' · replaying screens');$('#reloadAll').click()};window.__dsRel=()=>B?(B.rel||2):2;
-  const rs=$('#relSw'),relPaint=()=>{rs.value=String(B.rel||1)};relPaint();window.__dsRelPaint=relPaint;rs.onchange=()=>window.__dsSetRel(rs.value);
+  const rs=$('#relSw'),relPaint=()=>{rs.value=String(B.rel||2)};relPaint();window.__dsRelPaint=relPaint;rs.onchange=()=>window.__dsSetRel(rs.value);
   const ti=$('#boardTitle');ti.value=B.title||'';ti.oninput=()=>{B.title=ti.value;save();paintPages()};
   /* 21 Dec: Pages panel (Figma-like): click opens a page, double-click renames it */
   const pg=$('#pgList');
