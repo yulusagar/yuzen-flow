@@ -402,7 +402,7 @@ async function boot2(){
       paintPages();toast('Page renamed')};
     sp.onkeydown=k=>{k.stopPropagation();if(k.key==='Enter'){k.preventDefault();fin(true)}else if(k.key==='Escape'){k.preventDefault();fin(false)}};sp.onblur=()=>fin(true)};
   $('#pgAdd').hidden=STATIC;if(LOCK&&!STATIC){$('#pgAdd').disabled=true;$('#pgAdd').classList.add('locked');$('#pgAdd').title='Adding pages is off for now'}$('#pgAdd').onclick=()=>{location.hash='board-'+Date.now().toString(36);location.reload()};
-  try{const v=JSON.parse(localStorage.getItem('ds-view-'+boardName));if(v&&v.z)V=v;else setTimeout(fit,60)}catch(e){setTimeout(fit,60)}
+  try{const v=JSON.parse(localStorage.getItem('ds-view-'+boardName));if(v&&v.z>=.02&&v.z<=8&&isFinite(v.x)&&isFinite(v.y))V=v;else setTimeout(fit,60)}catch(e){setTimeout(fit,60)}
   step('render');render();applyView();setMode(mode);cmInit();/* dev mode (Inspect) is the default tool */lastSaved=JSON.stringify(B);step('ready');try{window.parent.__shellRel&&window.parent.__shellRel()}catch(e){}
   if(HOST&&HOST.watch)HOST.watch(boardName,remoteBoard);
 }
@@ -429,7 +429,7 @@ function flyTo(id){const b=bbox(new Set([id]));if(!b)return;const r=vp.getBoundi
   T={z,x:(r.width-b.w*z)/2-b.x*z,y:Math.max(pad,(r.height-b.h*z)/2)-b.y*z},S0={...V},t0=performance.now();
   const step=now=>{const k=Math.min(1,(now-t0)/450),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;V.z=S0.z+(T.z-S0.z)*e;V.x=S0.x+(T.x-S0.x)*e;V.y=S0.y+(T.y-S0.y)*e;applyView();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 vp.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(!g)return;e.stopPropagation();e.preventDefault();flyTo(g.dataset.go)},true);
-function fit(){const b=bbox(sel.size?sel:null)||bbox();if(!b)return;const r=vp.getBoundingClientRect(),pad=90;const z=Math.min((r.width-pad*2)/b.w,(r.height-pad*2)/b.h,1.5);V.z=z;V.x=(r.width-b.w*z)/2-b.x*z;V.y=(r.height-b.h*z)/2-b.y*z;applyView()}
+function fit(){const b=bbox(sel.size?sel:null)||bbox();if(!b)return;const r=vp.getBoundingClientRect(),pad=Math.min(90,r.width/6,r.height/6);const z=Math.max(.05,Math.min((r.width-pad*2)/b.w,(r.height-pad*2)/b.h,1.5));/* 22 Dec: a narrow window gave a negative zoom */V.z=z;V.x=(r.width-b.w*z)/2-b.x*z;V.y=(r.height-b.h*z)/2-b.y*z;applyView()}
 $('#zoomPct').onclick=fit;
 $('#zIn').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1.25)};$('#zOut').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1/1.25)};
 
