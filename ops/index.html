@@ -1244,9 +1244,9 @@ html.mirror .ck-stk{top:0!important}
 @keyframes obPan{0%{background-size:115% auto;background-position:30% 72%}30%{background-size:135% auto;background-position:52% 58%}55%{background-size:190% auto;background-position:66% 47%}80%{background-size:285% auto;background-position:73% 43%}90%{background-size:300% auto;background-position:74% 42%}100%{background-size:300% auto;background-position:73.5% 42.5%}}
 .ob-stage .sc-cam .sc-cr i{transition:border-color .25s}.ob-stage .sc-cam.ob-lock .sc-cr i{border-color:#1DB954}.ob-stage .sc-cam.ob-go .sc-pl{opacity:0}
 :is(#phone,#ckinline) .sc-w{position:relative;display:block}
-.sc-torch{position:absolute;top:22px;right:22px;z-index:4;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sc-torch{position:absolute;top:22px;right:22px;z-index:4;width:40px;height:40px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.45);color:#fff!important;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .sc-torch svg{width:22px;height:22px}
-.sc-torch[aria-pressed="true"]{background:#FFD54A;color:#222}
+.sc-torch[aria-pressed="true"]{background:#FFD54A;border-color:#FFD54A;color:#222!important}
 .sc-w:has(>[disabled]) .sc-torch{display:none}
 .sc-w.torch-on>.sc-cam:not(.live),.sc-w.torch-on>.bs-vf{filter:brightness(1.55) saturate(.9)}
 /* 21 Dec (Snapshot 2): scanner viewports 60px taller */
@@ -3861,6 +3861,7 @@ function startPlay(mode,o){
   else if(o.pools){pools=clone(o.pools);dem=clone(o.demand||[]);cards=[].concat.apply([],pools.map(function(p){return p.cards})).concat(dem)}
   else cards=clone(o.cards);
   P={mode:mode,role:o.role||'Quality Associate',cards:cards,scr:mode==='module'?(supportFlow(cards[0])?'dash':'job'/* 14 Dec: module play opens on the task itself, no one-bike queue first */):'home',direct:!!o.direct,cur:mode==='module'?'pm1':null,tab:(mode==='module'&&cards[0].module==='info'?'info':mode==='module'&&cards[0].module==='device'?'ess':'work'),supp:o.supp||{},st:{},note:'',wf:o.wf||'',flag:o.flag||'',inline:!!o.inline,all:!!o.all,scope:o.scope||null,src:(mode==='module'&&o.card?{pm1:o.card.id}:{}),orig:{},confirm:null,pools:pools,demandCards:dem,pool:-1,ptab:'pend',chip:'all',fin:{},ongoing:null,cmdS:cmdInit(),init:{mode:mode,o:o}};
+  try{var od=JSON.parse(localStorage.getItem('ops-duty')||'null');if(od&&od.on){P.onDuty=true;P.dutyAt=od.at||Date.now();P.dutyAtL=od.l||''}}catch(e){}/* 22 Dec: duty survives a reload; the Doc space seeds it */
   cards.forEach(function(c){P.orig[c.id]=JSON.parse(JSON.stringify(c.knobs||{}))});Object.keys(P.supp||{}).forEach(function(k){var sc=P.supp[k];P.orig[sc.id]=JSON.parse(JSON.stringify(sc.knobs||{}))});
   phoneRender();livePush(mode,o);
 }
@@ -4855,8 +4856,8 @@ document.addEventListener('click',function(e){
    case 'avgo':P.dlg=null;P.scr='avail';break;
    case 'avail':P.scr='avail';break;
    case 'availback':P.scr='home';break;
-   case 'availstart':P.onDuty=true;P.dutyAt=Date.now();P.dutyAtL=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});break;
-   case 'availend':if(P.ongoing){P.dlg='avbusy';break}P.onDuty=false;P.dutyAt=null;break;/* a task still open: stay on duty until it is closed */
+   case 'availstart':P.onDuty=true;P.dutyAt=Date.now();P.dutyAtL=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});try{localStorage.setItem('ops-duty',JSON.stringify({on:1,at:P.dutyAt,l:P.dutyAtL}))}catch(e){}break;
+   case 'availend':if(P.ongoing){P.dlg='avbusy';break}P.onDuty=false;P.dutyAt=null;try{localStorage.removeItem('ops-duty')}catch(e){}break;/* a task still open: stay on duty until it is closed */
    case 'wbback':P.scr='home';break;
    case 'back':if(P.scr==='job'&&c&&P.st&&P.st[c.id]&&P.st[c.id].ea){pst(c.id).ea=false;pst(c.id).eas=null;break}if(P.scr==='alldm'){P.scr='alld';break}if(P.scr==='alld'){P.scr='home';break}if(P.scr==='dash')P.jobKeep=null;if(P.direct&&P.scr==='job'&&!(isFm(c)&&pst(c.id).view==='add')){pLeave('close');return}else if(P.scr==='job'&&isFm(c)&&pst(c.id).view==='add'){pst(c.id).view='list'}else if(P.scr==='job'&&c&&(c.module==='info'||c.module==='device')&&P.mode==='module'){P.scr='list'}else if(P.scr==='dash'&&P.mode==='module'&&!rowFlow(P.cards[0])){P=null}else P.scr=P.scr==='job'?'dash':P.scr==='dash'?'list':'home';break;
    case 'dashmore':{P.moreOpen=false;var cm=(P.cur&&P.scr==='job')?pcard():null;if(cm&&cm.module==='allocation'){toast('No options for Allocation yet');break}/* the task-menu options (Minimize, Partial closure, Discard) don\'t apply to Allocation */P.optOpen=true;break}
@@ -7764,7 +7765,7 @@ function openPicker(){
 document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('#phone [data-pa="availpick"]')&&!document.getElementById('opspick')){e.stopPropagation();openPicker();return}/* 21 Dec: Availability's profile dropdown opens the switcher */
   var h=e.target.closest('#phone .hm-shift');if(h&&REL<2&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);/* Snapshot 2: the card opens Availability instead */
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='448a646a33ea',pendingUI=false;
+var OPS_BUILD='1d5337718f58',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */

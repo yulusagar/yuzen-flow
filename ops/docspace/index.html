@@ -169,6 +169,15 @@ body.mode-arrow #vp{cursor:crosshair}
 /* panel */
 #side{width:300px;flex:none;display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);min-height:0}
 #panel{flex:1;min-height:0;background:var(--panel);overflow:auto;padding-bottom:40px}
+/* 22 Dec: comments panel: "How it works" folds and stays pinned to the panel's bottom */
+body.mode-comment #panel{padding-bottom:0;display:flex;flex-direction:column}
+body.mode-comment #panel>*{flex-shrink:0}/* a long list scrolls inside the panel; nothing squashes */
+.cm-how{margin-top:auto;position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px}
+.cm-how summary{cursor:pointer;font-weight:600;font-size:13px;list-style:none;display:flex;align-items:center;gap:6px}
+.cm-how summary::-webkit-details-marker{display:none}
+.cm-how summary::before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.cm-how[open] summary::before{transform:rotate(45deg)}
+.cm-how .hint{margin-top:8px}
 /* 21 Dec: Figma-like layout: Pages on the left, tool dock at the bottom, zoom at the top of the right panel */
 #zrow{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 12px 0 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub);flex:none}
 #zrow b{font-weight:600;color:var(--ink)}
@@ -194,6 +203,9 @@ body.mode-arrow #vp{cursor:crosshair}
 #pages .pg-top .brand b{color:var(--ink)}
 #pages .pg-foot{flex:none;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--line)}
 #pages .pg-tip{margin:0 4px 2px;font-size:11px;color:var(--sub)}
+/* 22 Dec: review-only lock: editing tools stay visible but greyed */
+button.locked,button.locked:hover{opacity:.32;cursor:not-allowed!important;background:none!important}
+body.ds-lock.mode-move #vp{cursor:grab}body.ds-lock.mode-move #vp.panning{cursor:grabbing}
 #pages .rel-seg{display:flex;height:32px;align-items:center;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
 #pages .rel-seg button{flex:1;height:24px;border:0;border-radius:99px;background:none;color:var(--sub);font-size:12px;white-space:nowrap;cursor:pointer}
 #pages .rel-seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
@@ -242,9 +254,52 @@ textarea.p-in{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-hei
 .st-row:hover{background:#F2F0FF}
 .st-row .n{color:var(--sub);font-size:11px}
 .st-row .s{font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1E1F24;color:#fff;padding:8px 14px;border-radius:8px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#1E1F24;color:#fff;padding:8px 14px;border-radius:8px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+
+/* 22 Dec: comments (Figma-like) */
+#dock .cm-vis{height:36px;min-width:40px;padding:0 8px;border:0;border-radius:9px;background:none;color:#3A3D46;display:flex;align-items:center;gap:4px;cursor:pointer;font:600 12px var(--ui)}
+#dock .cm-vis:hover{background:#F0F1F4}#dock .cm-vis svg{width:20px;height:20px}
+#dock .cm-vis .cv-off{display:none}#dock .cm-vis[aria-pressed="false"] .cv-off{display:inline}#dock .cm-vis[aria-pressed="false"]{color:#9EA2AE}
+#dock .cm-vis[hidden]{display:none}
+body:not(.cm-hide) #cmLayer{display:block}
+.cm-av img,.cm-pin b img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.cm-pin b{overflow:hidden}
+.cm-nav{display:flex;align-items:center;gap:2px;color:var(--sub);font-size:11.5px;font-variant-numeric:tabular-nums}
+.cm-when[title]{cursor:default}
+
+body.mode-comment #vp{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 25V12a9 9 0 1 1 9 9H3z' fill='%23fff' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") 2 26,crosshair}
+body.mode-comment .sc iframe,body.mode-comment .it{pointer-events:none}
+#cmLayer{position:absolute;left:0;top:0;width:0;height:0;z-index:30;display:none}
+body.mode-comment #cmLayer{display:block}
+.cm-pin{position:absolute;transform:translate(0,-100%) scale(calc(1 / var(--z,1)));transform-origin:0 100%;width:34px;height:34px;border-radius:17px 17px 17px 3px;background:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.28);display:grid;place-items:center;cursor:pointer;padding:0;pointer-events:auto}
+.cm-pin b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px/1 var(--ui)}
+.cm-pin.res{opacity:.55}
+.cm-pin.on{box-shadow:0 0 0 3px var(--acc),0 2px 8px rgba(0,0,0,.28)}
+.cm-pin i{position:absolute;top:-6px;right:-8px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#222;color:#fff;font:600 10px/16px var(--ui);font-style:normal;text-align:center}
+.cm-pop{position:fixed;z-index:60;width:320px;max-height:70vh;display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(16,24,40,.22),0 0 0 1px rgba(16,24,40,.08);font:13px/1.4 var(--ui);color:var(--ink)}
+.cm-pop .cm-hd{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line)}
+.cm-pop .cm-hd b{flex:1;font-weight:600;font-size:12px}
+.cm-ib{width:30px;height:30px;border:0;border-radius:6px;background:none;cursor:pointer;display:grid;place-items:center;color:var(--sub)}.cm-ib:hover{background:var(--bg);color:var(--ink)}.cm-ib svg{width:18px;height:18px}
+.cm-ib.done{color:#14AE5C}
+.cm-body{overflow:auto;padding:4px 0}
+.cm-msg{display:flex;gap:10px;padding:10px 14px}
+.cm-av{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px/1 var(--ui)}
+.cm-msg .cm-who{font-weight:600}.cm-msg .cm-when{color:var(--sub);font-size:11.5px;margin-left:6px}
+.cm-msg p{margin:2px 0 0;white-space:pre-wrap;word-break:break-word}
+.cm-in{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.cm-in input,.cm-in textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:13px/1.4 var(--ui);resize:none;outline:none}
+.cm-in input:focus,.cm-in textarea:focus{border-color:var(--acc)}
+.cm-in .cm-row{display:flex;justify-content:flex-end;gap:6px}
+.cm-btn{height:30px;padding:0 12px;border:0;border-radius:7px;background:var(--acc);color:#fff;font:600 12.5px var(--ui);cursor:pointer}.cm-btn:disabled{opacity:.45;cursor:default}
+.cm-btn.ghost{background:none;color:var(--sub)}
+.cm-tabs{display:flex;gap:4px;margin-bottom:10px}.cm-tabs button{flex:1;height:28px;border:1px solid var(--line);border-radius:7px;background:#fff;font:500 12px var(--ui);color:var(--sub);cursor:pointer}.cm-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cm-li{display:flex;gap:10px;padding:10px 8px;border-radius:8px;cursor:pointer}.cm-li:hover{background:var(--bg)}
+.cm-li .cm-t{flex:1;min-width:0}.cm-li .cm-t p{margin:2px 0 0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cm-li small{color:var(--sub)}
+.cm-note{font-size:11.5px;color:var(--sub);background:#FFF7E0;border-radius:8px;padding:8px 10px;margin-bottom:10px}
 </style></head>
+<script>/* 22 Dec: paste the Firebase web config here to make comments live for everyone (Firestore + anonymous auth). null = comments stay in this browser. */window.DS_FIREBASE=window.DS_FIREBASE||{apiKey:"AIzaSyDjdJqhy5YgRqbeO6VF-Ezu_5YyJCuOGsc",authDomain:"yuzen-docspace.firebaseapp.com",projectId:"yuzen-docspace",storageBucket:"yuzen-docspace.firebasestorage.app",messagingSenderId:"510804924554",appId:"1:510804924554:web:d7434a3685d3dd13157573"};</script>
 <body class="mode-inspect">
 <script>/* 18 Dec: app switcher (same behaviour as the deck's) */
 document.addEventListener('DOMContentLoaded',function(){const w=document.querySelector('.app-sw'),b=w.querySelector('.brand'),m=w.querySelector('.app-menu');
@@ -261,7 +316,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){e.stopPr
   <aside id="pages" aria-label="Pages"><div class="pg-top"><div class="app-sw"><!-- 18 Dec: app switcher; the same component sits in deck.html --><button class="brand" type="button" aria-haspopup="menu" aria-expanded="false" title="Switch app"><span class="hx"><i>y</i></span><div><b>Doc space</b><span>Boards of live screens</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="app-menu" role="menu" hidden><a role="menuitem" href="/dist/deck/"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="at"><b>Ops control deck</b><small>Modules, workflows, YC flows</small></span></a><a role="menuitem" href="#" aria-current="page"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="11" rx="1.5"/><rect x="14" y="9" width="7" height="11" rx="1.5"/><path d="M10 9.5h4" stroke-linecap="round"/></svg></span><span class="at"><b>Doc space</b><small>Boards of live screens</small></span></a></div></div></div><select id="boardSel" title="Board" hidden></select><input id="boardTitle" spellcheck="false" title="Board title" hidden><div class="pg-h">Pages<button type="button" id="pgAdd" title="Add page" aria-label="Add page">+</button></div><ul id="pgList"></ul><div class="pg-foot"><p class="pg-tip">Double-click a page to rename it.</p><div class="rel-seg" id="relSw" role="group" aria-label="Snapshot" title="Which snapshot this board's screens show"><button type="button" data-v="1" aria-pressed="false">Snapshot 1</button><button type="button" data-v="2" aria-pressed="true">Snapshot 2</button></div><button class="btn" id="reloadAll" title="Re-read the latest build and replay every screen">Reload screens</button><span id="saveSt"></span></div></aside>
   <div id="vp">
     <div id="world"><svg id="wires"><defs><marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1L10 6L2 11" fill="none" stroke="#003CE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g id="wg"></g></svg><div id="items"></div><div id="labels"></div><div id="gl"></div></div>
-    <div id="marq"></div>
+    <div id="marq"></div><div id="cmPop" class="cm-pop" hidden></div>
   </div>
   <aside id="side"><div id="zrow"><b>Zoom</b><span class="zc"><button type="button" id="zOut" title="Zoom out  −" aria-label="Zoom out">−</button><span id="zoomPct" title="Zoom to fit  ⇧1"></span><button type="button" id="zIn" title="Zoom in  +" aria-label="Zoom in">+</button></span></div><div id="panel"></div></aside>
 </main>
@@ -272,8 +327,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){e.stopPr
     <button data-mode="inspect" title="Inspect (dev handoff)  D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></button>
     <button data-mode="text" title="Text  T"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></svg></button>
     <button data-mode="node" title="Flow block: click to place  N"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="9" height="6" rx="1.5"/><path d="M17.5 12.5l3.5 3.5-3.5 3.5-3.5-3.5z"/><path d="M7.5 10v6h6.5" stroke-linecap="round"/></svg></button>
+    <button data-mode="comment" id="cmTool" title="Comment  C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 4 6.9L4 20l1.1-3.6A7.96 7.96 0 0 1 4 12z"/></svg></button>
     <button data-mode="arrow" title="Arrow: drag from one item to another  A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg></button>
   </div>
+  <span class="d-sep"></span>
+  <button type="button" id="cmVis" class="cm-vis" aria-pressed="true" title="Show comments on the board  ⇧C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 4 6.9L4 20l1.1-3.6A7.96 7.96 0 0 1 4 12z"/><path class="cv-off" d="M3 3l18 18"/></svg><span id="cmCount"></span></button>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -292,7 +350,7 @@ const insp={id:null,hover:null,pin:null,pinId:null,hl:[]};
 const uid=()=>'i'+Math.random().toString(36).slice(2,9);
 const item=id=>B.items.find(i=>i.id===id);
 const isTyping=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),m.length>40?5000:1600)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- board io ---------- */
@@ -300,6 +358,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const HOST=(()=>{try{return window.parent!==window&&window.parent.__dsHost||null}catch(e){return null}})();
 /* 21 Dec: the GitHub Pages copy (build_ops.py → dist/docspace/) is view-only: boards from boards/*.json, nothing saves */
 const STATIC=!HOST&&!!window.__DS_STATIC;
+/* 22 Dec: review-only Doc space. Move (V, drag pans), Dev mode (D) and Comments (C) stay on; every editing tool is shown but disabled. ?edit in the URL brings editing back. */
+const LOCK=!/[?&]edit\b/.test(location.search),LOCK_OK=new Set(['move','inspect','comment']);if(LOCK)document.addEventListener('DOMContentLoaded',()=>{document.body.classList.add('ds-lock');const t=document.querySelector('#pages .pg-tip');if(t)t.textContent='View and comment only. Drag to move around.'});
 async function api(p,opt){
   if(HOST){if(p==='boards')return HOST.list();const n=decodeURIComponent(p.slice(6));if(opt&&opt.method==='PUT')return HOST.put(n,JSON.parse(opt.body));const d=await HOST.get(n);if(!d)throw new Error('404');return d}
   if(STATIC){if(opt&&opt.method==='PUT')return {ok:true};const r=await fetch((p==='boards'?'boards/list':'boards/'+p.slice(6))+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
@@ -334,20 +394,20 @@ async function boot2(){
   const paintPages=()=>{pg.innerHTML=list.map(l=>{const on=l.name===boardName,t=on?(B.title||l.title):l.title;return `<li class="${on?'on':''}" data-n="${esc(l.name)}" title="${esc(t)}"><span class="pg-ck">${on?'✓':''}</span><span class="pg-t">${esc(t)}</span></li>`}).join('')};
   window.__dsPaintPages=paintPages;paintPages();
   let pgT=null;pg.onclick=e=>{const li=e.target.closest('li');if(!li||li.dataset.n===boardName||li.querySelector('[contenteditable="true"]'))return;clearTimeout(pgT);if(e.detail>1)return;pgT=setTimeout(()=>{location.hash=li.dataset.n;location.reload()},280)};/* wait a beat so a double-click can rename instead */
-  pg.ondblclick=e=>{clearTimeout(pgT);const li=e.target.closest('li');if(!li)return;if(STATIC){toast('View only: renaming is off here');return}
+  pg.ondblclick=e=>{clearTimeout(pgT);const li=e.target.closest('li');if(!li)return;if(STATIC||LOCK){toast('View only: renaming is off here');return}
     const sp=li.querySelector('.pg-t'),n=li.dataset.n,old=sp.textContent;sp.contentEditable='true';sp.focus();const r=document.createRange();r.selectNodeContents(sp);const g=getSelection();g.removeAllRanges();g.addRange(r);
     let done=false;const fin=async ok=>{if(done)return;done=true;sp.contentEditable='false';const t=sp.textContent.trim();if(!ok||!t||t===old){sp.textContent=old;return}
       const l=list.find(x=>x.name===n);if(l)l.title=t;const o=$('#boardSel').querySelector(`option[value="${CSS.escape(n)}"]`);if(o)o.textContent=t;
       if(n===boardName){B.title=t;ti.value=t;save()}else{try{const d=await api('board/'+encodeURIComponent(n));d.title=t;await api('board/'+encodeURIComponent(n),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})}catch(x){toast('Rename failed');if(l)l.title=old}}
       paintPages();toast('Page renamed')};
     sp.onkeydown=k=>{k.stopPropagation();if(k.key==='Enter'){k.preventDefault();fin(true)}else if(k.key==='Escape'){k.preventDefault();fin(false)}};sp.onblur=()=>fin(true)};
-  $('#pgAdd').hidden=STATIC;$('#pgAdd').onclick=()=>{location.hash='board-'+Date.now().toString(36);location.reload()};
+  $('#pgAdd').hidden=STATIC;if(LOCK&&!STATIC){$('#pgAdd').disabled=true;$('#pgAdd').classList.add('locked');$('#pgAdd').title='Adding pages is off for now'}$('#pgAdd').onclick=()=>{location.hash='board-'+Date.now().toString(36);location.reload()};
   try{const v=JSON.parse(localStorage.getItem('ds-view-'+boardName));if(v&&v.z)V=v;else setTimeout(fit,60)}catch(e){setTimeout(fit,60)}
-  step('render');render();applyView();setMode(mode);/* dev mode (Inspect) is the default tool */lastSaved=JSON.stringify(B);step('ready');try{window.parent.__shellRel&&window.parent.__shellRel()}catch(e){}
+  step('render');render();applyView();setMode(mode);cmInit();/* dev mode (Inspect) is the default tool */lastSaved=JSON.stringify(B);step('ready');try{window.parent.__shellRel&&window.parent.__shellRel()}catch(e){}
   if(HOST&&HOST.watch)HOST.watch(boardName,remoteBoard);
 }
 let saveT=null;
-function save(now){if(STATIC){$('#saveSt').textContent='View only · not saved';return}$('#saveSt').textContent='Saving…';clearTimeout(saveT);saveT=setTimeout(async()=>{saveT=null;if(HOST)B._edited=true;const j=JSON.stringify(B);try{lastSaved=j;await api('board/'+encodeURIComponent(boardName),{method:'PUT',headers:{'Content-Type':'application/json'},body:j});$('#saveSt').textContent='Saved'}catch(e){$('#saveSt').textContent='Save failed'}},now?0:500)}
+function save(now){if(LOCK)return;if(STATIC){$('#saveSt').textContent='View only · not saved';return}$('#saveSt').textContent='Saving…';clearTimeout(saveT);saveT=setTimeout(async()=>{saveT=null;if(HOST)B._edited=true;const j=JSON.stringify(B);try{lastSaved=j;await api('board/'+encodeURIComponent(boardName),{method:'PUT',headers:{'Content-Type':'application/json'},body:j});$('#saveSt').textContent='Saved'}catch(e){$('#saveSt').textContent='Save failed'}},now?0:500)}
 function checkpoint(){hist.push(JSON.stringify(B.items));if(hist.length>200)hist.shift();redoS=[]}
 function undo(){if(!hist.length)return;redoS.push(JSON.stringify(B.items));B.items=JSON.parse(hist.pop());sel.clear();render();save()}
 function redo(){if(!redoS.length)return;hist.push(JSON.stringify(B.items));B.items=JSON.parse(redoS.pop());sel.clear();render();save()}
@@ -355,6 +415,7 @@ function redo(){if(!redoS.length)return;hist.push(JSON.stringify(B.items));B.ite
 /* ---------- view ---------- */
 let viewT=null;
 function applyView(){
+  try{cmPlace()}catch(e){}
   world.style.transform=`translate(${V.x}px,${V.y}px) scale(${V.z})`;world.style.setProperty('--z',V.z);
   const g=24*V.z;vp.style.backgroundSize=`${g}px ${g}px`;vp.style.backgroundPosition=`${V.x}px ${V.y}px`;
   $('#zoomPct').textContent=Math.round(V.z*100)+'%';document.body.classList.toggle('far',V.z<.3);
@@ -445,6 +506,7 @@ vp.addEventListener('pointerdown',e=>{
   if(editing&&!e.target.closest('[contenteditable]'))document.activeElement&&document.activeElement.blur();
   if(e.button===1||spaceDown){startPan(e);return}
   if(e.button!==0)return;
+  if(LOCK){if(e.target.closest('.sc-rl,a,button'))return;if(mode==='move'){startPan(e);return}return}
   const t=e.target,lb=t.closest('.ar-lb'),hit=t.closest('.w-hit');
   if(lb||hit){const id=(lb||hit).dataset.id;if(!e.shiftKey)sel.clear();sel.add(id);render();return}
   const itEl=t.closest('.it'),id=itEl&&itEl.dataset.id;
@@ -490,7 +552,7 @@ function startArrow(e,from){const r0=rectOf(from),g=$('#wg'),tmp=document.create
   track(e,ev=>{const p=toWorld(ev.clientX,ev.clientY);tmp.setAttribute('d',`M${r0.x+r0.w/2} ${r0.y+r0.h/2}L${p.x} ${p.y}`)},ev=>{tmp.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY),to=t&&t.closest('.it')&&t.closest('.it').dataset.id;
     if(to&&to!==from){checkpoint();const a={id:uid(),type:'arrow',from,to,label:''};B.items.push(a);sel=new Set([a.id]);render();save();editLabel(a.id)}})}
 vp.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey)zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.01));else{V.x-=e.deltaX;V.y-=e.deltaY;applyView()}},{passive:false});
-vp.addEventListener('dblclick',e=>{const nd=e.target.closest('.nd');if(nd&&!e.target.closest('.ar-lb')){startEdit(nd.dataset.id);return}const lb=e.target.closest('.ar-lb');if(lb){editLabel(lb.dataset.id);return}const tx=e.target.closest('.tx');if(tx){startEdit(tx.dataset.id);return}const hit=e.target.closest('.w-hit');if(hit)editLabel(hit.dataset.id)});
+vp.addEventListener('dblclick',e=>{if(LOCK)return;const nd=e.target.closest('.nd');if(nd&&!e.target.closest('.ar-lb')){startEdit(nd.dataset.id);return}const lb=e.target.closest('.ar-lb');if(lb){editLabel(lb.dataset.id);return}const tx=e.target.closest('.tx');if(tx){startEdit(tx.dataset.id);return}const hit=e.target.closest('.w-hit');if(hit)editLabel(hit.dataset.id)});
 
 /* ---------- text editing ---------- */
 function placeCaretEnd(c){const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r)}
@@ -505,9 +567,11 @@ function editLabel(id){drawWires();const lb=$(`#labels .ar-lb[data-id="${id}"]`)
 /* ---------- keys ---------- */
 function onKey(e){
   if(isTyping(e.target)){if(e.key==='Escape'||(e.key==='Enter'&&(e.metaKey||e.ctrlKey)))e.target.blur();return}
+  if((CM.draft||CM.open)&&e.key.length===1&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const n=$('#cmPop #cmNm'),x=(n&&!n.value)?n:$('#cmPop #cmTx');if(x&&!$('#cmPop').hidden){x.focus();return}}/* 22 Dec: an open comment box takes typing straight away; the key lands in it instead of switching tools */
   if(e.code==='Space'){if(!spaceDown){spaceDown=true;vp.classList.add('panning')}e.preventDefault();return}
   const k=e.key.toLowerCase(),mod=e.metaKey||e.ctrlKey;
   if(mod&&e.key==='.'){e.preventDefault();toggleChrome();return}
+  if(LOCK&&mod&&(k==='z'||k==='d')){e.preventDefault();return}
   if(mod&&k==='z'){e.preventDefault();e.shiftKey?redo():undo();return}
   if(mod&&k==='d'){e.preventDefault();duplicate();return}
   if(mod&&(k==='='||k==='+')){e.preventDefault();const r=vp.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1.25);return}
@@ -515,7 +579,9 @@ function onKey(e){
   if(mod&&k==='0'){e.preventDefault();const r=vp.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1/V.z);return}
   if(mod)return;
   if(e.code==='Digit1'&&e.shiftKey){fit();return}
-  const M={v:'move',i:'interact',d:'inspect',t:'text',a:'arrow',n:'node'};if(M[k]){setMode(M[k]);return}
+  if(k==='c'&&e.shiftKey){cmSetVis(!CM.vis);return}
+  const M={v:'move',i:'interact',d:'inspect',t:'text',a:'arrow',n:'node',c:'comment'};if(M[k]){if(LOCK&&!LOCK_OK.has(M[k])){toast('Editing tools are off for now');return}setMode(M[k]);return}
+  if(LOCK){if(k==='escape'){if(insp.pin){const o=insp.pinId;insp.pin=null;insp.pinId=null;drawOv(o);panel()}else if(mode!=='move')setMode('move')}return}
   if(k==='backspace'||k==='delete'){delSel();e.preventDefault();return}
   if(k==='escape'){if(insp.pin){const o=insp.pinId;insp.pin=null;insp.pinId=null;drawOv(o);panel();return}sel.clear();if(mode!=='move')setMode('move');render();return}
   if(k==='enter'&&sel.size===1){const it=item([...sel][0]);if(it.type==='text'||it.type==='node')startEdit(it.id);else if(it.type==='arrow')editLabel(it.id);e.preventDefault();return}
@@ -525,9 +591,9 @@ function onKey(e){
 document.addEventListener('keydown',onKey);
 document.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;vp.classList.remove('panning')}});
 function toggleChrome(on){const b=document.body.classList.toggle('bare',on);try{localStorage.setItem('ds-bare',b?'1':'')}catch(e){}applyView();toast(b?'Panels hidden · ⌘. to show':'Panels shown')}
-function setMode(m){mode=m;document.body.classList.remove('mode-move','mode-interact','mode-inspect','mode-text','mode-arrow','mode-node');document.body.classList.add('mode-'+m);document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if(m!=='inspect'){insp.hover=null;insp.pin=null;insp.pinId=null;insp.hl=[];for(const id of frames.keys())drawOv(id)}
-  for(const [id,f] of frames)if(f.rec&&m!=='interact'){f.rec=false;update(els.get(id),item(id))}panel()}
-document.querySelectorAll('#tools button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function setMode(m){if(LOCK&&!LOCK_OK.has(m))m='move';mode=m;document.body.classList.remove('mode-move','mode-interact','mode-inspect','mode-text','mode-arrow','mode-node','mode-comment');document.body.classList.add('mode-'+m);document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if(m!=='inspect'){insp.hover=null;insp.pin=null;insp.pinId=null;insp.hl=[];for(const id of frames.keys())drawOv(id)}
+  for(const [id,f] of frames)if(f.rec&&m!=='interact'){f.rec=false;update(els.get(id),item(id))}if(m!=='comment'){CM.draft=null;CM.open=null}cmPaint();panel()}
+document.querySelectorAll('#tools button').forEach(b=>{if(LOCK&&!LOCK_OK.has(b.dataset.mode)){b.disabled=true;b.classList.add('locked');b.title=b.title.replace(/\s+\S$/,'')+' · off for now';return}b.onclick=()=>setMode(b.dataset.mode)});
 function delSel(){if(!sel.size)return;checkpoint();const gone=new Set(sel);B.items=B.items.filter(i=>!gone.has(i.id)&&!(i.type==='arrow'&&(gone.has(i.from)||gone.has(i.to))));sel.clear();render();save()}
 function duplicate(){const ids=[...sel].filter(i=>item(i).type!=='arrow');if(!ids.length)return;checkpoint();const map={},out=new Set();
   for(const id of ids){const c=JSON.parse(JSON.stringify(item(id)));c.id=uid();c.x+=40;c.y+=40;if(c.name)c.name+=' copy';map[id]=c.id;B.items.push(c);out.add(c.id)}
@@ -566,27 +632,53 @@ function shimFn(){var fe=window.frameElement,seed={};try{seed=JSON.parse(fe.data
   try{var st0=window.setTimeout;window.setTimeout=function(f,ms){var a=[].slice.call(arguments,2);ms=+ms||0;if(window.__dsBlock&&window.__dsBlock.indexOf(ms)>=0)return 0;/* a recipe can hold a state that a timer would end (e.g. the 4 s inventory auto-issue) */return st0.apply(window,[f,ms>40?Math.max(40,ms/4):ms].concat(a))}}catch(e){}
   try{document.addEventListener('DOMContentLoaded',function(){var c=document.createElement('style');c.textContent='*,*::before,*::after{transition-duration:1ms!important;transition-delay:0s!important;animation-duration:1ms!important;animation-delay:0s!important}';document.head.appendChild(c)})}catch(e){}
   window.__docspace=true}
-let APP=null,appP=null;
-function appUrl(force){if(HOST)return Promise.resolve('phone.html'+(force?'?t='+Date.now():''));if(APP&&!force)return Promise.resolve(APP);if(appP&&!force)return appP;
+let APP=null,appP=null,APPKEY='';
+/* 22 Dec: snapshot cache. A finished screen is saved (its DOM + the app's CSS) in IndexedDB, keyed by app build + screen recipe.
+   Next visit it shows at once as a still copy; a click with Interact swaps in the live app. A new build misses the cache. */
+const SNAP={db:null,css:new Map()};
+function snapDb(){if(SNAP.db)return SNAP.db;SNAP.db=new Promise((ok,no)=>{try{const r=indexedDB.open('ds-snap',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('s');d.createObjectStore('c')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});return SNAP.db}
+async function snapGet(st,k){try{const d=await snapDb();return await new Promise(ok=>{const q=d.transaction(st).objectStore(st).get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function snapPut(st,k,v){try{const d=await snapDb();await new Promise(ok=>{const t=d.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}}
+function hashStr(t){let h=2166136261;const n=t.length,step=Math.max(1,Math.floor(n/4000));for(let i=0;i<n;i+=step){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+n}
+function snapKey(it){return [APPKEY,B.rel||2,it.profile||'bc',it.yc||'def',it.duty||'on',it.vw||'',it.vh||'',JSON.stringify(expand(it.recipe||[]))].join('|')}
+async function snapCssUrl(){if(SNAP.css.has(APPKEY))return SNAP.css.get(APPKEY);const t=await snapGet('c',APPKEY);if(!t)return null;const u=URL.createObjectURL(new Blob([t],{type:'text/css'}));SNAP.css.set(APPKEY,u);return u}
+function snapTake(f){/* the screen as it looks now: body + html classes, input values, scroll offsets; no scripts */
+  const d=f.doc;const clone=d.body.cloneNode(true);
+  const live=[...d.body.querySelectorAll('*')],cl=[...clone.querySelectorAll('*')];
+  for(let i=0;i<live.length&&i<cl.length;i++){const a=live[i],b=cl[i];if(a.scrollTop||a.scrollLeft)b.setAttribute('data-dsst',a.scrollTop+','+a.scrollLeft);if((a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value)b.setAttribute('value',a.value);if(a.tagName==='INPUT'&&(a.type==='checkbox'||a.type==='radio')&&a.checked)b.setAttribute('checked','')}
+  clone.querySelectorAll('script,iframe,video').forEach(e=>e.remove());
+  const css=[...d.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+  return {html:clone.innerHTML,bodyCls:d.body.className,bodySty:d.body.getAttribute('style')||'',htmlCls:d.documentElement.className,htmlSty:d.documentElement.getAttribute('style')||'',css}}
+function snapDoc(sn,cssUrl,base){return '<!doctype html><html class="'+esc(sn.htmlCls)+'" style="'+esc(sn.htmlSty)+'"><head><meta charset="utf-8"><base href="'+esc(base)+'"><link rel="stylesheet" href="'+cssUrl+'"><style>*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent}</style></head><body class="'+esc(sn.bodyCls)+'" style="'+esc(sn.bodySty)+'">'+sn.html+
+  '<script>document.querySelectorAll("[data-dsst]").forEach(function(e){var p=e.getAttribute("data-dsst").split(",");e.scrollTop=+p[0];e.scrollLeft=+p[1]});document.addEventListener("pointerdown",function(ev){try{parent.__dsLive&&parent.__dsLive(frameElement)}catch(x){}},true)<\/script></body></html>'}
+window.__dsLive=ifr=>{if(mode!=='interact')return;for(const [id,f] of frames)if(f.iframe===ifr&&f.snap){status(id,'Going live…');loadFrame(id,true,true)}};
+function appUrl(force){if(HOST){if(!APPKEY||force)fetch('phone.html'+(force?'?t='+Date.now():''),{cache:force?'no-store':'default'}).then(r=>r.text()).then(t=>{APPKEY=hashStr(t)}).catch(()=>{});return Promise.resolve('phone.html'+(force?'?t='+Date.now():''))}if(APP&&!force)return Promise.resolve(APP);if(appP&&!force)return appP;
   const appBase=STATIC?new URL('../',location.href).href:location.origin+'/dist/';
   appP=fetch(appBase+'index.html?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('build not found');return r.text()}).then(t=>{
-    const head='<base href="'+appBase+'"><script>('+shimFn.toString()+')()<\/script>';APP=URL.createObjectURL(new Blob([head+t],{type:'text/html'}));return APP});return appP}
+    APPKEY=hashStr(t);const head='<base href="'+appBase+'"><script>('+shimFn.toString()+')()<\/script>';APP=URL.createObjectURL(new Blob([head+t],{type:'text/html'}));return APP});return appP}
 const Q=[];let active=0;
 function queueVisible(){if(!B)return;const r=vp.getBoundingClientRect(),m=900;const a=toWorld(r.left-m,r.top-m),b=toWorld(r.right+m,r.bottom+m);
   for(const it of B.items){if(it.type!=='screen')continue;const f=frames.get(it.id);if(f&&f.state)continue;if(it.x<b.x&&it.x+(it.w||390)>a.x&&it.y<b.y&&it.y+(it.h||844)>a.y){frames.set(it.id,{state:'queued'});Q.push(it.id);status(it.id,'Queued')}}pump()}
-function pump(){while(active<6&&Q.length){const id=Q.shift();if(!item(id))continue;active++;loadFrame(id).finally(()=>{active--;pump()})}}
+function pump(){while(active<6&&Q.length){const id=Q.shift();if(!item(id))continue;const fl=frames.get(id),force=!!(fl&&fl.forceLive);active++;loadFrame(id,false,force).finally(()=>{active--;pump()})}}
 function status(id,t,err){const el=els.get(id);if(!el)return;const s=el.querySelector('.sc-st');s.textContent=t||'';s.title=t||'';s.classList.toggle('err',!!err)}
-async function loadFrame(id,manual){
+async function loadFrame(id,manual,live){
   const it=item(id),el=els.get(id);if(!it||!el)return;let f=frames.get(id);if(!f||manual){f={rec:f&&f.rec};frames.set(id,f)}
   f.state='loading';status(id,'Loading…');
   let url;try{url=await appUrl()}catch(e){status(id,'Could not read /dist/index.html',true);f.state='error';return}
+  if(HOST&&!APPKEY)await sleep(400);
+  const key=APPKEY?snapKey(it):'';
+  if(key&&!manual&&!live&&!f.rec){const sn=await snapGet('s',key),cu=sn&&await snapCssUrl();
+    if(sn&&cu){const bd=el.querySelector('.sc-bd'),old=bd.querySelector('iframe,.sc-wait');const ifr=document.createElement('iframe');ifr.width=it.crop?(it.vw||390):(it.w||390);ifr.height=it.crop?(it.vh||844):(it.h||844);if(it.crop){ifr.className='sc-crop';ifr.style.left=-it.crop.x+'px';ifr.style.top=-it.crop.y+'px'}
+      f.iframe=ifr;f.snap=true;const base=HOST?new URL('./',location.href).href:(STATIC?new URL('../',location.href).href:location.origin+'/dist/');
+      await new Promise(res=>{ifr.onload=res;ifr.srcdoc=snapDoc(sn,cu,base);if(old)old.replaceWith(ifr);else bd.prepend(ifr)});
+      f.win=ifr.contentWindow;f.doc=ifr.contentDocument;attach(id,f);f.state='ready';status(id,'');drawMarks(id);setTimeout(()=>drawMarks(id),300);if(insp.id===id||insp.pinId===id)drawOv(id);return}}
   const bd=el.querySelector('.sc-bd'),old=bd.querySelector('iframe,.sc-wait');
-  const ifr=document.createElement('iframe');ifr.width=it.crop?(it.vw||390):(it.w||390);ifr.height=it.crop?(it.vh||844):(it.h||844);if(it.crop){ifr.className='sc-crop';ifr.style.left=-it.crop.x+'px';ifr.style.top=-it.crop.y+'px'}ifr.dataset.seed=JSON.stringify({'ops-sel2':JSON.stringify({yc:it.yc||'def',pid:it.profile||'bc'}),'ops-rel':String(B.rel||2)});
+  const ifr=document.createElement('iframe');ifr.width=it.crop?(it.vw||390):(it.w||390);ifr.height=it.crop?(it.vh||844):(it.h||844);if(it.crop){ifr.className='sc-crop';ifr.style.left=-it.crop.x+'px';ifr.style.top=-it.crop.y+'px'}const seed={'ops-sel2':JSON.stringify({yc:it.yc||'def',pid:it.profile||'bc'}),'ops-rel':String(B.rel||2)};if(it.duty!=='off')seed['ops-duty']=JSON.stringify({on:1,at:Date.now()-3600000,l:'9:00 AM'});/* 22 Dec: screens start On Duty unless the item shows the Off Duty state */ifr.dataset.seed=JSON.stringify(seed);
   f.iframe=ifr;
   await new Promise(res=>{ifr.onload=res;ifr.src=url;if(old)old.replaceWith(ifr);else bd.prepend(ifr)});
   f.win=ifr.contentWindow;f.doc=ifr.contentDocument;attach(id,f);
   try{status(id,'Starting app…');await waitReady(f);const steps=expand(it.recipe||[]);for(let i=0;i<steps.length;i++){status(id,`Step ${i+1}/${steps.length}`);await runStep(f,steps[i]).catch(e=>{throw new Error(`Step ${i+1} ${JSON.stringify(steps[i])}: ${e.message}`)})}
-    f.state='ready';status(id,'');drawMarks(id);[300,700,1500,3000,6000].forEach(t=>setTimeout(()=>drawMarks(id),t));/* pictures and fonts land late in the artifact: keep rings on their targets as the screen settles */try{f.doc.fonts&&f.doc.fonts.ready.then(()=>drawMarks(id));f.doc.addEventListener('load',()=>drawMarks(id),true);new f.doc.defaultView.ResizeObserver(()=>drawMarks(id)).observe(f.doc.body);let mt=0;const again=()=>{clearTimeout(mt);mt=setTimeout(()=>drawMarks(id),120)};new f.doc.defaultView.MutationObserver(again).observe(f.doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});f.doc.addEventListener('transitionend',again,true);f.doc.addEventListener('animationend',again,true)}catch(e){}}/* any later re-render or slide moves the rings with it */catch(e){f.state='error';status(id,e.message,true)}
+    f.state='ready';f.snap=false;status(id,'');if(key)setTimeout(()=>{try{if(f.state!=='ready'||f.snap||f.rec)return;const sn=snapTake(f);snapPut('c',APPKEY,sn.css);delete sn.css;snapPut('s',key,sn)}catch(e){}},1500);drawMarks(id);[300,700,1500,3000,6000].forEach(t=>setTimeout(()=>drawMarks(id),t));/* pictures and fonts land late in the artifact: keep rings on their targets as the screen settles */try{f.doc.fonts&&f.doc.fonts.ready.then(()=>drawMarks(id));f.doc.addEventListener('load',()=>drawMarks(id),true);new f.doc.defaultView.ResizeObserver(()=>drawMarks(id)).observe(f.doc.body);let mt=0;const again=()=>{clearTimeout(mt);mt=setTimeout(()=>drawMarks(id),120)};new f.doc.defaultView.MutationObserver(again).observe(f.doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});f.doc.addEventListener('transitionend',again,true);f.doc.addEventListener('animationend',again,true)}catch(e){}}/* any later re-render or slide moves the rings with it */catch(e){f.state='error';status(id,e.message,true)}
   if(insp.id===id||insp.pinId===id)drawOv(id);
 }
 function expand(steps,d=0){if(d>8)throw new Error('recipe loop');const out=[];for(const s of steps){if(s&&s.use){const r=B.recipes[s.use];if(!r)throw new Error('unknown recipe '+s.use);out.push(...expand(r,d+1))}else out.push(s)}return out}
@@ -610,7 +702,7 @@ async function runStep(f,s){
     if(!s.hold)d.dispatchEvent(new w.PointerEvent('pointerup',{...o,clientX:x+dx}));await sleep(T(s.after??1200))}
   if(s.eval){await (new w.Function('return (async()=>{'+s.eval+'\n})()'))();await sleep(T(s.after??300))}
 }
-$('#reloadAll').onclick=async()=>{try{await appUrl(true)}catch(e){toast('Could not read the build');return}Q.length=0;for(const [id,f] of frames)f.state=null;toast('Replaying screens from the latest build');queueVisible()};
+$('#reloadAll').onclick=async()=>{try{await appUrl(true)}catch(e){toast('Could not read the build');return}Q.length=0;for(const [id,f] of frames){f.state=null;f.forceLive=true}toast('Replaying screens from the latest build');queueVisible()};
 /* 21 Dec: + Screen removed from the dock on request */if($('#addScreen'))$('#addScreen').onclick=()=>{const r=vp.getBoundingClientRect(),p=toWorld(r.left+r.width/2,r.top+r.height/2);checkpoint();const it={id:uid(),type:'screen',x:Math.round(p.x-195),y:Math.round(p.y-422),w:390,h:844,name:'New screen',profile:'bc',recipe:[]};B.items.push(it);sel=new Set([it.id]);render();save()};
 
 /* ---------- frame hooks: inspect, record, keys ---------- */
@@ -623,7 +715,7 @@ function attach(id,f){
   d.addEventListener('mousemove',e=>{if(mode!=='inspect')return;if(insp.id!==id){const o=insp.id;insp.id=id;insp.hl=[];insp.hover=null;if(o)drawOv(o)}const t=pickAt(d,e.clientX,e.clientY,e.altKey)||e.target;if(insp.hover!==t){insp.hover=t;drawOv(id);schedPanel()}},true);
   d.addEventListener('mouseleave',()=>{if(mode==='inspect'&&insp.id===id){insp.hover=null;drawOv(id);schedPanel()}});
   d.addEventListener('scroll',()=>{if(mode==='inspect'&&(insp.id===id||insp.pinId===id))drawOv(id);drawMarks(id)},true);
-  d.addEventListener('keydown',e=>{if(isTyping(e.target))return;if(mode==='interact'){const k=e.key.toLowerCase();if(!(e.key.length===1&&'vidtan'.includes(k))&&e.key!=='Escape'&&!(e.metaKey||e.ctrlKey))return}onKey(e)},true);
+  d.addEventListener('keydown',e=>{if(isTyping(e.target))return;if(mode==='interact'){const k=e.key.toLowerCase();if(!(e.key.length===1&&'vidtanc'.includes(k))&&e.key!=='Escape'&&!(e.metaKey||e.ctrlKey))return}onKey(e)},true);
   d.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;vp.classList.remove('panning')}},true);
   d.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=f.iframe.getBoundingClientRect();zoomAt(r.left+e.clientX*V.z,r.top+e.clientY*V.z,Math.exp(-e.deltaY*.01))}},{passive:false,capture:true});
 }
@@ -713,9 +805,11 @@ function panel(){
   const P=$('#panel');if(!B)return;
   if(document.activeElement&&P.contains(document.activeElement)&&document.activeElement.matches('textarea,input'))return;
   if(mode==='inspect'){P.innerHTML=inspectPanel();wireInspect();return}
+  if(mode==='comment'){P.innerHTML=cmPanel();wireCmPanel();return}
   const its=[...sel].map(item).filter(Boolean);
   if(!its.length){P.innerHTML=sec(esc(B.title||'Board'),`<div class="hint">${B.items.filter(i=>i.type==='screen').length} live screens · ${B.items.filter(i=>i.type==='text').length} text blocks · ${B.items.filter(i=>i.type==='node').length} flow blocks · ${B.items.filter(i=>i.type==='arrow').length} arrows</div>`)+
-    sec('Tools',`<div class="hint"><kbd>V</kbd> Move · drag items, drag empty space to select, <kbd>Space</kbd>+drag or scroll to pan, <kbd>⌘</kbd>+scroll / pinch to zoom<br><kbd>I</kbd> Interact · click through the live app inside a screen<br><kbd>D</kbd> Inspect · hover for specs, click to select, hover another element for spacing<br><kbd>T</kbd> Text · click to add, double-click to edit<br><kbd>N</kbd> Flow block · click to place a screen, sheet, decision, start/end or group<br><kbd>A</kbd> Arrow · drag from one item to another, double-click the label to edit<br><kbd>⌘.</kbd> hide / show panels · <kbd>⌘Z</kbd> undo · <kbd>⌘D</kbd> duplicate · <kbd>⌫</kbd> delete · <kbd>⇧1</kbd> fit</div>`)+
+    (LOCK?sec('Tools',`<div class="hint"><kbd>V</kbd> Move · drag or scroll to move around, <kbd>⌘</kbd>+scroll / pinch to zoom<br><kbd>D</kbd> Dev mode · hover for specs, click to select, hover another element for spacing<br><kbd>C</kbd> Comment · click the board to pin one · <kbd>⇧C</kbd> show / hide comments<br><kbd>⇧1</kbd> fit · <kbd>⌘.</kbd> hide / show panels<br>Editing tools are off for now.</div>`):"")+(LOCK?"":
+sec('Tools',`<div class="hint"><kbd>V</kbd> Move · drag items, drag empty space to select, <kbd>Space</kbd>+drag or scroll to pan, <kbd>⌘</kbd>+scroll / pinch to zoom<br><kbd>I</kbd> Interact · click through the live app inside a screen<br><kbd>D</kbd> Inspect · hover for specs, click to select, hover another element for spacing<br><kbd>T</kbd> Text · click to add, double-click to edit<br><kbd>N</kbd> Flow block · click to place a screen, sheet, decision, start/end or group<br><kbd>A</kbd> Arrow · drag from one item to another, double-click the label to edit<br><kbd>⌘.</kbd> hide / show panels · <kbd>⌘Z</kbd> undo · <kbd>⌘D</kbd> duplicate · <kbd>⌫</kbd> delete · <kbd>⇧1</kbd> fit</div>`))+
     (STATIC?sec('Live source',`<div class="hint">Screens run the published Ops app and replay their steps on load, so they show its current UI. This copy is view only: changes made here aren't saved.</div>`):sec('Live source',`<div class="hint">Screens run the last build in <code>ops-app/dist</code>, made from <code>deck.html</code>. After a deck change run <code>python3 build_ops.py</code>, then <b>Reload screens</b>. Each screen replays its recipe on load, so it always shows the current UI.</div>`));return}
   if(its.length>1){P.innerHTML=sec(`${its.length} selected`,`<div class="p-h"><small>Align</small></div><div class="seg">${[['l','Left'],['ch','Centre'],['r','Right'],['t','Top'],['cv','Middle'],['b','Bottom']].map(([k,t])=>`<button data-al="${k}">${t}</button>`).join('')}</div><div class="p-h" style="margin-top:12px"><small>Distribute</small></div><div class="seg"><button data-al="dh">Horizontal gaps</button><button data-al="dv">Vertical gaps</button></div>`);
     P.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>align(b.dataset.al));return}
@@ -798,6 +892,114 @@ window.addEventListener('resize',()=>applyView());
 window.addEventListener('hashchange',()=>location.reload());
 try{if(localStorage.getItem('ds-bare'))document.body.classList.add('bare')}catch(e){}
 boot();
+/* ---------- 22 Dec: comments, Figma-like ----------
+   Comment tool (C): click the board to drop a pin, type, Post. Click a pin: the thread, replies, Resolve.
+   First comment asks for a name (kept on this device). Live for everyone when window.DS_FIREBASE holds a
+   Firebase web config (Firestore + anonymous auth); until then comments stay in this browser only. */
+const CM={list:[],open:null,draft:null,show:'open',be:null,ready:false,vis:(()=>{try{return localStorage.getItem('ds-cm-vis')!=='0'}catch(e){return true}})()};
+function cmSetVis(v){CM.vis=v;try{localStorage.setItem('ds-cm-vis',v?'1':'0')}catch(e){}document.body.classList.toggle('cm-hide',!v);const b=$('#cmVis');if(b){b.setAttribute('aria-pressed',String(v));b.title=(v?'Hide':'Show')+' comments on the board  ⇧C'}if(!v&&mode!=='comment'){CM.open=null;CM.draft=null}cmPaint()}
+const CM_COL=['#0D99FF','#9747FF','#F24E1E','#14AE5C','#FFA629','#E0359A','#0FA8A8','#6C5CE7'];
+const cmCol=n=>{let h=0;for(const c of String(n||'?'))h=(h*31+c.charCodeAt(0))>>>0;return CM_COL[h%CM_COL.length]};
+const cmIni=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';
+const cmName=()=>{try{return localStorage.getItem('ds-name')||''}catch(e){return ''}};
+const cmSetName=n=>{try{localStorage.setItem('ds-name',n)}catch(e){}};
+function cmWhen(t){const d=Date.now()-t,m=Math.round(d/60000);if(m<1)return 'just now';if(m<60)return m+'m ago';const h=Math.round(m/60);if(h<24)return h+'h ago';const dt=new Date(t);return dt.toLocaleDateString([],{day:'numeric',month:'short'})+', '+dt.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function cmLoad(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const CM_DOMAIN='yulu.bike';/* only Yulu Google accounts can see or post comments */
+async function cmBackend(){
+  const cfg=/[?&]cmlocal\b/.test(location.search)?null:window.DS_FIREBASE;/* ?cmlocal = test without the server */
+  if(cfg&&cfg.apiKey){
+    const V='https://www.gstatic.com/firebasejs/10.12.2/';
+    await cmLoad(V+'firebase-app-compat.js');await cmLoad(V+'firebase-auth-compat.js');await cmLoad(V+'firebase-firestore-compat.js');
+    if(!firebase.apps.length)firebase.initializeApp(cfg);
+    const auth=firebase.auth(),col=firebase.firestore().collection('docspace').doc(boardName).collection('threads');let unsub=null,cb0=null;
+    const be={live:true,uid:null,user:null,
+      signIn:async()=>{const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({hd:CM_DOMAIN,prompt:'select_account'});
+        try{await auth.signInWithPopup(pr)}catch(e){if(e&&e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')toast('Sign-in did not finish')}},
+      signOut:()=>auth.signOut(),
+      watch:cb=>{cb0=cb},
+      add:t=>col.add(Object.assign({uid:be.uid,email:be.user.email},t)),
+      reply:(id,r)=>col.doc(id).update({replies:firebase.firestore.FieldValue.arrayUnion(Object.assign({uid:be.uid},r))}),
+      resolve:(id,on,by)=>col.doc(id).update({resolved:on,resolvedBy:on?by:'',resolvedAt:on?Date.now():0})};
+    auth.onAuthStateChanged(u=>{
+      if(u&&!(u.email||'').toLowerCase().endsWith('@'+CM_DOMAIN)){toast('Use your Yulu Google account (@'+CM_DOMAIN+')');auth.signOut();return}
+      be.user=u||null;be.uid=u?u.uid:null;if(u&&u.displayName)cmSetName(u.displayName);
+      if(unsub){unsub();unsub=null}
+      if(u)unsub=col.orderBy('ts').onSnapshot(sn=>cb0&&cb0(sn.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>toast('Comments could not sync'));
+      else if(cb0)cb0([]);
+      cmPaint();if(mode==='comment')panel()});
+    return be;
+  }
+  const key='ds-cm-'+boardName,bc=('BroadcastChannel' in window)?new BroadcastChannel(key):null;let cbs=[];
+  const read=()=>{try{return JSON.parse(localStorage.getItem(key))||[]}catch(e){return []}};
+  const write=l=>{try{localStorage.setItem(key,JSON.stringify(l))}catch(e){}cbs.forEach(f=>f(l));if(bc)bc.postMessage(1)};
+  if(bc)bc.onmessage=()=>cbs.forEach(f=>f(read()));
+  return {live:false,uid:'local',user:{displayName:cmName()||'You'},
+    watch:cb=>{cbs.push(cb);cb(read())},
+    add:t=>{const l=read();l.push(Object.assign({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),uid:'local'},t));write(l)},
+    reply:(id,r)=>{const l=read(),t=l.find(x=>x.id===id);if(t){(t.replies=t.replies||[]).push(r);write(l)}},
+    resolve:(id,on,by)=>{const l=read(),t=l.find(x=>x.id===id);if(t){t.resolved=on;t.resolvedBy=on?by:'';t.resolvedAt=on?Date.now():0;write(l)}}};
+}
+const cmSigned=()=>!!(CM.be&&(!CM.be.live||CM.be.user));
+const cmPhoto=()=>(CM.be&&CM.be.live&&CM.be.user&&CM.be.user.photoURL)||'';
+const cmMe=()=>(CM.be&&CM.be.user&&CM.be.user.displayName)||cmName()||'';
+async function cmInit(){if(HOST){const b=$('#cmTool');if(b)b.remove();const v=$('#cmVis');if(v)v.hidden=true;return}
+  cmSetVis(CM.vis);$('#cmVis').onclick=()=>cmSetVis(!CM.vis);/* the artifact has its own comments */
+  try{CM.be=await cmBackend()}catch(e){console.error('comments',e);toast('Comments are offline');CM.be=null;return}
+  CM.ready=true;CM.be.watch(l=>{CM.list=l.slice().sort((a,b)=>a.ts-b.ts);const n=CM.list.filter(t=>!t.resolved).length,c=$('#cmCount');if(c)c.textContent=n?String(n):'';cmPaint();if(mode==='comment')panel()})}
+function cmLayer(){let l=$('#cmLayer');if(!l){l=document.createElement('div');l.id='cmLayer';world.appendChild(l)}return l}
+function cmVisible(){if(!CM.vis&&mode!=='comment')return [];return CM.list.filter(t=>CM.show==='all'||(CM.show==='open'?!t.resolved:t.resolved))}
+function cmPaint(){const l=cmLayer();
+  l.innerHTML=cmVisible().map((t,i)=>`<button type="button" class="cm-pin${t.resolved?' res':''}${CM.open===t.id?' on':''}" data-cm="${t.id}" style="left:${t.x}px;top:${t.y}px" aria-label="Comment by ${esc(t.name)}"><b style="background:${cmCol(t.name)}">${cmAv(t.name,t.photo)}</b>${(t.replies||[]).length?`<i>${(t.replies||[]).length+1}</i>`:''}</button>`).join('')+
+    (CM.draft?`<button type="button" class="cm-pin on" style="left:${CM.draft.x}px;top:${CM.draft.y}px"><b style="background:${cmCol(cmName()||'You')}">${esc(cmIni(cmName()||'+'))}</b></button>`:'');
+  cmPop()}
+function cmScreen(x,y){const r=vp.getBoundingClientRect();return {x:r.left+V.x+x*V.z,y:r.top+V.y+y*V.z}}
+function cmPlace(){const p=$('#cmPop');if(!p||p.hidden)return;const t=CM.draft||CM.list.find(c=>c.id===CM.open);if(!t){p.hidden=true;return}
+  const s=cmScreen(t.x,t.y),W=innerWidth,H=innerHeight;let x=s.x+30,y=s.y-20;if(x+330>W)x=s.x-340;if(y+p.offsetHeight>H-20)y=H-20-p.offsetHeight;p.style.left=Math.max(8,x)+'px';p.style.top=Math.max(8,y)+'px'}
+const CM_I={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const cmAv=(n,ph)=>ph?`<img src="${esc(ph)}" alt="" referrerpolicy="no-referrer">`:esc(cmIni(n));
+const cmFull=t=>new Date(t).toLocaleString([],{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+function cmMsg(n,t,txt,ph){return `<div class="cm-msg"><span class="cm-av" style="background:${cmCol(n)}">${cmAv(n,ph)}</span><div><span class="cm-who">${esc(n)}</span><span class="cm-when" title="${esc(cmFull(t))}">${esc(cmWhen(t))}</span><p>${esc(txt)}</p></div></div>`}
+function cmInput(ph,btn){const need=!(CM.be&&CM.be.live)&&!cmName();return `<div class="cm-in">${need?'<input id="cmNm" placeholder="Your name" maxlength="40" autocomplete="name">':''}<textarea id="cmTx" rows="2" placeholder="${ph}" maxlength="2000"></textarea><div class="cm-row"><button type="button" class="cm-btn" id="cmGo" disabled>${btn}</button></div></div>`}
+function cmPop(){const p=$('#cmPop');const t=CM.draft?null:CM.list.find(c=>c.id===CM.open);
+  if(mode!=='comment'||(!CM.draft&&!t)){p.hidden=true;p.innerHTML='';return}
+  const keep=p.querySelector('#cmTx'),kv=keep?keep.value:'',nm=p.querySelector('#cmNm'),nv=nm?nm.value:'',same=p.dataset.for===(CM.draft?'draft':t.id);
+  if(same&&keep&&document.activeElement&&p.contains(document.activeElement)&&p.dataset.n===String(t?((t.replies||[]).length+(t.resolved?'r':'')):'d')){cmPlace();return}/* don't wipe what is being typed */
+  p.dataset.for=CM.draft?'draft':t.id;p.dataset.n=t?String((t.replies||[]).length+(t.resolved?'r':'')):'d';
+  if(CM.draft)p.innerHTML=`<div class="cm-hd"><b>New comment</b><button type="button" class="cm-ib" data-cmx aria-label="Cancel">${CM_I.x}</button></div>`+cmInput('Add a comment','Post');
+  else{const vl=cmVisible(),ix=vl.findIndex(c=>c.id===t.id);p.innerHTML=`<div class="cm-hd"><b>${t.resolved?'Resolved'+(t.resolvedBy?' by '+esc(t.resolvedBy):''):'Comment'}</b>${vl.length>1&&ix>=0?`<span class="cm-nav"><button type="button" class="cm-ib" data-cmnav="-1" aria-label="Previous comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>${ix+1} / ${vl.length}<button type="button" class="cm-ib" data-cmnav="1" aria-label="Next comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></span>`:''}<button type="button" class="cm-ib${t.resolved?' done':''}" data-cmres aria-label="${t.resolved?'Reopen':'Resolve'}" title="${t.resolved?'Reopen':'Resolve'}">${CM_I.ok}</button><button type="button" class="cm-ib" data-cmx aria-label="Close">${CM_I.x}</button></div>`+
+    `<div class="cm-body">${cmMsg(t.name,t.ts,t.text,t.photo)}${(t.replies||[]).map(r=>cmMsg(r.name,r.ts,r.text,r.photo)).join('')}</div>`+cmInput('Reply','Reply')}
+  p.hidden=false;const tx=p.querySelector('#cmTx'),go=p.querySelector('#cmGo'),n2=p.querySelector('#cmNm');if(same){tx.value=kv;if(n2)n2.value=nv}
+  const ok=()=>{go.disabled=!(tx.value.trim()&&(cmMe()||(n2&&n2.value.trim())))};ok();tx.oninput=ok;if(n2)n2.oninput=ok;
+  tx.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!go.disabled)go.click();if(e.key==='Escape'){CM.draft=null;CM.open=null;cmPaint()}};if(n2)n2.onkeydown=e=>e.stopPropagation();
+  go.onclick=async()=>{const name=cmMe()||(n2&&n2.value.trim());if(!name)return;if(!(CM.be&&CM.be.live))cmSetName(name);const text=tx.value.trim();if(!text)return;go.disabled=true;tx.value='';/* clear first: the live update re-renders the box */
+    const wasDraft=CM.draft;
+    try{if(wasDraft){await CM.be.add({x:Math.round(wasDraft.x),y:Math.round(wasDraft.y),text,name,photo:cmPhoto(),ts:Date.now(),resolved:false,replies:[]});CM.draft=null;cmPaint()}else await CM.be.reply(t.id,{name,text,photo:cmPhoto(),ts:Date.now()})}
+    catch(e){console.error('comment',e);toast(e&&e.code==='permission-denied'?'Not saved: the comment rules refused it (rules need updating?)':'Not saved: '+((e&&(e.code||e.message))||'error'));const t2=$('#cmPop #cmTx');if(t2){t2.value=text;t2.dispatchEvent(new Event('input'))}}};
+  p.querySelector('[data-cmx]').onclick=()=>{CM.draft=null;CM.open=null;cmPaint()};
+  p.querySelectorAll('[data-cmnav]').forEach(b=>b.onclick=()=>{const vl=cmVisible(),ix=vl.findIndex(c=>c.id===CM.open);const n=vl[(ix+(+b.dataset.cmnav)+vl.length)%vl.length];if(n)cmGo(n.id)});
+  const rb=p.querySelector('[data-cmres]');if(rb)rb.onclick=()=>{const by=cmMe()||'Someone';CM.be.resolve(t.id,!t.resolved,by);if(!t.resolved&&CM.show==='open')CM.open=null};
+  requestAnimationFrame(()=>{cmPlace();if(!same){const f=()=>{const x=(n2&&!n2.value?n2:tx);if(x&&x.isConnected&&document.activeElement!==x)x.focus()};f();setTimeout(f,0);setTimeout(f,150)/* the board click's own focus lands after the box opens: focus again once it has */}})}
+function cmPanel(){const all=CM.list,open=all.filter(t=>!t.resolved),res=all.filter(t=>t.resolved),L=CM.show==='resolved'?res:CM.show==='all'?all:open;
+  if(CM.ready&&CM.be.live&&!CM.be.user)return sec('Comments','<div class="hint" style="margin-bottom:12px">Comments are for the Yulu team. Sign in with your Yulu Google account to see and add them.</div><button type="button" class="cm-btn" data-cmin style="width:100%;height:36px">Sign in with Google</button>');
+  const note=!CM.ready?'<div class="cm-note">Comments are loading…</div>':!CM.be.live?'<div class="cm-note">Comments are saved in this browser only. They go live for everyone once the comment server is connected.</div>':`<div class="hint" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="display:flex;align-items:center;gap:8px"><span class="cm-av" style="background:${cmCol(cmMe())};width:22px;height:22px">${cmAv(cmMe(),cmPhoto())}</span><b>${esc(cmMe())}</b></span><button type="button" class="cm-btn ghost" data-cmout>Sign out</button></div>`;
+  return sec('Comments',note+`<div class="cm-tabs"><button type="button" data-cms="open" class="${CM.show==='open'?'on':''}">Open · ${open.length}</button><button type="button" data-cms="resolved" class="${CM.show==='resolved'?'on':''}">Resolved · ${res.length}</button><button type="button" data-cms="all" class="${CM.show==='all'?'on':''}">All</button></div>`+
+    (L.length?L.slice().reverse().map(t=>`<div class="cm-li" data-cmgo="${t.id}"><span class="cm-av" style="background:${cmCol(t.name)}">${cmAv(t.name,t.photo)}</span><div class="cm-t"><b>${esc(t.name)}</b> <small title="${esc(cmFull(t.ts))}">${esc(cmWhen(t.ts))}${t.resolved?' · resolved':''}</small><p>${esc(t.text)}</p><small>${(t.replies||[]).length?((t.replies||[]).length+((t.replies||[]).length===1?' reply':' replies')):''}</small></div></div>`).join(''):'<div class="hint">No comments here yet. Click anywhere on the board to add one.</div>'))+
+    '<details class="cm-how"'+(window.__cmHow?' open':'')+' ontoggle="window.__cmHow=this.open"><summary>How it works</summary><div class="hint">Click the board to drop a pin and type. Click a pin to read the thread, reply, or resolve it (✓). <kbd>⌘</kbd>+<kbd>Enter</kbd> posts. Your name comes from your Yulu Google account.</div></details>'}
+function cmGo(id){const t=CM.list.find(c=>c.id===id);if(!t)return;const vr=vp.getBoundingClientRect();V.x=vr.width/2-t.x*V.z;V.y=vr.height/2-t.y*V.z;applyView();CM.draft=null;CM.open=t.id;cmPaint()}
+function wireCmPanel(){const P=$('#panel');const si=P.querySelector('[data-cmin]');if(si)si.onclick=()=>CM.be.signIn();const so=P.querySelector('[data-cmout]');if(so)so.onclick=()=>{CM.be.signOut();CM.open=null;CM.draft=null};P.querySelectorAll('[data-cms]').forEach(b=>b.onclick=()=>{CM.show=b.dataset.cms;cmPaint();panel()});
+  P.querySelectorAll('[data-cmgo]').forEach(r=>r.onclick=()=>cmGo(r.dataset.cmgo))}
+vp.addEventListener('pointerdown',e=>{if(e.button>0||spaceDown)return;if(e.target.closest&&e.target.closest('#cmPop')){e.stopPropagation();return}/* 22 Dec: clicks inside the comment box (Post, Resolve, typing) are not board clicks */const pin=e.target.closest&&e.target.closest('[data-cm]');
+  if(mode!=='comment'){if(!pin)return;e.stopPropagation();e.preventDefault();setMode('comment');CM.open=pin.dataset.cm;cmPaint();return}/* a pin is clickable from any tool */
+  e.stopPropagation();e.preventDefault();
+  if(!CM.ready){toast('Comments are still loading');return}
+  if(!cmSigned()){CM.be.signIn();return}
+  if(pin){CM.draft=null;CM.open=CM.open===pin.dataset.cm?null:pin.dataset.cm;cmPaint();return}
+  if(CM.open||CM.draft){CM.open=null;CM.draft=null;cmPaint();return}/* first click outside closes, like Figma */
+  const w=toWorld(e.clientX,e.clientY);CM.draft={x:w.x,y:w.y};cmPaint();
+  const fx=()=>{const n=$('#cmPop #cmNm'),x=(n&&!n.value)?n:$('#cmPop #cmTx');if(x&&CM.draft)x.focus()};addEventListener('pointerup',()=>{fx();setTimeout(fx,0)},{once:true,capture:true});addEventListener('click',()=>setTimeout(fx,0),{once:true,capture:true})/* focus again after the click finishes, whatever the press length */},true);
+/* cmInit() runs from boot2, once boardName is known */
+
 })();
 </script>
 </body></html>
