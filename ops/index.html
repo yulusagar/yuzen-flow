@@ -2565,6 +2565,21 @@ html.ds-on,html.ds-on body{overflow:hidden}
 .app-menu .at{display:flex;flex-direction:column;gap:2px;min-width:0}
 .app-menu .at b{font:600 14px var(--font-body);color:var(--ink)}
 .app-menu .at small{font-size:12px;color:var(--muted)}
+
+/* 22 Dec (Snapshot 2): Electrical faults: one Run check button on top, History button under the list, Add faults FAB bottom left */
+html.rel2 .el-top{padding:16px;background:#f3f4f7}
+html.rel2 .el-top .el-run{width:100%!important;max-width:none!important;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;border:1.5px solid #222;color:#222;border-radius:14px;background:#fff}
+html.rel2 .el-top .el-run i{background:#E4E9FF}
+html.rel2 .el-top .el-run .el-rnic{position:relative;width:34px;height:34px;flex:none}
+html.rel2 .el-top .el-run .el-rnic img{width:100%;height:100%;object-fit:contain}
+html.rel2 .el-top .el-run b{font:600 16px var(--font-body)}
+html.rel2 .el-top .el-run:disabled b{color:#003CE6}
+html.rel2 .el-hcta{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);margin:16px 16px 0;min-height:48px;border:1.5px solid #222;border-radius:12px;background:#fff;color:#222;font:600 15px var(--font-body);cursor:pointer}
+html.rel2 .el-hcta svg{width:20px;height:20px}
+html.rel2 :is(#phone,#ckinline) .el-body:has(.el-fabw){padding-bottom:170px!important}/* room so the list's end scrolls clear of the floating button */
+html.rel2 .el-fabw{position:sticky;bottom:112px;height:0;z-index:7;pointer-events:none}
+html.rel2 .el-fab{pointer-events:auto;position:absolute;left:16px;bottom:0;display:flex;align-items:center;gap:6px;height:52px;padding:0 20px 0 16px;border:0;border-radius:26px;background:#222;color:#fff;font:600 15px var(--font-body);box-shadow:0 6px 16px rgba(0,0,0,.28);cursor:pointer}
+html.rel2 .el-fab svg{width:22px;height:22px;color:#fff}
 </style>
 
 <header class="bar-top">
@@ -6646,6 +6661,7 @@ function elNew(c,s){var d=elDet(s);if(s.newHit||d.indexOf(EL_NEW)>=0)return;if(!
 function elLive(c,s){/* 15 Dec: every fault detected this session, in the order found; a resolved one stays, struck off. Reset list (⋮) clears the struck ones and runs the check again */
   var det=elDet(s),live=det.filter(function(i){return !s.r[i]});
   var grp=EL_CATS.map(function(k){var ix=det.filter(function(i){return EL_CAT[i]===k});return ix.map(function(i){return elRow(c,s,i)}).join('')}).join('');/* 16 Dec: still ordered by the handbook's categories, but no section headings: the category is each row's subheading */
+  if(REL>1)grp+='<button type="button" class="el-hcta" data-pa="eltab" data-v="hist">'+EL_TI_HIST+'<span>History</span></button>';/* 22 Dec (S2) */
   return det.length?grp+'<div class="el-hint'+(s.hint?' open':'')+'"><button type="button" class="el-hh" data-pa="elhint" aria-expanded="'+!!s.hint+'">'+EL_IC_INFO+'<span>How to resolve electrical faults?</span><svg class="el-hcv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="#717171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+(s.hint?'<ol>'+['Identify faulty parts','Mark faults','Replace part / fix issue','Run electrical check to resolve'].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ol>':'')+'</div>'/* 16 Dec: an accordion, collapsed by default *//* 16 Dec: helper steps under the list */:'<div class="sc-empty el-empty">'+(TK_APP_V3.electrical?'<img class="sc-ei" src="'+TK_APP_V3.electrical+'" alt="">':'')+'<b>No live electrical faults</b></div>'}/* 10 Dec: like the empty sparecard: grey picture + heading only */
 /* ───────── Add fault (10 Dec): electrical parts that could cause the live faults, the union of each fault's probable parts. Marked faults land in Resolve faults ───────── */
 var EL_AP=[["Battery", [0, 1, 2, 5, 7, 14, 15, 16, 17]], ["Battery connector", [0, 1, 5, 7, 14]], ["30A fuse", [0, 2]], ["Throttle", [0, 3]], ["Display unit", [3]], ["MCU", [0, 2, 3, 4, 5, 6, 7, 8, 9, 11, 15]], ["Motor", [0, 4, 9, 10, 11, 12, 13]], ["Motor connector", [4, 9, 10, 11]], ["IoT unit", [6]], ["Harness", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]];/* 15 Dec: Add faults lists the handbook parts linked to the live faults */
@@ -6669,6 +6685,7 @@ var EL_TI_RUN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" w
 var EL_TI_HIST='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4.5V8h3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.3l3 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var EL_TI_ADD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function elActs(c,s){var rc=kon(c,'recheck'),live=elDet(s).some(function(i){return !s.r[i]}),h='';
+  if(REL>1)return rc?'<div class="el-top">'+elRunBtn(c,s)+'</div>':'';/* 22 Dec (S2): one Run electrical check button on top; History sits under the list, Add faults is a floating button */
   if(rc)h+='<button type="button" class="af-tl el-tr" data-pa="elrerun"'+(s.run?' disabled':'')+'><span class="af-tl-b"><i style="width:'+(s.run||0)*10+'%"></i>'+(typeof EL_RUN_IC!=='undefined'?'<img class="el-tic" src="'+EL_RUN_IC+'" alt="">':EL_TI_RUN)+'</span><span class="af-tl-l">'+(s.run?'Checking… '+s.run*10+'%':'Run electrical check')+'</span></button>';
   h+='<button type="button" class="af-tl el-th" data-pa="eltab" data-v="hist"><span class="af-tl-b">'+EL_TI_HIST+'</span><span class="af-tl-l">History</span></button>';
   if(live)h+='<button type="button" class="af-tl el-ta" data-pa="ela"><span class="af-tl-b">'+EL_TI_ADD+'</span><span class="af-tl-l">Add faults</span></button>';
@@ -6691,7 +6708,7 @@ function el2Screen(c){var s=elS(c);elAuto(c,s);if(s.dbx!=null&&kon(c,'resolve'))
   elNew(c,s);var nl=elOpenN(s),open=elDet(s).filter(function(i){return !s.r[i]&&!(s.un&&s.un[i])}).length;
   /* 16 Dec: no Live/History tabs. The action tiles head the live list; History is a tile that opens its own page (back returns to the list) */
   var hist=s.etab==='hist',body=hist?elHistory(c,s):elActs(c,s)+elLive(c,s);
-  return sbHTML()+'<div class="ck-stk"><div class="fr-hd"><button type="button" class="fr-bk" data-pa="'+(hist?'eltab" data-v="live':'back')+'" aria-label="Back">'+FR_ICON_BACK+'</button><span class="fr-t"><b>'+(hist?'History':'Electrical faults')+'</b><small>'+(hist?'Electrical faults':BIKE.no)+'</small></span>'+moreDots()+'</div></div><div class="fr-body el-body">'+body+(s.etab==='live'?(open?'':'<div class="fr-ft el-ft"><button type="button" class="pm-cta ck-end" data-pa="ckfinish2">Finish</button></div>')/* 10 Dec: the re-run sits right below the live list; Finish stays at the bottom */:'')/* Finish only once every live fault is resolved or marked unresolved; the re-run sits at the bottom as the secondary button */+'</div>'+(s.etab==='live'?elSheet(c,s):'')+frToastHTML(s.esh2!=null)}
+  return sbHTML()+'<div class="ck-stk"><div class="fr-hd"><button type="button" class="fr-bk" data-pa="'+(hist?'eltab" data-v="live':'back')+'" aria-label="Back">'+FR_ICON_BACK+'</button><span class="fr-t"><b>'+(hist?'History':'Electrical faults')+'</b><small>'+(hist?'Electrical faults':BIKE.no)+'</small></span>'+moreDots()+'</div></div><div class="fr-body el-body">'+body+(s.etab==='live'?(open?'':'<div class="fr-ft el-ft"><button type="button" class="pm-cta ck-end" data-pa="ckfinish2">Finish</button></div>')/* 10 Dec: the re-run sits right below the live list; Finish stays at the bottom */:'')/* Finish only once every live fault is resolved or marked unresolved; the re-run sits at the bottom as the secondary button */+'</div>'+(REL>1&&!hist&&open&&kon(c,'resolve')?'<div class="el-fabw"><button type="button" class="el-fab" data-pa="ela" aria-label="Add faults">'+EL_TI_ADD+'<span>Add faults</span></button></div>':'')/* 22 Dec (S2): Add faults floats bottom left */+(s.etab==='live'?elSheet(c,s):'')+frToastHTML(s.esh2!=null)}
 /* the debug flow: three part checks as checklist cards; swipe right = working, left = not working (marks a fault on that part) */
 function elAdv(s,i,from){var n=(EL_DS[i]||[]).length,m=s.dm[i]||{},k;s.dc=s.dc||{};for(k=from+1;k<n;k++)if(m[k]==null){s.dc[i]=k;return}for(k=0;k<n;k++)if(m[k]==null){s.dc[i]=k;return}s.dc[i]=-1}
 function el2Debug(c,s){var i=s.dbx,e=ELEC[i],st=EL_DS[i]||[];
@@ -7765,7 +7782,7 @@ function openPicker(){
 document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('#phone [data-pa="availpick"]')&&!document.getElementById('opspick')){e.stopPropagation();openPicker();return}/* 21 Dec: Availability's profile dropdown opens the switcher */
   var h=e.target.closest('#phone .hm-shift');if(h&&REL<2&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);/* Snapshot 2: the card opens Availability instead */
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='8e5357fa5392',pendingUI=false;
+var OPS_BUILD='f6ad3bbae8b4',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */

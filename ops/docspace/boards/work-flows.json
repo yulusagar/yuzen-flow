@@ -1419,7 +1419,7 @@
    "x": 510,
    "y": 3570,
    "w": 240,
-   "text": "Electrical faults\nLive rows by category: TEL · MCS · Motor · BMS\nTiles: Run electrical check · History · Add faults\n“How to resolve electrical faults?” accordion"
+   "text": "Electrical faults\nLive rows by category: TEL · MCS · Motor · BMS\nRun electrical check button on top · History button under the list · Add faults floating button, bottom left\n“How to resolve electrical faults?” accordion"
   },
   {
    "id": "n101",
