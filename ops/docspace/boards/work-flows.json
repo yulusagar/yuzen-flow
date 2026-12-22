@@ -5926,7 +5926,7 @@
    "y": 420,
    "w": 1260,
    "h": 1160,
-   "text": "1 · Home · Workbench · UI\nThe Workbench shortcuts section is gone from Home (21 Dec, Snapshot 2). One Workbench row under My Tasks opens the full Workbench, which is empty for now: a back button and the title."
+   "text": "1 · Home · Workbench · UI\nThe Workbench shortcuts section is gone from Home (21 Dec in Snapshot 2, 22 Dec in Snapshot 1 too). One Workbench row under My Tasks opens the full Workbench, which is empty for now: a back button and the title. In Snapshot 2 the row is disabled while off duty; Snapshot 1 has no duty, so it is always on."
   },
   {
    "id": "uwbn0",

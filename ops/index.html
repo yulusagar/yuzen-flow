@@ -1709,7 +1709,7 @@ video.cam-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-
 .av-go{width:100%;height:48px;border:0;border-radius:2px;background:#30CDFD;color:#fff!important;font:600 20px/24px var(--font-body);cursor:pointer}
 .av-go.end{background:#fff;color:#222!important;border:1.5px solid #222}
 .av-tw{display:flex;align-items:center;gap:10px;margin:28px 4px 0;font:500 15px/20px var(--font-body);color:#717171}.av-tw svg{width:22px;height:22px;color:#555}.av-tw b{color:#222;margin-left:6px}
-html.rel2 .hm-main{flex:1 0 auto;min-height:calc(100% - 84px)}/* 21 Dec (Snapshot 2): no shortcuts below, so Home fills down to the tab bar: My Tasks and the Workbench row sit at the bottom */
+html .hm-main{flex:1 0 auto;min-height:calc(100% - 84px)}/* 21 Dec (Snapshot 2), 22 Dec also Snapshot 1: no shortcuts below, so Home fills down to the tab bar: My Tasks and the Workbench row sit at the bottom */
 .hm-hrow{margin:36px 24px 0;align-items:baseline}.hm-hrow .hm-h{margin:0}.hm-hrow>span{font:500 16px/20px var(--font-body);color:#717171}
 .hm-short{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 16px;padding:16px 24px 32px}
 .hm-short span{width:auto;gap:8px;font:500 12px/16px var(--font-body);color:#717171}
@@ -4022,7 +4022,7 @@ function homeScreen(){
   /* the main section fills the screen with My Tasks sitting at its bottom; the first row of shortcuts peeks above the tabs, the rest scroll */
   return sbHTML()+'<div class="hm-main"><div class="hm-shift" data-pa="'+(REL>1?'avail':'appvdlg')+'"><span class="hm-ico">'+HM_IC.pace+'</span><span>'+esc(P.role)+'</span><span class="hm-on'+(REL>1&&!P.onDuty?' off':'')+'">'+(REL>1&&!P.onDuty?'Off Duty':'On Duty')+'</span></div>'+/* 21 Dec (Snapshot 2): starts Off Duty; the card opens Availability */
    '<section class="hm-tasks'+(REL>1&&!P.onDuty?' hm-off':'')+'"><h4 class="hm-h">My Tasks</h4>'+(pools?'<div class="hm-grid">'+pools+'</div>':'<p class="hm-empty">No task pool is assigned to this profile yet.</p>')+'</section>'+
-   (REL>1?'<button type="button" class="hm-wb" data-pa="wb"'+(P.onDuty?'':' disabled aria-disabled="true" title="Start your day to use the Workbench"')+'><span>Workbench</span>'+WB_CHEV+'</button></div>':'</div>'+/* 21 Dec (Snapshot 2): the shortcuts section is gone; one Workbench row opens the full Workbench */
+   (true/* 22 Dec: the Workbench row is in Snapshot 1 too (asked); only S2 has duty, so only S2 disables it */?'<button type="button" class="hm-wb" data-pa="wb"'+(P.onDuty||REL<2?'':' disabled aria-disabled="true" title="Start your day to use the Workbench"')+'><span>Workbench</span>'+WB_CHEV+'</button></div>':'</div>'+/* 21 Dec (Snapshot 2): the shortcuts section is gone; one Workbench row opens the full Workbench */
    '<div class="hm-hrow"><h4 class="hm-h">Workbench shortcuts</h4><span>View all</span></div>'+
    '<div class="hm-short">'+sc.map(function(x){return '<span><i>'+x[1]+'</i>'+esc(x[0])+'</span>'}).join('')+'</div>')+
    hmTabs('home');
@@ -4336,7 +4336,7 @@ var APPV=3;/* v829: Version 3 is the only version. V1/V2 live on in archive/deck
 /* ── 17 Dec 2026: RELEASES. Version 1 = the app frozen on 17 Dec 2026 (copy in versions/v1-2026-12-17/). Every later change is Version 2 only, never both:
    CSS: start the selector with html.rel2     JS: if(REL>1){…}     then one line in versions/CHANGELOG.md.
    A screen that exists only in Version 2 adds its P.scr to REL_V2_ONLY: the switch is disabled there. Not APPV (old flag, fixed at 3). */
-var REL_V1='17 Dec 2026',REL_V2_ONLY={wb:1,avail:1};
+var REL_V1='17 Dec 2026',REL_V2_ONLY={avail:1};/* 22 Dec: wb is in both */
 var REL=(function(){try{if(localStorage.getItem('ops-rel')==='1')return 1}catch(e){}return 2})();
 function relLock(){return !!(P&&REL_V2_ONLY[P.scr])}
 function relLbl(v){return v===1?'Snapshot 1 · '+REL_V1:'Snapshot 2 · latest'}
@@ -7765,7 +7765,7 @@ function openPicker(){
 document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('#phone [data-pa="availpick"]')&&!document.getElementById('opspick')){e.stopPropagation();openPicker();return}/* 21 Dec: Availability's profile dropdown opens the switcher */
   var h=e.target.closest('#phone .hm-shift');if(h&&REL<2&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);/* Snapshot 2: the card opens Availability instead */
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='c4d2fc49906d',pendingUI=false;
+var OPS_BUILD='2b89f7b90fef',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */
