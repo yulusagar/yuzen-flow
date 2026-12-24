@@ -1,1 +1,1 @@
-{"versionCode": 11, "versionName": "0.9.2", "url": "https://yulusagar.github.io/yuzen-flow/ops/apk/YuluOps-0.9.2.apk", "notes": "Serial numbers on serialised parts, clear button on Fixed / False issue, Spares breadcrumb."}
+{"versionCode": 13, "versionName": "0.9.4", "url": "https://yulusagar.github.io/yuzen-flow/ops/apk/YuluOps-0.9.4.apk", "notes": "Enter debug flow in Electrical faults, Electrical never requests spares, Penalty reopens on a new fault, dated snapshot labels, design-system tweaks."}
