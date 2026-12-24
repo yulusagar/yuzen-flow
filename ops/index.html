@@ -2555,6 +2555,8 @@ html.ops body .hm-main .hm-shift{gap:16px;padding:8px 16px}
 html.ds-on main#app,html.ds-on #phone,html.ds-on #layer{display:none}
 html.ds-on .bar-top .bar-mid{visibility:hidden}
 #dsFrame[hidden]{display:none}
+#dgFrame,#hoFrame{position:fixed;left:0;right:0;bottom:0;top:var(--shell-h,58px);width:100%;height:calc(100% - var(--shell-h,58px));border:0;z-index:15;background:#fff}#dgFrame[hidden],#hoFrame[hidden]{display:none}
+html.dg-on main#app,html.dg-on #phone,html.dg-on #layer,html.ho-on main#app,html.ho-on #phone,html.ho-on #layer{display:none}html.dg-on .bar-top .bar-mid,html.ho-on .bar-top .bar-mid{visibility:hidden}html.dg-on,html.dg-on body,html.ho-on,html.ho-on body{overflow:hidden}/* 24 Dec: Design documentation, third app in the switcher */
 html.ds-on,html.ds-on body{overflow:hidden}
 .app-menu a{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;color:var(--ink);text-decoration:none}
 .app-menu a:hover{background:var(--surface2)}
@@ -2567,7 +2569,7 @@ html.ds-on,html.ds-on body{overflow:hidden}
 .app-menu .at small{font-size:12px;color:var(--muted)}
 
 /* 22 Dec (Snapshot 2): Electrical faults: one Run check button on top, History button under the list, Add faults FAB bottom left */
-html.rel2 .el-top{padding:16px;background:#f3f4f7}
+html.rel2 .el-top{padding:16px;background:#F7F7F7}
 html.rel2 .el-top .el-run{width:100%!important;max-width:none!important;box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;border:1.5px solid #222;color:#222;border-radius:14px;background:#fff}
 html.rel2 .el-top .el-run i{background:#E4E9FF}
 html.rel2 .el-top .el-run .el-rnic{position:relative;width:34px;height:34px;flex:none}
@@ -2576,7 +2578,7 @@ html.rel2 .el-top .el-run b{font:600 16px var(--font-body)}
 html.rel2 .el-top .el-run:disabled b{color:#003CE6}
 html.rel2 .el-pre{display:flex;flex-direction:column;gap:6px;padding:40px 24px;text-align:center;color:#6b7080;font:400 14px var(--font-body)}html.rel2 .el-pre b{color:#222;font:600 16px var(--font-body)}
 html.rel2 .el-ib{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:2px;border:0;border-radius:50%;background:none;cursor:pointer;flex:none}html.rel2 .el-ib.on{background:#E4E9FF}html.rel2 .el-ib svg{width:24px;height:24px}
-html.rel2 .el-ip{padding:14px 16px 16px;background:#F0F3FF;font:400 14px var(--font-body);color:#444}html.rel2 .el-ip b{display:block;font:600 15px var(--font-body);color:#222;margin-bottom:6px}html.rel2 .el-ip ol{margin:0;padding-left:22px;display:grid;gap:6px}
+html.rel2 .el-ip{padding:16px 16px 16px;background:#F0F3FF;font:400 14px var(--font-body);color:#444}html.rel2 .el-ip b{display:block;font:600 16px var(--font-body);color:#222;margin-bottom:6px}html.rel2 .el-ip ol{margin:0;padding-left:22px;display:grid;gap:6px}
 html.rel2 .tk-ch.tk-dot{min-width:0;width:14px;height:14px;padding:0;border-radius:50%;background:#E5322D}
 @keyframes elpop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}html.rel2 .el-pop{opacity:0;animation:elpop .3s ease forwards}
 html.rel2 .el-body:has(.el-pop) .el-ft,html.rel2 .scr:has(.el-pop) .el-fabw{opacity:0;animation:elpop .3s ease 1.5s forwards}
@@ -2586,29 +2588,481 @@ html.rel2 .af-ro{margin:8px 24px 24px;color:#6b7080;font:400 14px var(--font-bod
 html.rel2 :is(#phone,#ckinline) .pmc-dt{white-space:pre-line}
 html.rel2 .hm-art{display:block;width:64px;height:64px}html.rel2 .hm-art img{width:100%;height:100%;object-fit:contain}
 html.rel2 .ov-grabz{padding:8px 40px 6px}/* 22 Dec (S2): compact sheet handle */
-html.rel2 .tp-card{margin:16px 16px 0;padding:16px;border:1px solid #E6E8EE;border-radius:16px;background:#fff}
-html.rel2 .tp-r{display:flex;align-items:center;gap:8px}html.rel2 .tp-r b{flex:1;min-width:0;font:600 15px var(--font-body);color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.rel2 .tp-t{font:400 13px var(--font-body);color:#555;white-space:nowrap}
-html.rel2 .tp-bar{margin-top:12px;height:8px;border-radius:4px;background:#E6E8EE;overflow:hidden}html.rel2 .tp-bar i{display:block;height:100%;background:#00654F;border-radius:4px}
-html.rel2 .tp-card small{display:block;margin-top:6px;font:400 13px var(--font-body);color:#888}
+html.rel2 .tp-card{margin:16px 16px 0;padding:16px;border:1px solid #E8E8E8;border-radius:16px;background:#fff}
+html.rel2 .tp-r{display:flex;align-items:center;gap:8px}html.rel2 .tp-r b{flex:1;min-width:0;font:600 16px var(--font-body);color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.rel2 .tp-t{font:400 13px var(--font-body);color:#717171;white-space:nowrap}
+html.rel2 .tp-bar{margin-top:12px;height:8px;border-radius:4px;background:#E8E8E8;overflow:hidden}html.rel2 .tp-bar i{display:block;height:100%;background:#00654F;border-radius:4px}
+html.rel2 .tp-card small{display:block;margin-top:6px;font:400 13px var(--font-body);color:#919191}
 html.rel2 .v3l1-ic{width:40px;height:40px;flex:none;display:inline-flex}html.rel2 .v3l1-ic img{width:100%;height:100%;object-fit:contain}html.rel2 .v3l1 h3{flex:1;min-width:0;margin-left:8px}
-html.rel2 .v3sec{display:flex;flex-direction:column}html.rel2 .v3sec small{display:flex;align-items:center;gap:6px;font:400 13px var(--font-body);color:#888}
+html.rel2 .v3sec{display:flex;flex-direction:column}
+html.rel2 .v3tabhd>.v3ti{display:none}
+html.rel2 .af-tl-b{position:relative}html.rel2 .af-tl-x{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#003CE6;display:grid;place-items:center}html.rel2 .af-tl-x svg{width:14px;height:14px}
+/* 24 Dec (S2): one token per near-identical colour: tag/chip grey #E9E9EC -> Grey200 #E8E8E8, disabled FAB #C9CBD3 -> surface/disabled #DDDDDD, power-on green #1F9D55 -> surface/positive #00654F, paused amber #FFB020 -> caution #E07912 */
+html.rel2 .px2-n,html.rel2 .cp .cp-slide,html.rel2 .pq-src,html.rel2 .pq-src.s-swap,html.rel2 .pq-src.s-live,html.rel2 .pq-src.s-wh,html.rel2 .pq-src.s-plan{background-color:#E8E8E8}
+html.rel2 .pq-fab:disabled{background:#DDDDDD}
+html.rel2 .lk-light .ov-b[data-pa="ovpw"].lit,html.rel2 .ov-b[data-pa="ovpw"].lit{background:#00654F!important}
+html.rel2.av3 :is(#phone,#ckinline) .pq-foot .ov-mtx .l2::before{color:#E07912}
+html.rel2.av3 :is(#phone,#ckinline) .v3sch-t .v3t.a{background:#E07912}/* 24 Dec: section headers (Spares / Actions / Info) are name + bike number only; a stray module image rendered at full size and pushed the title under Inventory */html.rel2 .v3sec small{display:flex;align-items:center;gap:6px;font:400 13px var(--font-body);color:#919191}
 html.rel2 .v3ess{background:#fff!important;position:relative;z-index:2;box-shadow:0 1px 0 #E8E8E8}
 html.rel2 .v3l1{gap:2px}html.rel2 .v3l1 .rb{margin-right:0}html.rel2 .v3l1 h3{margin-left:6px}
 html.rel2 .mq2-th{width:44px;height:44px;flex:none;margin:0 8px}
-html.rel2 .el-hcta{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:16px 16px 0;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#f3f4f7;color:#222;font:500 15px var(--font-body);text-align:left;cursor:pointer}
+html.rel2 .el-dbgb{display:block;width:calc(100% - 32px);margin:16px 16px 0;height:48px;border:1.5px solid #222;border-radius:100px;background:#fff;color:#222;font:700 16px/20px var(--font-body);cursor:pointer}/* 24 Dec: Enter debug flow */
+html.rel2 .el-dbgp{display:flex;flex-direction:column;align-items:center;gap:8px;padding:64px 24px;text-align:center}html.rel2 .el-dbgp b{font:700 20px/28px var(--font-body);color:#222}html.rel2 .el-dbgp span{font:500 14px/20px var(--font-body);color:#717171}
+html.rel2 .el-hcta{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:16px 16px 0;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#F7F7F7;color:#222;font:500 16px var(--font-body);text-align:left;cursor:pointer}
 html.rel2 .el-hcta span{flex:1}html.rel2 .el-hcta small{color:#6b7080;font-size:13px}html.rel2 .el-hcta::after{content:'';width:8px;height:8px;border:solid #6b7080;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
 html.rel2 .el-hcta svg{width:20px;height:20px}
 html.rel2 :is(#phone,#ckinline) .el-body:has(.el-fabw){padding-bottom:170px!important}
 html.rel2 :is(#phone,#ckinline) .scr:has(.el-ft) .el-fabw{bottom:196px}html.rel2 :is(#phone,#ckinline) .scr:has(.el-fabw) .el-body:has(.el-ft){padding-bottom:250px!important}/* Finish showing: the FAB sits above it *//* room so the list's end scrolls clear of the floating button */
 html.rel2 .el-fabw{position:sticky;bottom:112px;height:0;z-index:7;pointer-events:none}
-html.rel2 :is(#phone,#ckinline) .el-fab{pointer-events:auto;position:absolute;right:16px;bottom:0;display:inline-flex;align-items:center;gap:8px;height:52px;margin:0;padding:0 20px 0 16px;border:1px solid #e2e5ec;border-radius:26px;background:#fff;color:#222;font:600 15px var(--font-body);box-shadow:0 6px 18px rgba(20,23,58,.14),0 1px 3px rgba(20,23,58,.08);white-space:nowrap;cursor:pointer}
+html.rel2 :is(#phone,#ckinline) .el-fab{pointer-events:auto;position:absolute;right:16px;bottom:0;display:inline-flex;align-items:center;gap:8px;height:52px;margin:0;padding:0 20px 0 16px;border:1px solid #E8E8E8;border-radius:26px;background:#fff;color:#222;font:600 16px var(--font-body);box-shadow:0 6px 18px rgba(20,23,58,.14),0 1px 3px rgba(20,23,58,.08);white-space:nowrap;cursor:pointer}
 html.rel2 :is(#phone,#ckinline) .el-fab svg{width:22px;height:22px}
+/* 24 Dec · Design-system alignment (Snapshot 2 only). Generated: every phone-UI rule that used an off-system value gets a same-specificity override (:where() adds none) with the DS value. Colours → DS semantic hex (e.g. #14172B→#222222 content/primary, #C2410C→#C13515 negative, #00674F→#00654F positive, #F3F4F7/#F5F5F5→#F7F7F7 surface/secondary, #E3E3E8/#E6E8EE/#EEE→#E8E8E8 border/primary, #BDBDBD→#B0B0B0, #333→#222, #555/#777→#717171, #888/#8A8A8A/#9AA0AE→#919191); font sizes 11/12.5→12, 15/17→16, 19→20; radius 10→12, 18→16; padding 14→16. Left alone (decision needed): blue CTA + 14px button radius, dock, part rail, choice tiles, 13px text, 12px spacing. */
+:where(html.rel2 :is(#phone,#ckinline)) .bar-ctl .ctl{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .bar-top .tab{padding:9px 16px 8px}
+:where(html.rel2 :is(#phone,#ckinline)) .brand span{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .tab{padding:10px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .btn{border-radius:12px;padding:8px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .def-bar{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .sel,:where(html.rel2 :is(#phone,#ckinline)) .txt{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .cf-rank{font:800 16px var(--font-display)}
+:where(html.rel2 :is(#phone,#ckinline)) .cf-row .k{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .scn{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .cf-people .pr{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .back{border-radius:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pill{padding:4px 16px 4px 5px}
+:where(html.rel2 :is(#phone,#ckinline)) .pill b{font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .chip{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .part{padding:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .tag{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .shots img.row{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .empty-note{padding:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .felt-top{padding:16px 22px 18px}
+:where(html.rel2 :is(#phone,#ckinline)) .gstep{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .gtitle{font:700 16px var(--font-display)}
+:where(html.rel2 :is(#phone,#ckinline)) .people-key{padding:10px 22px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .yc-item{padding:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-sb{padding:16px 26px 6px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-card{padding:12px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-cta{font:700 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-btn{padding:9px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-sq{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .mq-step button.mq-del{border-color:#C13515;color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-big{border-radius:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-pan{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-sec h4,:where(html.rel2 :is(#phone,#ckinline)) .ia-inv h4{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-n{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-btn{padding:0 16px;border-radius:16px;background:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-pan .fr-th.ia-th{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-pan .ia-th .fr-ini{font:700 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-oos .ia-t small{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-oos .ia-btn[disabled]{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-btn.alt{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-hd p span{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-tabs{border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-tab{padding:16px 16px 12px;font:500 16px var(--font-body);color:#919191!important}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-skip{color:#717171!important;font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-d{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .mn-lang .lng{border-radius:12px}
+:where(html.rel2) :is(#phone,#ckinline) .pmc .pmc-img.fit img{padding:16px}
+:where(html.rel2) :is(#phone,#ckinline) .pmc-d{color:#717171}
+:where(html.rel2) :is(#phone,#ckinline) .pmc-h b{font:600 16px/20px var(--font-body)}
+:where(html.rel2) :is(#phone,#ckinline) .ck-swp .ck-card.ck-swc{border-color:#E8E8E8}
+:where(html.rel2) :is(#phone,#ckinline) .pmt-n{color:#717171}
+:where(html.rel2) :is(#phone,#ckinline) .pmt-n b{color:#222222}
+:where(html.rel2) :is(#phone,#ckinline) .pma-i{border-radius:12px}
+:where(html.rel2) :is(#phone,#ckinline) .pma-t b{font:600 16px/20px var(--font-body)}
+:where(html.rel2) :is(#phone,#ckinline) .pmc-act button{font:600 16px var(--font-body)}
+:where(html.rel2) :is(#phone,#ckinline) .pmc .pmc-f{color:#C13515!important}
+:where(html.rel2) :is(#phone,#ckinline) .pm-svc b{font:600 16px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-seg button{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-f{color:#C13515!important}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-f i{background:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-g{color:#00654F!important}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-g i{background:#00654F}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-row{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-rv span{font:700 16px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-rv.f{background:#FCEBE5;color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-rv.f i{background:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .ia-mmh b{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .ov-vcard{padding:0 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .lk-light .ov-b[data-pa="ovpw"].lit,:where(html.rel2 :is(#phone,#ckinline)) .ov-b[data-pa="ovpw"].lit{background:#00654F!important}
+:where(html.rel2 :is(#phone,#ckinline)) .ov-pair .ov-b.ov-sg{padding:0 16px 0 10px}
+:where(html.rel2 :is(#phone,#ckinline)) .ov-pair .ov-b.ov-sg.lit{background:var(--ink,#222222)!important}
+:where(html.rel2 :is(#phone,#ckinline)) .ov-mini:active{background:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-top .l b{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-top .l small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-top .r{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-top .bs-sic{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .bs-demo2 button{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-bx{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-bx b{font:700 16px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-scan{padding:20px 16px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-scan>b{font:600 16px/22px var(--font-display)}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-wt{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .bk-n{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .ess-wb .hm-h{font:600 16px/24px var(--font-display)!important}
+:where(html.rel2 :is(#phone,#ckinline)) .tk-card.done{border:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .tk-ch.pt{color:#E07912!important}
+:where(html.rel2 :is(#phone,#ckinline)) .tk-nm .tk-ok{background:#00654F}
+:where(html.rel2 :is(#phone,#ckinline)) .tk-ch{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .tk-ch.ok{color:#00654F}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-th{border-radius:12px;background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-row b{font:500 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-row small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-st.f{background:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-sk{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-trow{border-top:1px solid #E8E8E8;padding:16px 4px}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-trow small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-art{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-pen{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-pen small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .acc-h{padding:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .acc-b{padding:0 16px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-cnt{color:#717171;border-top:6px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .pen-cost{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .pen-add{padding:16px;color:#717171!important;font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pen-total{border-top:1px solid #E8E8E8;font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pt-h{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-stick{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-band{border:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-band span{border-right:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-band b,:where(html.rel2 :is(#phone,#ckinline)) .ib-stats b{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-band small,:where(html.rel2 :is(#phone,#ckinline)) .ib-stats small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-stats div{background:#F7F7F7;border:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-last small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-row{padding:16px 0;border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-row small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-tabs{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-tabs span{padding:10px 0 16px;color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-hd{padding:6px 16px 4px}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-hd p span{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-body{padding:0 16px 12px}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-vit{border:2px solid #E8E8E8;border-radius:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-vrow>span,:where(html.rel2 :is(#phone,#ckinline)) .cm-vrow>.cm-conn{border-right:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-vrow small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-vrow b{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-v2{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-v2>span{border-right:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-t{padding:16px 6px}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-t small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .cm-t.span2{padding:12px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .rack-t{padding-left:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .rack-t .chv{font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .rchip b{font:600 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .play-menu h5{font:700 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-opt{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-opt small{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .pq .pm-sb{padding:16px 26px 4px}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-shift{padding:12px 16px;background:#F7F7F7;font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-on{font:600 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-h{font:600 16px var(--font-display)}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-card{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-card small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-empty{background:#F7F7F7;color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-hrow>span{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-short{padding:6px 20px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-short span{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-short i{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-tabs{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-tabs span{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-bar{padding:8px 16px;border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-tabs{border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-tabs button{color:#919191!important}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-chips{padding:10px 16px;border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-row{border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-row.hl{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-row .l small{font-size:12px;color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-row em.red{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-row .r small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-none{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-foot .ov-mini{padding:16px 16px 16px}
+.av3:where(.rel2) :is(#phone,#ckinline) .pq-foot .ov-mtx .l1{font:600 16px/22px var(--font-body)}
+.av3:where(.rel2) :is(#phone,#ckinline) .pq-foot .ov-mex{padding:0 18px 0 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-mini{padding:16px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-mini>span{font:500 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-mini small{font-size:12px;color:#B0B0B0}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-avg{padding:12px 16px 16px;background:#F7F7F7;color:#717171;font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .tip-i{font:700 12px/1 var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .lcard .cf-top .mi,:where(html.rel2 :is(#phone,#ckinline)) .tcard .cf-top .mi{font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-cfb{border-radius:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pk-save{font:800 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pk-all{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .pk-dis{padding:0 16px;border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .dsel .dl{font:700 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .dsel .chv{font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .dm-i.bad{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .dname{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ctl-grp-h small{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .ctl-grp-b{padding:0 0 4px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .drafts-bar .dname{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .ys-step{padding:8px 16px 8px 8px}
+:where(html.rel2 :is(#phone,#ckinline)) .ys-i{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .ys-n b{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ys-b{font:700 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .yc-state{font:700 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .diff-ok{padding:6px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .diff-btn{padding:6px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .gnext{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .gnext .sel{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .yc-tabs-l{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .al-rwrap{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .al-pk{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .al-peek{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .al-peek p{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .al-mi small{color:#717171;font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .al-stat{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .al-sk{color:#919191!important}
+:where(html.rel2 :is(#phone,#ckinline)) .al-grp{border:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .al-grp .ck-row:first-of-type{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .al-t{font:500 16px var(--font-mono,ui-monospace,monospace)}
+:where(html.rel2 :is(#phone,#ckinline)) .al-way small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .al-av{border-radius:12px;background:#F7F7F7;color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .al-m b{font:500 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .al-wait{background:#F7F7F7;color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .al-sum{background:#F7F7F7;border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .al-sum small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .al-acc em{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .al-ic{border-radius:12px;background:#F7F7F7;color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .al-open p{border-bottom:1px solid #E8E8E8;font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .al-ok small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .al-tabs{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .al-lim{font-size:12px;color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .al-lim.warn{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .al-bs small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .al-m .al-peek{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .al-mv{font:600 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .al-none{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .al-gt{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .al-grp .al-gh+.al-gh{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .chipnm{font:600 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .rt-dlg{border-radius:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .rt-x{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .el-crit{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .insp-ov{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .insp-ov0{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-more{padding:12px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .px-h{background:#F7F7F7;color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .px-q{color:#717171;background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .px-q.out{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .px-det{padding-top:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .px-area{border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .px-area b{font:500 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .px-area span{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .px-area i{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .px-sub{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .px-issue small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-sheet.px-fs{padding:12px 16px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .px-miss b{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .px-info b{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .px-info small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .px-sec{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .px-sh>span{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .px-pt b{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-sec .ck-row{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-hd b{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-n{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-n.mute{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-empty{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-more{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-it b{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-it small{font-size:12px;color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-tile{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-tile small{font-size:12px;color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-tg.old{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-hint{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .pr{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .pr-m b{font:500 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pr-m small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .el-run{padding:10px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .el-last{color:#919191;font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-n{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .cp-h b{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .cp-h i{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .cp-ot b{font:600 16px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .cp-slide{background:#222222 center/cover no-repeat}
+:where(html.rel2 :is(#phone,#ckinline)) .pc-top b{font:500 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pc-top small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .pp{border:1px solid #E8E8E8;border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .pp-t{background:#E8E8E8 center/cover no-repeat}
+:where(html.rel2 :is(#phone,#ckinline)) .pp-b.x{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .pp-big{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-mi{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .fm-ih{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .fm-ib span{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .fm-ib small{color:#919191;font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-mi.bad{color:#C13515!important}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-hr{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .el-still{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .el-i{border:1.5px solid #919191;color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .el-hint{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-reset{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .dj-r small{font-size:12px;color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .dj-h small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .dj-sec .pr:first-of-type{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-rw{border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .dq-t small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .dq-t .mi-row{font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .dq-l li{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .dq-l small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .mt{border-radius:12px!important}
+:where(html.rel2 :is(#phone,#ckinline)) .px-i{border:1.5px solid #919191;color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .px-cb.dis{border-color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .px-grab::after{background:#DDDDDD}
+:where(html.rel2 :is(#phone,#ckinline)) .px2-hb i{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .mir-wait{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .mir-wait b{font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .ob-list .fr.ob-pr{background:#F7F7F7}
+:where(html.rel2) :is(#phone,#ckinline) .sc-man{padding:0 6px 0 16px}
+:where(html.rel2) :is(#phone,#ckinline) .sc-man input{font:500 16px/20px var(--font-body)}
+:where(html.rel2) :is(#phone,#ckinline) .sc-man:focus-within input::placeholder{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .ob-ls .af-list .af-row:first-child{padding-top:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .ob-nr{padding:10px 20px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .ob-ft button{font:700 16px/22px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .el-add-b .fr-w .el-mf{padding:0 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .sc-scan small{color:#B0B0B0}
+:where(html.rel2 :is(#phone,#ckinline)) .sc-alt{border:1px solid #717171;font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .phone .sc-err{padding:12px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-sim{padding-top:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .pm-sim .pm-wrapb{padding:0 16px}
+:where(html.rel2) :is(#phone,#ckinline) .rq-btn{padding:0 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .rq-sr input{padding:0 16px;font:500 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .mqb{border:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .mqb-h b{font:600 16px/24px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .mqs .tg-opt:disabled .tg-tx b{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .mqs-sc{padding:0 16px;border:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .mq2-st{border:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .mq2-t{padding:0 16px 0 0;font:600 16px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .el-dbg .fr-tx small.el-mkr{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .af-list.mn .af-row{padding:16px 0}
+:where(html.rel2 :is(#phone,#ckinline)) .fin-sc .fin-hd .pc-t{font:700 16px/24px var(--font-display)}
+.av3:where(.rel2) :is(#phone,#ckinline) .fin-sc .sc-sheet-t{font-size:16px!important}
+.av3:where(.rel2) :is(#phone,#ckinline) .fin-sc .fin-l .fr-tx b{font-size:16px!important}
+.av3:where(.rel2) :is(#phone,#ckinline) .fab-host .pen-add.fab{border:1px solid #E8E8E8;font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .el-hint{padding:16px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .el-hint .el-hh{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .el-hint li::before{color:#717171;font:600 12px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .bs-demo{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .bs-no{background:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .un-hd .l.px2-hd b{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .al-av:has(.avs){border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .al-g em{font:600 12px/16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .bi-vc .bi-pp,:where(html.rel2 :is(#phone,#ckinline)) .bi-vc .bi-sp{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .bi-tx.kar .w{color:#B0B0B0}
+:where(html.rel2 :is(#phone,#ckinline)) .el-cr{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .el-gt i{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .el-li{padding:16px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .el-ah{padding:16px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .el-row.done .el-rs{color:#00654F}
+:where(html.rel2 :is(#phone,#ckinline)) .v3dbg .el-ib{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .inv-kv small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .el-ic2{padding:12px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .el-dbg .el-lt{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .el-sc.ok{background:#00654F}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-stk i{border:2px solid #F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .av-bar{background:#E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .av-bk{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .av-bar b{font:500 20px/24px var(--font-body);color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .av-h{font:500 20px/24px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .av-tw{font:500 16px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .av-tw svg{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .hm-main .hm-stk i.more{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .cv-pm-r{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-title{font:700 16px var(--font-display)}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-x{font:500 16px/1 var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-to{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-col .ib-head .ib-title,:where(html.rel2 :is(#phone,#ckinline)) .ob-col .ib-head .ib-title{font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-blk::after{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-blk .ib-who b{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .dn-log{padding:16px 0;border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .dn-cols{padding:16px 16px 6px;font:700 12px var(--font-body);color:#919191;border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .dn-bike b{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .dn-bike small{font:400 12px/16px var(--font-body)}
+.av3:where(.rel2) :is(#phone,#ckinline) em.nob{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-row em.na{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-row .r{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .pc-ic{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .pcw-ic{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .pc-sh .pc-d{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .pc-row{border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .pc-sub{font:700 12px var(--font-body);color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) button.pc-row{border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .pc-miss{font:600 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pc-tx small{font:400 12px var(--font-body);color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-div{font:600 12px/16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-it{padding:16px 0}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-kv small{font:500 12px var(--font-body);color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-kv em{font:400 12px var(--font-body);color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-mech{padding:6px 0 16px;border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-bk{padding:4px 16px 12px}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-bk small{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-ah{font:700 12px var(--font-body);color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-iv small{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-iv em{font:400 12px var(--font-body);color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-sec{border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-wk{border-top:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-cv{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-fi{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-ft .fr-ini{font:700 12px var(--font-body);color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-ft{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-wkt b{font:500 16px/22px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-wkc{font:700 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-sh{font:600 16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-sh i{color:#717171;background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-pt{border-bottom:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-ptx b{font:500 16px/22px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-none{color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-hint{font:500 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ib-menu .dm-i small{font:500 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ob-d{font:500 12px/1.4 var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-avg.big .pq-avl{color:#717171}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-it{border:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-more{font:600 16px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .rnm-dot{font:600 12px/1 var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .bi-cd{border:1px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .bi-cd .bi-tt{font:600 16px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .bi-cd .bi-st span{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .bi-cd .bi-vc .bi-tx{font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .bi-cd .bi-rw{padding:16px 0;font-size:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .bi-cd .bi-rw:first-child{padding-top:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-pill.g{color:#00654F}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-pill.g i{background:#00654F}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-pill.f{color:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-pill.f i{background:#C13515}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-act .ck-g.on{border-color:#00654F!important}
+:where(html.rel2 :is(#phone,#ckinline)) .ck-act .ck-f.on{border-color:#C13515!important}
+:where(html.rel2 :is(#phone,#ckinline)) .rt-sub{font:700 12px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .lkg .hm-short i{border-radius:16px}
+:where(html.rel2 :is(#phone,#ckinline)) .ess-look{font:500 12px/1 var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .ta-grid .ta-hd{color:#222222}
+:where(html.rel2 :is(#phone,#ckinline)) .ta-nm{font:500 12px/16px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .av-o{padding:12px 16px;border:1.5px solid #E8E8E8}
+:where(html.rel2 :is(#phone,#ckinline)) .av-o b{font:600 16px/20px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .av-sim{padding:12px 16px;background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .lkg .hm-short .wb-nm{font:500 12px/16px var(--font-body)}
+.av3:where(.rel2) :is(#phone,#ckinline) .ta-ic{border-radius:16px}
+.av3:where(.rel2) :is(#phone,#ckinline) .hm-short .wb-app i{border-radius:16px!important}
+:where(html.rel2 :is(#phone,#ckinline)) .tp-card{padding:12px 16px 16px}
+:where(html.rel2 :is(#phone,#ckinline)) .v3sc-n,:where(html.rel2 :is(#phone,#ckinline)) .v3sc-r{font:700 12px/18px var(--font-body)}
+.av3:where(.rel2) :is(#phone,#ckinline) .af-ic{background:#F7F7F7}
+.av3:where(.rel2) :is(#phone,#ckinline) .ck-sheet .afi-b{background:#F7F7F7}
+:where(html.rel2 :is(#phone,#ckinline)) .v3t{border-radius:12px}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-src{font:600 12px/18px var(--font-body)}
+:where(html.rel2 :is(#phone,#ckinline)) .pq-src,:where(html.rel2 :is(#phone,#ckinline)) .pq-src.s-swap,:where(html.rel2 :is(#phone,#ckinline)) .pq-src.s-live,:where(html.rel2 :is(#phone,#ckinline)) .pq-src.s-wh,:where(html.rel2 :is(#phone,#ckinline)) .pq-src.s-plan{color:#222222}
+.av3:where(.rel2) :is(#phone,#ckinline) .pc-list .pc-row{padding:16px 0}
+.av3:where(.rel2) :is(#phone,#ckinline) .ckd-h{padding:12px 16px}
+.av3:where(.rel2) :is(#phone,#ckinline) .ckd-h b{font:600 16px var(--font-body)}
+.av3:where(.rel2) :is(#phone,#ckinline) .ckd-f{color:#C13515}
+.av3:where(.rel2) :is(#phone,#ckinline) .pq-hn{color:#222222}
+.av3:where(.rel2) :is(#phone,#ckinline) .v3sch-t .v3t.z{color:#919191}
+.av3:where(.rel2) :is(#phone,#ckinline) .pf-gh svg{stroke:#717171}
+.av3:where(.rel2) :is(#phone,#ckinline) .pf-day{font:600 12px/16px var(--font-body);color:#919191}
+:where(html.rel2 :is(#phone,#ckinline)) .bar-mid .rel-sw button{font-size:12px}
+:where(html.rel2 :is(#phone,#ckinline)) #dsFrame{background:#F7F7F7}
 </style>
 
 <header class="bar-top">
   <div class="bar-in">
-    <div class="app-sw"><!-- 18 Dec: app switcher; the same component sits in docspace/index.html --><button class="brand" type="button" aria-haspopup="menu" aria-expanded="false" title="Switch app"><span class="hx"><i>y</i></span><div><b>Ops control deck</b><span>Modules, workflows, YC flows</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="app-menu" role="menu" hidden><a role="menuitem" href="#" aria-current="page"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="at"><b>Ops control deck</b><small>Modules, workflows, YC flows</small></span></a><a role="menuitem" href="http://localhost:8440/docspace/" data-app="docspace"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="11" rx="1.5"/><rect x="14" y="9" width="7" height="11" rx="1.5"/><path d="M10 9.5h4" stroke-linecap="round"/></svg></span><span class="at"><b>Doc space</b><small>Boards of live screens · runs on this Mac</small></span></a></div></div>
+    <div class="app-sw"><!-- 18 Dec: app switcher; the same component sits in docspace/index.html --><button class="brand" type="button" aria-haspopup="menu" aria-expanded="false" title="Switch app"><span class="hx"><i>y</i></span><div><b>Ops control deck</b><span>Modules, workflows, YC flows</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="app-menu" role="menu" hidden><a role="menuitem" href="#" aria-current="page"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="at"><b>Ops control deck</b><small>Modules, workflows, YC flows</small></span></a><a role="menuitem" href="http://localhost:8440/docspace/" data-app="docspace"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="11" rx="1.5"/><rect x="14" y="9" width="7" height="11" rx="1.5"/><path d="M10 9.5h4" stroke-linecap="round"/></svg></span><span class="at"><b>Doc space</b><small>Boards of live screens · runs on this Mac</small></span></a><a role="menuitem" href="/dist/design/" data-app="design"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="M4 16.5h7M4 20h4M14 14l3.5 6h-7z"/></svg></span><span class="at"><b>Design documentation</b><small>Tokens and components</small></span></a><a role="menuitem" href="/dist/handoff/" data-app="handoff"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8M12 12v8"/></svg></span><span class="at"><b>Handoff</b><small>Deliverables for engineering</small></span></a></div></div>
   <div class="bar-mid">
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" type="button" data-act="tab" data-tab="library" id="t-library">Library</button>
@@ -2619,8 +3073,8 @@ html.rel2 :is(#phone,#ckinline) .el-fab svg{width:22px;height:22px}
   </div>
     <div class="bar-ctl">
   <div class="seg rel-sw" role="group" aria-label="Snapshot">
-    <button type="button" data-act="rel" data-v="1" aria-pressed="false" title="The app as it stood on 17 Dec 2026">Snapshot 1</button>
-    <button type="button" data-act="rel" data-v="2" aria-pressed="true" title="Snapshot 1 plus every change logged since">Snapshot 2</button>
+    <button type="button" data-act="rel" data-v="1" aria-pressed="false" title="The app as it stood on 17 Dec 2026">Snapshot 1 · 17 Dec</button>
+    <button type="button" data-act="rel" data-v="2" aria-pressed="true" title="Snapshot 1 plus every change logged since" data-s2d>Snapshot 2 · 24 Dec</button>
   </div>
     <div class="ctl" hidden>Skin<!-- 18 Dec: hidden for now (artifact comment) -->
       <div class="seg" role="group" aria-label="Skin">
@@ -2634,11 +3088,14 @@ html.rel2 :is(#phone,#ckinline) .el-fab svg{width:22px;height:22px}
 </header>
 <script>/* 18 Dec: app switcher. On the doc space server (port 8440) both apps share one origin, so it switches in place */
 (function(){var w=document.querySelector('.app-sw');if(!w)return;var b=w.querySelector('.brand'),m=w.querySelector('.app-menu'),d=m.querySelector('[data-app="docspace"]'),h=location.hostname,loc=h==='localhost'||h==='127.0.0.1';
-var art=!!window.claude;if(art){d.href='#docspace';d.querySelector('small').textContent='Boards of live screens'}else if(loc&&location.port==='8440')d.href='/docspace/';else if(!loc){/* 21 Dec: on GitHub Pages the doc space sits beside the deck, at ops/docspace/ (view only) */try{d.href=new URL(/\/deck\//.test(location.pathname)?'../docspace/':'docspace/',location.href).href;d.querySelector('small').textContent='Boards of live screens'}catch(e){}}
+var art=!!window.claude;['design','handoff'].forEach(function(app){var g=m.querySelector('[data-app="'+app+'"]');/* 24 Dec: Design documentation + Handoff */
+if(art){g.href='#'+app}else if(!loc){try{g.href=new URL((/\/deck\//.test(location.pathname)?'../':'')+app+'/',location.href).href}catch(e){}}
+g.addEventListener('click',function(e){if(window.claude&&window.__appSwitch){e.preventDefault();set(false);window.__appSwitch(app)}})});
+if(art){d.href='#docspace';d.querySelector('small').textContent='Boards of live screens'}else if(loc&&location.port==='8440')d.href='/docspace/';else if(!loc){/* 21 Dec: on GitHub Pages the doc space sits beside the deck, at ops/docspace/ (view only) */try{d.href=new URL(/\/deck\//.test(location.pathname)?'../docspace/':'docspace/',location.href).href;d.querySelector('small').textContent='Boards of live screens'}catch(e){}}
 d.addEventListener('click',function(e){if(window.claude&&window.__appSwitch){e.preventDefault();set(false);if(!document.documentElement.classList.contains('ds-on'))window.__appSwitch('docspace')}});
 function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
 b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
-m.querySelector('a').addEventListener('click',function(e){e.preventDefault();set(false);if(window.__appSwitch&&document.documentElement.classList.contains('ds-on'))window.__appSwitch('deck')});
+m.querySelector('a').addEventListener('click',function(e){e.preventDefault();set(false);var c=document.documentElement.classList;if(window.__appSwitch&&(c.contains('ds-on')||c.contains('dg-on')||c.contains('ho-on')))window.__appSwitch('deck')});
 document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();
 </script>
@@ -4364,7 +4821,7 @@ function swDlg(){var on=(P.ongoing&&P.ongoing.no)||BIKE.no;return '<div class="o
 function avDlg(){return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg rel-dlg" role="dialog" aria-modal="true" aria-labelledby="avdt"><p class="ov-dt" id="avdt">Snapshot</p><p class="ov-db">Snapshot 1 is the app as it stood on '+REL_V1+'. Snapshot 2 has every change made since.</p><label class="rel-l">Snapshot<select class="rel-sel" data-act="relsel">'+[1,2].map(function(v){return '<option value="'+v+'"'+(v===REL?' selected':'')+'>'+esc(relLbl(v))+'</option>'}).join('')+'</select></label><div class="ov-da"><button type="button" class="ov-p" data-pa="ovdlgx">Done</button></div></section>'}/* 15 Dec: the simulate switches moved to the side panel (simPanel) */
 function offSim(){try{return localStorage.getItem('ops-offsim')==='1'}catch(e){return false}}
 function wrongSim(){try{return localStorage.getItem('ops-wrongsim')==='1'}catch(e){return false}}
-function relPanel(){return '<div class="pm-ctl pm-rel"><div class="pm-crow"><span class="grow">Snapshot<small>'+(relLock()?'This screen is only in Snapshot 2':esc(relLbl(REL)))+'</small></span><div class="seg rel-sw" role="group" aria-label="Snapshot">'+[1,2].map(function(v){return '<button type="button" data-act="rel" data-v="'+v+'" aria-pressed="'+(v===REL)+'"'+(relLock()?' disabled':'')+'>Snapshot '+v+'</button>'}).join('')+'</div></div></div>'}/* 17 Dec: the release switch beside the phone (the header is dimmed while a profile plays) */
+function relPanel(){return '<div class="pm-ctl pm-rel"><div class="pm-crow"><span class="grow">Snapshot<small>'+(relLock()?'This screen is only in Snapshot 2':esc(relLbl(REL)))+'</small></span><div class="seg rel-sw" role="group" aria-label="Snapshot">'+[1,2].map(function(v){return '<button type="button" data-act="rel" data-v="'+v+'" aria-pressed="'+(v===REL)+'"'+(relLock()?' disabled':'')+'>Snapshot '+v+' · '+(v===1?REL_V1:REL_V2).replace(/ \d{4}$/,'')+'</button>'}).join('')+'</div></div></div>'}/* 17 Dec: the release switch beside the phone (the header is dimmed while a profile plays) */
 function simPanel(){var row=function(pa,l,on,sub){return '<div class="pm-crow"><span class="grow">'+l+(sub?'<small>'+sub+'</small>':'')+'</span><button type="button" class="switch" role="switch" aria-checked="'+on+'" aria-label="'+l+'" data-pa="'+pa+'"></button></div>'};
   return '<div class="pm-ctl pm-sim"><h4>Testing</h4>'+row('offsim','Simulate no internet',offSim(),'Submitting fails with the offline message')+row('wrongsim','Simulate wrong scans',wrongSim(),'Every scan reads as a wrong tag or QR')+(function(){var j=P&&P.scr==='job'&&pcard(),d=P&&P.scr==='dash';return '<div class="pm-crow"><span class="grow">'+(j?'Finish this task':d?'Finish all tasks':'Finish task')+'<small>'+(j?'Does every step the way a person would, ready to submit':d?'Runs every task with its real steps and settles the sparecard':'Open a task, or the bike’s task home, to use this')+'</small></span><button type="button" class="btn pm-wrapb" data-pa="simwrap"'+(j||d?'':' disabled')+'>Finish</button></div>'})()+'</div>'}
 function ovDlg(){return '<div class="ov-scrim on" data-pa="ovdlgx"></div><section class="ov-dlg" role="alertdialog" aria-modal="true" aria-labelledby="ovdt"><p class="ov-dt" id="ovdt">Discard this task?</p><p class="ov-db">Your progress on <strong>'+esc((P.ongoing&&P.ongoing.no)||BIKE.no)+'</strong> will be lost. The bike goes back on the list for anyone to pick up.</p><div class="ov-da"><button type="button" class="ov-p" data-pa="ovdiscardgo">Discard task</button><button type="button" class="ov-s" data-pa="ovdlgx">Cancel</button></div></section>'}
@@ -4377,10 +4834,10 @@ var APPV=3;/* v829: Version 3 is the only version. V1/V2 live on in archive/deck
 /* ── 17 Dec 2026: RELEASES. Version 1 = the app frozen on 17 Dec 2026 (copy in versions/v1-2026-12-17/). Every later change is Version 2 only, never both:
    CSS: start the selector with html.rel2     JS: if(REL>1){…}     then one line in versions/CHANGELOG.md.
    A screen that exists only in Version 2 adds its P.scr to REL_V2_ONLY: the switch is disabled there. Not APPV (old flag, fixed at 3). */
-var REL_V1='17 Dec 2026',REL_V2_ONLY={avail:1};/* 22 Dec: wb is in both */
+var REL_V1='17 Dec 2026',REL_V2='24 Dec 2026'/* 24 Dec: Snapshot 2's date = its last update; change it (and the labels marked data-s2d, docspace + APK SNAPSHOT2_DATE) when Snapshot 2 changes */,REL_V2_ONLY={avail:1};/* 22 Dec: wb is in both */
 var REL=(function(){try{if(localStorage.getItem('ops-rel')==='1')return 1}catch(e){}return 2})();
 function relLock(){return !!(P&&REL_V2_ONLY[P.scr])}
-function relLbl(v){return v===1?'Snapshot 1 · '+REL_V1:'Snapshot 2 · latest'}
+function relLbl(v){return v===1?'Snapshot 1 · '+REL_V1:'Snapshot 2 · '+REL_V2}
 function relKnobs(){Object.keys(MOD).forEach(function(id){var m=MOD[id];if(!m||!m.knobs)return;m._kAll=m._kAll||m.knobs;m.knobs=REL>1?m._kAll.filter(function(k){return !k.v1}):m._kAll})}/* knobs marked v1 exist only in Snapshot 1; with the knob gone, kon() reads false and its UI drops out */
 function relCls(){document.documentElement.classList.toggle('rel2',REL>1);document.querySelectorAll('[data-act="rel"]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.v===REL))})}
 function setRel(v){v=+v===1?1:2;if(v===REL||relLock())return;REL=v;try{localStorage.setItem('ops-rel',String(v))}catch(e){}relKnobs();relCls();render();if(P&&!P.inline)phoneRender();toast(relLbl(v))}
@@ -5020,11 +5477,11 @@ document.addEventListener('click',function(e){
    case 'eldbg':{var e2=elS(c);e2.esh2=null;e2.dbx=i;break}
    case 'ela':{var sa=elS(c);sa.ea=true;sa.eas=null;sa.esh2=null;P.resetScroll=true;break}
    case 'elax':{var sx=elS(c);sx.ea=false;sx.eas=null;break}
-   case 'elap':{var sp=elS(c);sp.eas={n:v,r:elAfGet(sp,v),rq:true};break}
+   case 'elap':{var sp=elS(c);sp.eas={n:v,r:elAfGet(sp,v),rq:REL<2};break}/* 24 Dec (S2): Electrical only marks faults; spares are requested in Resolve faults */
    case 'elaprq':{var sq2=elS(c).eas;if(sq2)sq2.rq=!sq2.rq;break}
    case 'elapr':{var sq=elS(c).eas;if(!sq)break;var qi=sq.r.indexOf(v);if(qi>=0)sq.r.splice(qi,1);else sq.r.push(v);break}
    case 'elapx':{elS(c).eas=null;break}
-   case 'elapgo':{var sg9=elS(c),ag=sg9.eas;if(!ag)break;elAfSet(sg9,ag.n,ag.r);var fcq=P.cards.filter(isRes)[0];if(fcq&&ag.r.length&&pxStock(ag.n)){var pq=pxP(pxS(fcq),ag.n);if(!pq.req&&!(pq.recv>0)&&!pq.inst){pq.wantSpare=!!ag.rq;if(ag.rq){pq.rs=ag.r.slice();pq.reqQ=1;pq.req=true;pxAsk(pq);P.frT={msg:pbase(ag.n)+' marked faulty & requested',ic:'ok',nu:1};frToastTimer()}}}/* 16 Dec: a fault marked here sends the spare request at once, unless unticked */sg9.eas=null;break}
+   case 'elapgo':{var sg9=elS(c),ag=sg9.eas;if(!ag)break;elAfSet(sg9,ag.n,ag.r);var fcq=P.cards.filter(isRes)[0];if(fcq&&ag.r.length&&pxStock(ag.n)){var pq=pxP(pxS(fcq),ag.n);if(!pq.req&&!(pq.recv>0)&&!pq.inst){pq.wantSpare=!!ag.rq&&REL<2;if(ag.rq&&REL<2){pq.rs=ag.r.slice();pq.reqQ=1;pq.req=true;pxAsk(pq);P.frT={msg:pbase(ag.n)+' marked faulty & requested',ic:'ok',nu:1};frToastTimer()}}}/* 16 Dec: a fault marked here sends the spare request at once, unless unticked */sg9.eas=null;break}
    case 'elun':{var e3=elS(c);e3.un=e3.un||{};e3.un[i]=!e3.un[i];if(!e3.un[i])delete e3.un[i];break}
    case 'elrck':{var e4=elS(c);if(e4.rck!=null)break;e4.esh2=null;e4.rck=i;setTimeout(function(){if(!P)return;e4.rck=null;elAuto(c,e4);P.frT={msg:e4.r[i]?ELEC[i][0]+' resolved after recheck':ELEC[i][0]+' is still live',ic:e4.r[i]?'ok':'inv'};frToastTimer();phoneRender()},1500);break}
    case 'eltab':{elS(c).etab=v;break}
@@ -5763,7 +6220,7 @@ function frResSheet(c,s,f,i){
   if(APPV===3){/* V3: every option shows at once. Primary + Fixed + False issue as tiles; Edit and close as grey icons in the head; Delete below */
     var pm=null;if(rm){var mm=rm.match(/data-pa="(\w+)"/),dis=/ disabled/.test(rm),lb=rm.replace(/^[\s\S]*?<button[^>]*>/,'').replace(/<\/button>[\s\S]*$/,'').replace(/<svg[\s\S]*?<\/svg>/,'').replace('Remove &amp; initiate return','Remove part').replace('Scan tag to initiate return','Scan tag to return');pm={pa:mm[1],lb:lb,dis:dis,ic:mm[1]==='rsrm'?FR_ICON_OUT:mm[1]==='rsspare'?AF_TL_SPARE:AF_TL_SCAN}}
     if(!pm&&act&&onBike&&!p.inst&&!miss)pm={pa:'rsrm',lb:'Remove part',dis:true,ic:FR_ICON_OUT};/* fixed / false issue: Remove stays in place, switched off */
-    var tl=function(pa,ic,lb,on,dis,pri){return '<button type="button" class="af-tl'+(pri?' pri':'')+(on?' on':'')+'" data-pa="'+pa+'" data-i="'+i+'"'+(dis?' disabled':'')+'><span class="af-tl-b">'+ic+'</span><span class="af-tl-l">'+lb+'</span></button>'};
+    var tl=function(pa,ic,lb,on,dis,pri){return '<button type="button" class="af-tl'+(pri?' pri':'')+(on?' on':'')+'" data-pa="'+pa+'" data-i="'+i+'"'+(dis?' disabled':'')+'><span class="af-tl-b">'+ic+(on&&!pri&&REL>1?'<i class="af-tl-x" aria-label="Clear '+lb+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></i>':'')+'</span><span class="af-tl-l">'+lb+'</span></button>'};/* 24 Dec (S2): a selected Fixed / False issue tile shows a small ✕ top-right; a tap clears it (as in the APK) */
     var tiles=(pm?tl(pm.pa,pm.ic,pm.lb,false,pm.dis,true):'')+(noFix?'':tl('rsfix',RS_FIX,'Fixed',act==='Repaired'))+(pxRK('falsei')?tl('rsfalse',RS_FALSE,'False issue',act==='False issue'):'');
     var hd3=head;/* the part-info button moves to the head's top-right as a grey circle (CSS) */
     var del='<div class="af-list"><div class="af-row"><button type="button" class="af-act" data-pa="rsedit" data-i="'+i+'">'+AF_ICON_EDIT+'Edit fault</button></div>'+(fmWho(f.n,f).by==='You'?'<div class="af-row"><button type="button" class="af-act neg" data-pa="rsdel" data-i="'+i+'">'+FR_ICON_DEL+'Delete fault</button></div>':'')+'</div>';
@@ -5789,7 +6246,7 @@ function fmAddList(c,s){
   var src=q?L.filter(function(r){return pbase(r.n).toLowerCase().indexOf(q)>=0}):L.filter(function(r){return r.area===s.tabF});
   var B='•';
   var html=src.map(function(r){var x=shown.filter(function(y){return y.f.n===r.n})[0],miss=r.q<=0,sub=[];
-    if(r.sn)sub.push('S/N '+pxSn(r.n));
+    /* 24 Dec: the serial is added once, below (snOld); pushing it here too showed it twice */
     if(PART_QTY[r.n]){var rc=mqRecs(c,r.n),un=[];rc.forEach(function(z){z.f.r.forEach(function(w){if(un.indexOf(w)<0)un.push(w)})});if(rc.length)sub.push(un.join(' '+B+' ')+' · '+mqUsed(c,r.n)+' of '+PART_QTY[r.n]);x=rc[0]}
     else if(miss)sub.push('Missing');else if(x)sub.push(x.f.r.join(' '+B+' '));
     var bd=miss?FR_BADGE.miss:x?FR_BADGE.fault:'',st=sub.join(' · ');
@@ -5953,7 +6410,7 @@ function scInvPage(c,s){
   var so=v2&&s.invTg!=null&&L[s.invTg],sheet='';
   if(so){var r=so.r;sheet='<div class="px-bd" data-pa="invtgx"></div><div class="ck-sheet px-fs af inv-sh"><span class="px-grab" aria-hidden="true"></span><div class="af-hd v"><span class="fr-th">'+thOf(so)+'</span><span class="fr-tx rt"><span><b>'+pnm(so.n,r.q>1?r.q:null)+'</b><small>'+esc(snJ(subOf(r),r.k==='old'?snOld(so.n):snNew(so.n)))+'</small></span><small class="fr-ret">Returned at '+esc(r.accAt||'')+'</small></span></div>'+
     (r.tag?'<div class="tg-row">'+SC_TAG_I+'<span class="tg-tx"><b>'+esc(r.tag)+'</b><small>Tag details</small></span></div>':'')+'<div class="inv-end"></div></div>'}
-  return scHead(c,'Inventory',BIKE.no,false,'',true)+'<div class="fr-body"><div class="fr-list">'+(rows||'<div class="sc-empty"><b>No returns yet</b><small>Parts you return from the sparecard are listed here until IA receives them.</small></div>')+'</div></div>'+sheet;
+  return scHead(c,'Inventory',BIKE.no,false,'',true)+'<div class="fr-body"><div class="fr-list">'+(rows||'<div class="sc-empty"><b>No returns yet</b><small>Parts you return from the sparecard are listed here once IA receives them.</small></div>')+'</div></div>'+sheet;
 }
 /* parts that need a new part and have not received one: fault marked, nothing received yet */
 function scReqItems(c){
@@ -6704,6 +7161,7 @@ function elLive(c,s){/* 15 Dec: every fault detected this session, in the order 
   var pop=REL>1&&s.pop&&Date.now()-s.pop<4000,pk=0;
   var grp=EL_CATS.map(function(k){var ix=det.filter(function(i){return EL_CAT[i]===k});return ix.map(function(i){return elRow(c,s,i)}).join('')}).join('');/* 16 Dec: still ordered by the handbook's categories, but no section headings: the category is each row's subheading */
   if(pop)grp=grp.replace(/<button type="button" class="el-row/g,function(){return '<button type="button" style="animation-delay:'+(pk++*0.28).toFixed(2)+'s" class="el-pop el-row'});/* 22 Dec (S2): codes populate one by one */
+  if(REL>1)grp+='<button type="button" class="el-dbgb" data-pa="eltab" data-v="dbg">Enter debug flow</button>';/* 24 Dec (S2): opens the debug flow page; the existing debug flow will be stitched in there */
   if(REL>1)grp+='<button type="button" class="el-hcta" data-pa="eltab" data-v="hist">'+EL_TI_HIST+'<span>History</span><small>Last 7 days</small></button>';/* 22 Dec (S2) */
   return det.length?grp+(REL>1?'':'<div class="el-hint'+(s.hint?' open':'')+'"><button type="button" class="el-hh" data-pa="elhint" aria-expanded="'+!!s.hint+'">'+EL_IC_INFO+'<span>How to resolve electrical faults?</span><svg class="el-hcv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="#717171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+(s.hint?'<ol>'+['Identify faulty parts','Mark faults','Replace part / fix issue','Run electrical check to resolve'].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ol>':'')+'</div>')/* 16 Dec: an accordion, collapsed by default *//* 22 Dec (S2): moved to the header's (i) *//* 16 Dec: helper steps under the list */:'<div class="sc-empty el-empty">'+(TK_APP_V3.electrical?'<img class="sc-ei" src="'+TK_APP_V3.electrical+'" alt="">':'')+'<b>No live electrical faults</b></div>'}/* 10 Dec: like the empty sparecard: grey picture + heading only */
 /* ───────── Add fault (10 Dec): electrical parts that could cause the live faults, the union of each fault's probable parts. Marked faults land in Resolve faults ───────── */
@@ -6752,8 +7210,9 @@ function elView(c){return REL>1&&!kon(c,'resolve')}
 function el2Screen(c){var s=elS(c),vw=elView(c);if(!vw)elAuto(c,s);if(s.dbx!=null&&kon(c,'resolve'))return el2Debug(c,s);if(s.ea)return elAddScreen(c,s);
   elNew(c,s);var nl=elOpenN(s),open=elDet(s).filter(function(i){return !s.r[i]&&!(s.un&&s.un[i])}).length;
   /* 16 Dec: no Live/History tabs. The action tiles head the live list; History is a tile that opens its own page (back returns to the list) */
-  var hist=s.etab==='hist',body=hist?elHistory(c,s):elActs(c,s)+(vw&&!s.chk?'<button type="button" class="el-hcta" data-pa="eltab" data-v="hist">'+EL_TI_HIST+'<span>History</span><small>Last 7 days</small></button>':elLive(c,s));
-  return sbHTML()+'<div class="ck-stk"><div class="fr-hd"><button type="button" class="fr-bk" data-pa="'+(hist?'eltab" data-v="live':'back')+'" aria-label="Back">'+FR_ICON_BACK+'</button><span class="fr-t"><b>'+(hist?'History':'Electrical faults')+'</b><small>'+(hist?'Electrical faults':BIKE.no)+'</small></span>'+(REL>1&&!hist?'<button type="button" class="el-ib'+(s.hint?' on':'')+'" data-pa="elhint" aria-label="How to resolve electrical faults" aria-expanded="'+!!s.hint+'">'+EL_IC_INFO+'</button>':'')+moreDots()+'</div>'+(REL>1&&!hist&&s.hint?'<div class="el-ip"><b>How to resolve electrical faults?</b><ol>'+['Identify faulty parts','Mark faults','Replace part / fix issue','Run electrical check to resolve'].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ol></div>':'')+'</div><div class="fr-body el-body">'+body+(s.etab==='live'?((vw?true:open)?'':'<div class="fr-ft el-ft"><button type="button" class="pm-cta ck-end" data-pa="ckfinish2">Finish</button></div>')/* 10 Dec: the re-run sits right below the live list; Finish stays at the bottom */:'')/* Finish only once every live fault is resolved or marked unresolved; the re-run sits at the bottom as the secondary button */+'</div>'+(REL>1&&!hist&&open&&(!vw||s.chk)?'<div class="el-fabw"><button type="button" class="fab el-fab" data-pa="ela" aria-label="Add faults">'+EL_TI_ADD+'<span>Add faults</span></button></div>':'')/* 22 Dec (S2): Add faults floats bottom left */+(s.etab==='live'?elSheet(c,s):'')+frToastHTML(s.esh2!=null)}
+  var dbg=REL>1&&s.etab==='dbg';/* 24 Dec (S2): Debug flow page, a placeholder until the existing debug flow is stitched in */
+  var hist=s.etab==='hist'||dbg,body=dbg?'<div class="sc-empty el-dbgp"><b>Debug flow</b><span>The existing debug flow will be stitched in here.</span></div>':hist?elHistory(c,s):elActs(c,s)+(vw&&!s.chk?'<button type="button" class="el-hcta" data-pa="eltab" data-v="hist">'+EL_TI_HIST+'<span>History</span><small>Last 7 days</small></button>':elLive(c,s));
+  return sbHTML()+'<div class="ck-stk"><div class="fr-hd"><button type="button" class="fr-bk" data-pa="'+(hist?'eltab" data-v="live':'back')+'" aria-label="Back">'+FR_ICON_BACK+'</button><span class="fr-t"><b>'+(dbg?'Debug flow':hist?'History':'Electrical faults')+'</b><small>'+(hist?'Electrical faults':BIKE.no)+'</small></span>'+(REL>1&&!hist?'<button type="button" class="el-ib'+(s.hint?' on':'')+'" data-pa="elhint" aria-label="How to resolve electrical faults" aria-expanded="'+!!s.hint+'">'+EL_IC_INFO+'</button>':'')+moreDots()+'</div>'+(REL>1&&!hist&&s.hint?'<div class="el-ip"><b>How to resolve electrical faults?</b><ol>'+['Identify faulty parts','Mark faults','Replace part / fix issue','Run electrical check to resolve'].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ol></div>':'')+'</div><div class="fr-body el-body">'+body+(s.etab==='live'?((vw?true:open)?'':'<div class="fr-ft el-ft"><button type="button" class="pm-cta ck-end" data-pa="ckfinish2">Finish</button></div>')/* 10 Dec: the re-run sits right below the live list; Finish stays at the bottom */:'')/* Finish only once every live fault is resolved or marked unresolved; the re-run sits at the bottom as the secondary button */+'</div>'+(REL>1&&!hist&&open&&(!vw||s.chk)?'<div class="el-fabw"><button type="button" class="fab el-fab" data-pa="ela" aria-label="Add faults">'+EL_TI_ADD+'<span>Add faults</span></button></div>':'')/* 22 Dec (S2): Add faults floats bottom left */+(s.etab==='live'?elSheet(c,s):'')+frToastHTML(s.esh2!=null)}
 /* the debug flow: three part checks as checklist cards; swipe right = working, left = not working (marks a fault on that part) */
 function elAdv(s,i,from){var n=(EL_DS[i]||[]).length,m=s.dm[i]||{},k;s.dc=s.dc||{};for(k=from+1;k<n;k++)if(m[k]==null){s.dc[i]=k;return}for(k=0;k<n;k++)if(m[k]==null){s.dc[i]=k;return}s.dc[i]=-1}
 function el2Debug(c,s){var i=s.dbx,e=ELEC[i],st=EL_DS[i]||[];
@@ -7563,7 +8022,8 @@ function v3Hd(h){var i=h.indexOf('<div class="fr-hd"');if(i<0)return h;var e=h.i
      hd2=hd2.replace('<div class="pm-hd rb-hd">','<div class="pm-hd rb-hd v3hd">');if(REL>1)hd2=hdSec(hd2,'Sparecard',BIKE.no);/* 22 Dec (S2): Spares tab: Sparecard title, bike number under it */if(inv)hd2=hd2.replace('<button type="button" class="rb" data-pa="dashmore"',inv+'<button type="button" class="rb" data-pa="dashmore"');return h.slice(0,i)+hd2+'<div class="fr-hd v3x"'+h.slice(i+18)}/* Spares in the bottom nav: the header is the one Commands and Info show (bike from home, "/ task" from inside one) */
    var hd=dashHd(BIKE.no,'\u0001',false,true).replace('<div class="pm-hd rb-hd">','<div class="pm-hd rb-hd v3hd">');try{var src0=bkSrcOngoing(),h3a='<h3>'+esc(BIKE.no)+src0;if(hd.indexOf(h3a)>=0)hd=hd.replace(h3a,'<h3><span class="v3bc">'+v3Crumbs(old)+src0+'</span>')}catch(e){}if(inv)hd=hd.replace('<button type="button" class="rb" data-pa="dashmore"',inv+'<button type="button" class="rb" data-pa="dashmore"');
   if(REL>1&&cc&&cc.module==='electrical'){var ib0=old.match(/<button type="button" class="el-ib[^>]*>[\s\S]*?<\/button>/);if(ib0)hd=hd.replace('<button type="button" class="rb" data-pa="dashmore"',ib0[0].replace('class="el-ib','class="rb el-ib')+'<button type="button" class="rb" data-pa="dashmore"')}/* 22 Dec (S2): the electrical (i) sits beside the dots in the visible header */if(cc&&cc.module==='partex'&&scDockCard())hd=hd.replace(/>Sparecard</g,'>Spares<');/* bottom-nav trial: the page is called Spares */
-  if(REL>1&&cc&&P.scr==='job'&&cc.module!=='partex'){/* 22 Dec (S2): L1 module header: back · module icon · module name · (i) / ⋮; the dock's Tasks/ also goes back */var xb=(hd.match(/<button type="button" class="rb (el-ib|sc-inv)[^>]*>[\s\S]*?<\/button>/g)||[]).join('');hd='<div class="pm-hd rb-hd v3hd v3l1"><button type="button" class="rb" data-pa="back" aria-label="Back to Tasks">'+RB_DOWN.replace(' style="transform:rotate(-90deg)"','')+'</button>'+(TK_APP_V3[cc.module]?'<span class="v3l1-ic"><img src="'+TK_APP_V3[cc.module]+'" alt=""></span>':'')+'<h3>'+esc(cc.module==='penalty'?'Mark penalties':tkLabelX(cc))+'</h3>'+xb+'<button type="button" class="rb" data-pa="dashmore" aria-label="More options" aria-haspopup="dialog">'+RB_MORE+'</button></div>'}
+  if(REL>1&&cc&&P.scr==='job'&&cc.module!=='partex'){/* 22 Dec (S2): L1 module header: back · module icon · module name · (i) / ⋮; the dock's Tasks/ also goes back */var xb=(hd.match(/<button type="button" class="rb (el-ib|sc-inv)[^>]*>[\s\S]*?<\/button>/g)||[]).join('');var esub=null;try{if(cc.module==='electrical'){var et=elS(cc).etab;esub=et==='dbg'?'Debug flow':et==='hist'?'History':null}}catch(e){}/* 24 Dec: Electrical sub-pages: their own title, and back steps to the fault list */
+    hd='<div class="pm-hd rb-hd v3hd v3l1"><button type="button" class="rb" '+(esub?'data-pa="eltab" data-v="live" aria-label="Back to Electrical faults"':'data-pa="back" aria-label="Back to Tasks"')+'>'+RB_DOWN.replace(' style="transform:rotate(-90deg)"','')+'</button>'+(TK_APP_V3[cc.module]?'<span class="v3l1-ic"><img src="'+TK_APP_V3[cc.module]+'" alt=""></span>':'')+'<h3>'+esc(esub||(cc.module==='penalty'?'Mark penalties':tkLabelX(cc)))+'</h3>'+(esub?'':xb)+'<button type="button" class="rb" data-pa="dashmore" aria-label="More options" aria-haspopup="dialog">'+RB_MORE+'</button></div>'}
   return h.slice(0,i)+hd+'<div class="fr-hd v3x"'+h.slice(i+18)}
 function tkHp(sc){var h=sc&&sc.querySelector('.tk-hero');if(!h)return;sc.style.setProperty('--hp',Math.max(0,Math.min(1,sc.scrollTop/Math.max(1,h.offsetHeight*0.8))).toFixed(3))}
 function tkAfter(){var sc=document.querySelector(':is(#phone,#ckinline) .scr');var hh=sc&&sc.querySelector('.tk-hero');if(hh){var fb=sc.querySelector('.fr-body');if(fb){fb.style.paddingBottom='';var need=sc.clientHeight+hh.offsetHeight-sc.scrollHeight;if(need>0)fb.style.paddingBottom=need+'px'}}/* always room to scroll the hero away */tkHp(sc);var f=P&&P.flip;if(!f)return;P.flip=null;var t=sc&&sc.querySelector('.tk-hero img');if(!t)return;var r2=t.getBoundingClientRect();if(!r2.width)return;
@@ -7725,7 +8185,7 @@ function cmSheet(c){
 /* boot */
 restoreView();
 (function(){var h=(location.hash||'').replace('#','');if(/^(library|builder|yc)$/.test(h)&&!hasView())S.tab=h})();
-window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(h==='docspace'&&window.claude){appSwitch('docspace');return}if(document.documentElement.classList.contains('ds-on'))appSwitch('deck');if(/^(library|builder|yc)$/.test(h)&&h!==S.tab){S.tab=h;S.sel=null;S.confirm=null;render()}});
+window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(/^(docspace|design|handoff)$/.test(h)&&window.claude){appSwitch(h);return}if(/\b(ds|dg|ho)-on\b/.test(document.documentElement.className))appSwitch('deck');if(/^(library|builder|yc)$/.test(h)&&h!==S.tab){S.tab=h;S.sel=null;S.confirm=null;render()}});
 /* 18 Dec: the Doc space runs inside this artifact (docspace.html in a full-page frame). This page hosts it:
    boards live in the database under docspace/<name> (live for every viewer), and its live screens (phone.html) read the flows from here */
 function dbReady(){return new Promise(function(res){(function w(n){if(DB)return res(DB);if(n>200||!(window.claude&&window.claude.use))return res(null);setTimeout(function(){w(n+1)},100)})(0)})}
@@ -7750,19 +8210,21 @@ window.__opsCfg=function(){return dbReady().then(function(){return new Promise(f
   return JSON.parse(JSON.stringify({version:'live',yc:yc,defaults:df,builder:{def:S.bdef,drafts:S.bdr}}))})};
 function shellH(){var h=document.querySelector('.bar-top');if(h)document.documentElement.style.setProperty('--shell-h',Math.round(h.getBoundingClientRect().bottom)+'px')}
 window.addEventListener('resize',shellH);
-function shellHead(on){var b=document.querySelector('.app-sw .brand');if(b){b.querySelector(':scope>div>b').textContent=on?'Doc space':'Ops control deck';b.querySelector(':scope>div>span').textContent=on?'Boards of live screens':'Modules, workflows, YC flows'}
-  document.querySelectorAll('.app-menu a').forEach(function(x,i){if((i===1)===on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});shellRel()}
+function shellHead(app){var T={deck:['Ops control deck','Modules, workflows, YC flows'],docspace:['Doc space','Boards of live screens'],design:['Design documentation','Tokens and components'],handoff:['Handoff','Deliverables for engineering']}[app]||['Ops control deck','Modules, workflows, YC flows'],ix={deck:0,docspace:1,design:2,handoff:3}[app]||0;
+  var b=document.querySelector('.app-sw .brand');if(b){b.querySelector(':scope>div>b').textContent=T[0];b.querySelector(':scope>div>span').textContent=T[1]}
+  document.querySelectorAll('.app-menu a').forEach(function(x,i){if(i===ix)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});shellRel()}
 function shellRel(){var on=document.documentElement.classList.contains('ds-on'),f=document.getElementById('dsFrame'),v=REL;try{if(on&&f&&f.contentWindow.__dsRel)v=f.contentWindow.__dsRel()}catch(e){}
   document.querySelectorAll('[data-act="rel"]').forEach(function(x){x.setAttribute('aria-pressed',String(+x.dataset.v===v))})}
 window.__shellRel=shellRel;
-function appSwitch(a){var f=document.getElementById('dsFrame'),on=a==='docspace';
-  if(on&&!f){f=document.createElement('iframe');f.id='dsFrame';f.title='Doc space';f.src='docspace.html';f.addEventListener('load',function(){setTimeout(shellRel,4000)});document.body.appendChild(f)}
-  if(f)f.hidden=!on;document.documentElement.classList.toggle('ds-on',on);shellH();shellHead(on);
-  try{history.replaceState(null,'','#'+(on?'docspace':S.tab))}catch(e){}}
+var APPS={docspace:['dsFrame','docspace.html','ds-on','Doc space'],design:['dgFrame','design.html','dg-on','Design documentation'],handoff:['hoFrame','handoff.html','ho-on','Handoff']};/* 24 Dec: apps shown in a full-page frame */
+function appSwitch(a){Object.keys(APPS).forEach(function(k){var A=APPS[k],on=k===a,f=document.getElementById(A[0]);
+    if(on&&!f){f=document.createElement('iframe');f.id=A[0];f.title=A[3];f.src=A[1];if(k==='docspace')f.addEventListener('load',function(){setTimeout(shellRel,4000)});document.body.appendChild(f)}
+    if(f)f.hidden=!on;document.documentElement.classList.toggle(A[2],on)});
+  shellH();shellHead(a);try{history.replaceState(null,'','#'+(APPS[a]?a:S.tab))}catch(e){}}
 window.__appSwitch=appSwitch;
 
-if(!window.__docspace&&location.hash==='#docspace'&&window.claude)appSwitch('docspace');
-try{var hot=!window.__docspace&&window.claude&&window.claude.hot;if(hot&&hot.snapshot){hot.snapshot(function(){return {app:document.documentElement.classList.contains('ds-on')?'docspace':'deck'}});if(hot.ready)hot.ready(function(d){if(d&&d.app==='docspace')appSwitch('docspace')})}}catch(e){}
+if(!window.__docspace&&/^#(docspace|design|handoff)$/.test(location.hash)&&window.claude)appSwitch(location.hash.slice(1));
+try{var hot=!window.__docspace&&window.claude&&window.claude.hot;if(hot&&hot.snapshot){hot.snapshot(function(){var c=document.documentElement.classList;return {app:c.contains('ds-on')?'docspace':c.contains('dg-on')?'design':c.contains('ho-on')?'handoff':'deck'}});if(hot.ready)hot.ready(function(d){if(d&&/^(docspace|design|handoff)$/.test(d.app))appSwitch(d.app)})}}catch(e){}
 render();
 /* ───────── Ops app: runs the deck's phone as the installed app ─────────
    On open it fetches config.json (the flows and defaults published from the control deck) and then loads.
@@ -7803,7 +8265,7 @@ phoneRender=function(){
   if(h&&window.OPS_SEL&&!h.dataset.ops){h.dataset.ops='1';h.setAttribute('role','button');h.setAttribute('tabindex','0');h.style.cursor='pointer';
     /* icon | role over the YC | On Duty | chevron, all centred on one line */
     var ic=h.querySelector('.hm-ico'),nm=h.children[1],on=h.querySelector('.hm-on');
-    h.innerHTML=(ic?ic.outerHTML:'')+'<span class="ops-tx"><b>'+(nm?nm.innerHTML:'')+'</b><small class="ops-where">'+esc(ycName(OPS_SEL.yc))+' · Snapshot '+REL+'</small></span>'+(on?on.outerHTML:'')+'<span class="ops-chev" aria-hidden="true">›</span>'}
+    h.innerHTML=(ic?ic.outerHTML:'')+'<span class="ops-tx"><b>'+(nm?nm.innerHTML:'')+'</b><small class="ops-where">'+esc(ycName(OPS_SEL.yc))+' · Snapshot '+REL+' · '+(REL===1?REL_V1:REL_V2).replace(/ \d{4}$/,'')+'</small></span>'+(on?on.outerHTML:'')+'<span class="ops-chev" aria-hidden="true">›</span>'}
 };
 function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function openPicker(){
@@ -7830,7 +8292,7 @@ function openPicker(){
 document.addEventListener('click',function(e){if(!e.target.closest)return;if(e.target.closest('#phone [data-pa="availpick"]')&&!document.getElementById('opspick')){e.stopPropagation();openPicker();return}/* 21 Dec: Availability's profile dropdown opens the switcher */
   var h=e.target.closest('#phone .hm-shift');if(h&&REL<2&&!document.getElementById('opspick')){e.stopPropagation();openPicker()}},true);/* Snapshot 2: the card opens Availability instead */
 /* latest flows: check on open, when the app returns to the foreground, and every minute */
-var OPS_BUILD='791c630edd0d',pendingUI=false;
+var OPS_BUILD='6dd30f2a8510',pendingUI=false;
 function atHome(){return P&&P.scr==='home'&&!document.getElementById('opspick')}
 /* new UI published: reload the app itself. Waits for the home screen so nobody loses a task mid-way */
 /* reload onto a URL the CDN and browser have never cached, so the new index.html is what loads; if a load still comes back old, wait 2 min before trying again rather than reload-looping */

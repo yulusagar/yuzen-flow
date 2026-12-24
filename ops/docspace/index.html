@@ -32,6 +32,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .app-menu .at{display:flex;flex-direction:column;gap:2px}
 .app-menu .at b{font-weight:600;font-size:14px}
 .app-menu .at small{font-size:12px;color:#9EA2AE}
+.tk{display:inline-block;margin:1px 0;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:600;line-height:16px;white-space:nowrap;vertical-align:middle}.tk-ds{background:#E5EEFF;color:#0B3FBF}.tk-ops{background:#F1E8FF;color:#6A2BC9}.tk-off{background:#FDE8E3;color:#B4361C}
 .emb #bar .app-sw,.emb #bar #relSw{display:none}
 /* inside the deck shell: a light toolbar under the shared header */
 .emb #bar{background:#fff;color:#16181D;border-bottom:1px solid var(--line)}
@@ -56,7 +57,9 @@ button,select,input,textarea{font:inherit;color:inherit}
 #zoomPct{min-width:46px;text-align:right;color:#C9CBD3;cursor:pointer}
 #saveSt{min-width:64px;color:#9EA2AE;font-size:12px}
 body.bare #bar,body.bare #panel,body.bare #side,body.bare #pages,body.bare #dock{display:none}body.bare main{top:0}
-main{position:fixed;top:0;left:0;right:0;bottom:0;display:flex}/* 21 Dec: no header; its controls live in the Pages panel */
+main{position:fixed;top:0;left:0;right:0;bottom:0;display:flex}
+html.has-shell main{top:52px}html.has-shell .pg-top .app-sw{display:none}/* 24 Dec: the shared Ops header (shell/shell.js) replaces the sidebar switcher *//* 21 Dec: no header; its controls live in the Pages panel */
+#zReset{margin-left:8px;height:24px;padding:0 10px;border:1px solid #DADCE2;border-radius:99px;background:#fff;color:#222;font:600 12px inherit;font-family:inherit;cursor:pointer}#zReset:hover{border-color:#222}
 #vp{position:relative;flex:1;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(#D3D6DD 1px,transparent 1px);touch-action:none}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;--z:1}
 #wires{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
@@ -303,7 +306,972 @@ body.mode-comment #cmLayer{display:block}
 .cm-li .cm-t{flex:1;min-width:0}.cm-li .cm-t p{margin:2px 0 0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .cm-li small{color:var(--sub)}
 .cm-note{font-size:11.5px;color:var(--sub);background:#FFF7E0;border-radius:8px;padding:8px 10px;margin-bottom:10px}
-</style></head>
+</style><script>window.DS_TOKENS={
+ "meta": {
+  "title": "Yulu Ops design system",
+  "base": "design-system (company)",
+  "updated": "2026-12-24",
+  "note": "source ds = company design-system repo (tokens/*.md, components/*/README.md). source ops = proposed addition from the Ops app (prototype deck.html + ops-android). offSystem = values found in the app that are neither, with the nearest token. used = the token (value and role) appears in the APK or the Snapshot 2 prototype UI after the 24 Dec alignment; decision = off-system value kept until a design decision is made.",
+  "decision": "24 Dec 2026 (product owner): the Ops app keeps its own colourful palette and moves away from the company's black buttons. Ops colour tokens are approved for Ops, not proposals; the blue (surface/brand) is the primary button colour.",
+  "merge": "24 Dec 2026: near-identical colours share one token (product owner: 'merge colours that only deviate a little'). Penalty purple uses the brand blue; light greys/tints use the DS greys. See merged[].",
+  "sizes": "24 Dec 2026 (product owner): sizes stay as they are (52dp buttons, 44dp search); corners follow the design system (buttons are pills, small radii 4/8), except the dock and floating pills, which keep their current shapes; 12dp is added as spacing-3."
+ },
+ "colors": {
+  "core": [
+   {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "group": "neutral",
+    "use": "Lightest neutral",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Grey100",
+    "hex": "#F7F7F7",
+    "group": "neutral",
+    "use": "Subtle backgrounds",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Grey200",
+    "hex": "#E8E8E8",
+    "group": "neutral",
+    "use": "Borders, dividers",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Grey300",
+    "hex": "#DDDDDD",
+    "group": "neutral",
+    "use": "Disabled surfaces",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Grey400",
+    "hex": "#B0B0B0",
+    "group": "neutral",
+    "use": "Disabled content, placeholders",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Grey500",
+    "hex": "#919191",
+    "group": "neutral",
+    "use": "Tertiary content",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Grey600",
+    "hex": "#717171",
+    "group": "neutral",
+    "use": "Secondary content",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Grey900",
+    "hex": "#222222",
+    "group": "neutral",
+    "use": "Primary content, dark surfaces",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Black",
+    "hex": "#000000",
+    "group": "neutral",
+    "use": "Pure black (rarely used; overlay scrim only)",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Green500",
+    "hex": "#00654F",
+    "group": "contextual",
+    "use": "Positive / success states",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Orange500",
+    "hex": "#E07912",
+    "group": "contextual",
+    "use": "Caution / warning states",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Red500",
+    "hex": "#C13515",
+    "group": "contextual",
+    "use": "Negative / error states",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "YuluBlue500",
+    "hex": "#30CDFD",
+    "group": "special",
+    "use": "Brand accent, used sparingly",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "YumaBlue500",
+    "hex": "#003CE6",
+    "group": "special",
+    "use": "Brand accent, used sparingly",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "name": "Yellow500",
+    "hex": "#F0AF48",
+    "group": "special",
+    "use": "Brand accent, used sparingly",
+    "source": "ds",
+    "used": false
+   },
+   {
+    "name": "Purple100",
+    "hex": "#E3E5FC",
+    "group": "gradient",
+    "use": "Gradient anchor, purple end",
+    "source": "ds",
+    "used": false
+   },
+   {
+    "name": "Gold",
+    "hex": "#EFE6D8",
+    "group": "gradient",
+    "use": "Gradient anchor, gold end",
+    "source": "ds",
+    "used": false
+   },
+   {
+    "name": "Silver",
+    "hex": "#CECFD6",
+    "group": "gradient",
+    "use": "Gradient anchor, silver end",
+    "source": "ds",
+    "used": false
+   },
+   {
+    "name": "YumaBlue100",
+    "hex": "#E4E9FF",
+    "group": "special",
+    "use": "Selected-state tint behind brand blue (dock pill, chosen tile, unit chip)",
+    "source": "ops",
+    "used": true
+   },
+   {
+    "name": "Red400",
+    "hex": "#E5392C",
+    "group": "contextual",
+    "use": "Count badge on task tiles",
+    "source": "ops",
+    "used": true
+   },
+   {
+    "name": "Red100",
+    "hex": "#FCEBE5",
+    "group": "contextual",
+    "use": "Fault tint behind a faulty part card or row",
+    "source": "ops",
+    "used": true
+   },
+   {
+    "name": "Green100",
+    "hex": "#E7F3EE",
+    "group": "contextual",
+    "use": "Pass tint behind a passed check",
+    "source": "ops",
+    "used": true
+   }
+  ],
+  "semantic": [
+   {
+    "token": "content/primary",
+    "core": "Grey900",
+    "hex": "#222222",
+    "group": "content",
+    "use": "Body text, headings, default labels",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "content/secondary",
+    "core": "Grey600",
+    "hex": "#717171",
+    "group": "content",
+    "use": "Supporting text, metadata, captions",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "content/tertiary",
+    "core": "Grey500",
+    "hex": "#919191",
+    "group": "content",
+    "use": "Hints, placeholders, subtle labels",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "content/disabled",
+    "core": "Grey400",
+    "hex": "#B0B0B0",
+    "group": "content",
+    "use": "Text in disabled states",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "content/inverse",
+    "core": "White",
+    "hex": "#FFFFFF",
+    "group": "content",
+    "use": "Text on dark/filled backgrounds",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "content/positive",
+    "core": "Green500",
+    "hex": "#00654F",
+    "group": "content",
+    "use": "Success messages, positive indicators",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "content/caution",
+    "core": "Orange500",
+    "hex": "#E07912",
+    "group": "content",
+    "use": "Warning messages, caution indicators",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "content/negative",
+    "core": "Red500",
+    "hex": "#C13515",
+    "group": "content",
+    "use": "Error messages, destructive actions",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "content/brand",
+    "core": "YumaBlue500",
+    "hex": "#003CE6",
+    "group": "content",
+    "use": "Selected dock tab icon and label, stepper glyphs, selected choice-tile icon, in-flow links",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "surface/primary",
+    "core": "Grey900",
+    "hex": "#222222",
+    "group": "surface",
+    "use": "Dark/filled component backgrounds",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "surface/secondary",
+    "core": "Grey100",
+    "hex": "#F7F7F7",
+    "group": "surface",
+    "use": "Subtle container backgrounds",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "surface/disabled",
+    "core": "Grey300",
+    "hex": "#DDDDDD",
+    "group": "surface",
+    "use": "Disabled component backgrounds",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "surface/inverse",
+    "core": "White",
+    "hex": "#FFFFFF",
+    "group": "surface",
+    "use": "Light surface on dark canvas",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "surface/positive",
+    "core": "Green500",
+    "hex": "#00654F",
+    "group": "surface",
+    "use": "Success-state filled surfaces",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "surface/caution",
+    "core": "Orange500",
+    "hex": "#E07912",
+    "group": "surface",
+    "use": "Warning-state filled surfaces",
+    "source": "ds",
+    "used": false
+   },
+   {
+    "token": "surface/negative",
+    "core": "Red500",
+    "hex": "#C13515",
+    "group": "surface",
+    "use": "Error-state filled surfaces",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "surface/brand",
+    "core": "YumaBlue500",
+    "hex": "#003CE6",
+    "group": "surface",
+    "use": "Task-flow primary CTA (Finish, Confirm, primary choice tile). Deviates from DS Buttons, where Primary = surface/primary",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "surface/brand-subtle",
+    "core": "YumaBlue100",
+    "hex": "#E4E9FF",
+    "group": "surface",
+    "use": "Selected state: dock pill, chosen choice tile, unit chip, open (i) button",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "surface/badge",
+    "core": "Red400",
+    "hex": "#E5392C",
+    "group": "surface",
+    "use": "Open-item count badge on task tiles and the Spares tab",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "surface/negative-subtle",
+    "core": "Red100",
+    "hex": "#FCEBE5",
+    "group": "surface",
+    "use": "Faulty part card, fault row tint",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "surface/positive-subtle",
+    "core": "Green100",
+    "hex": "#E7F3EE",
+    "group": "surface",
+    "use": "Passed check card tint",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "border/primary",
+    "core": "Grey200",
+    "hex": "#E8E8E8",
+    "group": "border",
+    "use": "Default borders, card outlines, dividers",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "border/secondary",
+    "core": "Grey400",
+    "hex": "#B0B0B0",
+    "group": "border",
+    "use": "Stronger borders, focus rings, active",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "border/selected",
+    "core": "Grey900",
+    "hex": "#222222",
+    "group": "border",
+    "use": "Border on selected interactive components (e.g. selected chip)",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "border/positive",
+    "core": "Green500",
+    "hex": "#00654F",
+    "group": "border",
+    "use": "Border on success/positive components",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "border/caution",
+    "core": "Orange500",
+    "hex": "#E07912",
+    "group": "border",
+    "use": "Border on caution/warning components",
+    "source": "ds",
+    "used": false
+   },
+   {
+    "token": "border/negative",
+    "core": "Red500",
+    "hex": "#C13515",
+    "group": "border",
+    "use": "Border on error/negative components",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "border/brand",
+    "core": "YumaBlue500",
+    "hex": "#003CE6",
+    "group": "border",
+    "use": "Selected part-rail item, chosen choice tile (blue selection inside task flows)",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "canvas/primary",
+    "core": "White",
+    "hex": "#FFFFFF",
+    "group": "canvas",
+    "use": "Default page/screen background",
+    "source": "ds",
+    "used": true
+   },
+   {
+    "token": "canvas/inverse",
+    "core": "Grey900",
+    "hex": "#222222",
+    "group": "canvas",
+    "use": "Dark mode or inverted screen backgrounds",
+    "source": "ds",
+    "used": false
+   },
+   {
+    "token": "surface/brand-disabled",
+    "core": "—",
+    "hex": "#99B1F5",
+    "group": "surface",
+    "use": "Disabled blue button; Undo text on dark toasts",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "surface/brand-strong",
+    "core": "—",
+    "hex": "#0A2A99",
+    "group": "surface",
+    "use": "Hold button fill (dark blue variant)",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "content/progress-on-dark",
+    "core": "—",
+    "hex": "#3DD39A",
+    "group": "content",
+    "use": "Progress bar on the dark paused card",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "border/negative-subtle",
+    "core": "—",
+    "hex": "#E8B8AE",
+    "group": "border",
+    "use": "Red pill border (Penalty remove)",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "surface/caution-subtle",
+    "core": "—",
+    "hex": "#FFF7E6",
+    "group": "surface",
+    "use": "Amber tint: spare on its way (Resolve faults, Sparecard); #FFF3DC aligns to this",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   },
+   {
+    "token": "surface/dock-glass",
+    "core": "—",
+    "hex": "rgba(38,38,40,.72)",
+    "group": "surface",
+    "use": "Web dock base (dark glass); the APK dock is white",
+    "source": "ops",
+    "used": true,
+    "status": "approved"
+   }
+  ]
+ },
+ "typography": [
+  {
+   "token": "Display/Large",
+   "size": 128,
+   "weight": 700,
+   "lineHeight": 160,
+   "use": "Bold numbers only (large balance or stat figure)",
+   "source": "ds",
+   "used": false
+  },
+  {
+   "token": "Display/Medium",
+   "size": 64,
+   "weight": 700,
+   "lineHeight": 84,
+   "use": "Decorative bold text and numbers",
+   "source": "ds",
+   "used": false
+  },
+  {
+   "token": "Display/Small",
+   "size": 40,
+   "weight": 700,
+   "lineHeight": 52,
+   "use": "Functional numbers that can change",
+   "source": "ds",
+   "used": false
+  },
+  {
+   "token": "Headings/Large",
+   "size": 32,
+   "weight": 700,
+   "lineHeight": 40,
+   "use": "Page Header only",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Headings/Medium",
+   "size": 24,
+   "weight": 700,
+   "lineHeight": 28,
+   "use": "Empty State only",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Headings/Small",
+   "size": 20,
+   "weight": 700,
+   "lineHeight": 28,
+   "use": "Section headings",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Headings/Small500",
+   "size": 20,
+   "weight": 500,
+   "lineHeight": 28,
+   "use": "Section headings with lighter weight",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Label/Medium700",
+   "size": 16,
+   "weight": 700,
+   "lineHeight": 20,
+   "use": "Emphasis labels: primary button text, active nav items",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Label/Medium",
+   "size": 16,
+   "weight": 500,
+   "lineHeight": 20,
+   "use": "Buttons, tabs, chips, list headlines",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Label/Small",
+   "size": 14,
+   "weight": 500,
+   "lineHeight": 16,
+   "use": "Subheadings, small labels",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Label/XSmall",
+   "size": 12,
+   "weight": 500,
+   "lineHeight": 16,
+   "use": "Tags, dock labels",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Body/Medium",
+   "size": 16,
+   "weight": 500,
+   "lineHeight": 24,
+   "use": "Reading text, descriptions",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Body/Small",
+   "size": 14,
+   "weight": 500,
+   "lineHeight": 20,
+   "use": "Helper text, secondary descriptions",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Body/XSmall",
+   "size": 12,
+   "weight": 500,
+   "lineHeight": 20,
+   "use": "Smallest reading text",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "Label/Small700",
+   "size": 14,
+   "weight": 700,
+   "lineHeight": 16,
+   "use": "Count badge number on task tiles (Compose: labelSmall.copy(fontWeight = Bold))",
+   "source": "ops",
+   "used": true
+  }
+ ],
+ "spacing": [
+  {
+   "token": "spacing-1",
+   "value": 4,
+   "use": "Micro gaps: icon to label, badge padding",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "spacing-2",
+   "value": 8,
+   "use": "Tight spacing: inner component padding, Top App Bar to Page Header",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "spacing-3",
+   "value": 12,
+   "use": "Ops: the app's most-used gap (103 uses in the APK, ~640 px values in the prototype). Approved 24 Dec as an Ops addition rather than reworking every screen.",
+   "source": "ops",
+   "used": true,
+   "status": "approved"
+  },
+  {
+   "token": "spacing-4",
+   "value": 16,
+   "use": "Default padding inside components, title to subtext gap in Page Header",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "spacing-6",
+   "value": 24,
+   "use": "Screen horizontal padding, section padding, card padding",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "spacing-9",
+   "value": 36,
+   "use": "Between sections; line-item spacing within a section",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "spacing-12",
+   "value": 48,
+   "use": "Page Header to first content; between sections",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "spacing-16",
+   "value": 64,
+   "use": "Page-level vertical rhythm, hero spacing",
+   "source": "ds",
+   "used": true
+  }
+ ],
+ "radius": [
+  {
+   "token": "radius-1",
+   "value": 4,
+   "use": "Scan bracket corners (Scan spec). The DS has no radius token file: this value is read from a component spec",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "radius-2",
+   "value": 8,
+   "use": "List Item 40dp icon container (List Item spec)",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "radius-full",
+   "value": 100,
+   "use": "Pill: Buttons, Chips, Tag, Dock, PillNudge, Footer button",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "radius-3",
+   "value": 12,
+   "use": "Small containers: search field, toast, part-rail tile, stepper, checklist card",
+   "source": "ops",
+   "used": true
+  },
+  {
+   "token": "radius-4",
+   "value": 16,
+   "use": "Cards: task progress card, penalty card, Finish button, multi-quantity unit card",
+   "source": "ops",
+   "used": true
+  },
+  {
+   "token": "radius-6",
+   "value": 24,
+   "use": "Large floating card: paused task (resume) card",
+   "source": "ops",
+   "used": true
+  },
+  {
+   "token": "radius-sheet",
+   "value": 28,
+   "use": "Bottom sheet top corners (Material 3 ModalBottomSheet default; not set explicitly in code)",
+   "source": "ops",
+   "used": true
+  }
+ ],
+ "elevation": [
+  {
+   "token": "elevation/floating",
+   "css": "0 4px 16px rgba(0,0,0,0.08)",
+   "use": "Floating buttons on the Top App Bar (DS). Ops task tiles (.tk-card) use the same value",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "overlay/scrim",
+   "css": "rgba(0,0,0,0.5)",
+   "use": "Overlay behind sheets and dialogs (DS Overlay: the one allowed use of Black)",
+   "source": "ds",
+   "used": true
+  },
+  {
+   "token": "elevation/raised",
+   "css": "0 8px 24px rgba(22,24,46,0.10), 0 2px 6px rgba(22,24,46,0.06)",
+   "use": "Checklist card while it is the current card / being swiped",
+   "source": "ops",
+   "used": true
+  },
+  {
+   "token": "elevation/dock",
+   "css": "0 6px 20px rgba(0,0,0,0.14)",
+   "use": "Floating bottom dock (Compose: shadow 12dp)",
+   "source": "ops",
+   "used": true
+  },
+  {
+   "token": "elevation/overlay-card",
+   "css": "0 12px 28px rgba(0,0,0,0.32), 0 2px 6px rgba(0,0,0,0.18)",
+   "use": "Paused task card floating over a list (Compose: shadow 14dp)",
+   "source": "ops",
+   "used": true
+  }
+ ],
+ "offSystem": [
+  {
+   "value": "13px (prototype)",
+   "kind": "size",
+   "where": "Prototype CSS small text (~140 uses); the APK 13sp uses moved to Body/Small 14, Label/Small 14 bold or Label/XSmall 12 (24 Dec)",
+   "nearest": "Body/Small 14/20 or Label/XSmall 12/16",
+   "note": "Replace by role, screen by screen; not swept automatically"
+  },
+  {
+   "value": "11sp",
+   "kind": "size",
+   "where": "Dock count badge, avatar initials (IconStack); other 11sp text moved to 12 (24 Dec)",
+   "nearest": "Label/XSmall 12/16",
+   "note": "Decision needed with the dock design",
+   "decision": true
+  },
+  {
+   "value": "12/15sp",
+   "kind": "size",
+   "where": "Part rail label (PartRail)",
+   "nearest": "Label/XSmall 12/16",
+   "note": "Kept on purpose: 12sp with a 15sp line keeps two-line part names inside the 80dp rail. Token line height (16) only if the rail is re-measured"
+  },
+  {
+   "value": "26sp",
+   "kind": "size",
+   "where": "Electrical tile glyph (icon drawn as text)",
+   "nearest": "icon size, not a type style",
+   "note": "Not text: draw it as an icon (24dp). 19sp headings moved to Headings/Small500 (24 Dec)"
+  },
+  {
+   "value": "10dp",
+   "kind": "spacing",
+   "where": "ScanStep vertical padding, search field bottom",
+   "nearest": "spacing-2 (8)",
+   "note": "Replace",
+   "decision": true
+  },
+  {
+   "value": "20dp",
+   "kind": "spacing",
+   "where": "Paused card horizontal padding",
+   "nearest": "spacing-6 (24)",
+   "note": "Replace",
+   "decision": true
+  },
+  {
+   "value": "6dp · 3dp · 2dp",
+   "kind": "spacing",
+   "where": "Badge offsets, rail tile inner padding",
+   "nearest": "spacing-1 (4)",
+   "note": "Replace",
+   "decision": true
+  }
+ ],
+ "merged": [
+  {
+   "from": "content/penalty",
+   "was": "#5B3FD6",
+   "into": "content/brand"
+  },
+  {
+   "from": "surface/penalty-subtle",
+   "was": "#EAE6FB",
+   "into": "surface/brand-subtle"
+  },
+  {
+   "from": "border/penalty",
+   "was": "#D2CCF3",
+   "into": "border/brand"
+  },
+  {
+   "from": "surface/task-tile",
+   "was": "#EDF0F7",
+   "into": "surface/secondary"
+  },
+  {
+   "from": "surface/tag",
+   "was": "#E9E9EC",
+   "into": "border/primary (Grey200)"
+  },
+  {
+   "from": "content/nav-inactive",
+   "was": "#5F6573",
+   "into": "content/secondary"
+  },
+  {
+   "from": "surface/action-disabled",
+   "was": "#C9CBD3",
+   "into": "surface/disabled"
+  },
+  {
+   "from": "surface/power-on",
+   "was": "#1F9D55",
+   "into": "surface/positive"
+  },
+  {
+   "from": "content/paused",
+   "was": "#F5A524",
+   "into": "content/caution"
+  }
+ ],
+ "decided": [
+  {
+   "value": "52dp",
+   "kind": "size",
+   "where": "Height of PrimaryBtn, OutlineBtn, DashedBtn, HoldButton",
+   "nearest": "DS Buttons height 64px",
+   "note": "decided 24 Dec: keep 52dp (current size stays)",
+   "decision": false
+  },
+  {
+   "value": "44dp",
+   "kind": "size",
+   "where": "Search field height",
+   "nearest": "48dp minimum touch target (Chips spec)",
+   "note": "decided 24 Dec: keep 44dp (current size stays)",
+   "decision": false
+  },
+  {
+   "value": "12dp",
+   "kind": "spacing",
+   "where": "Very common vertical padding (toast, bundle head, ScanStep body, progress card)",
+   "nearest": "spacing-2 (8) or spacing-4 (16)",
+   "note": "decided: approved as spacing-3 (12)",
+   "decision": false
+  },
+  {
+   "value": "14dp",
+   "kind": "radius",
+   "where": "All 52dp task buttons and choice tiles (33 uses)",
+   "nearest": "radius-3 (12) or radius-4 (16)",
+   "note": "decided 24 Dec: buttons follow the DS (full pill); tiles and cards use 12",
+   "decision": false
+  },
+  {
+   "value": "26 · 30 · 36dp",
+   "kind": "radius",
+   "where": "Dock and dock pill, floating pills",
+   "nearest": "radius-full (100)",
+   "note": "decided 24 Dec: keep the current dock and floating-pill shapes",
+   "decision": false
+  },
+  {
+   "value": "6 · 9dp",
+   "kind": "radius",
+   "where": "Small tags, inner images",
+   "nearest": "radius-1 (4) / radius-2 (8)",
+   "note": "decided 24 Dec: follow the DS: 4 and 8",
+   "decision": false
+  }
+ ]
+}</script></head>
 <script>/* 22 Dec: paste the Firebase web config here to make comments live for everyone (Firestore + anonymous auth). null = comments stay in this browser. */window.DS_FIREBASE=window.DS_FIREBASE||{apiKey:"AIzaSyDjdJqhy5YgRqbeO6VF-Ezu_5YyJCuOGsc",authDomain:"yuzen-docspace.firebaseapp.com",projectId:"yuzen-docspace",storageBucket:"yuzen-docspace.firebasestorage.app",messagingSenderId:"510804924554",appId:"1:510804924554:web:d7434a3685d3dd13157573"};</script>
 <body class="mode-inspect">
 <script>/* 18 Dec: app switcher (same behaviour as the deck's) */
@@ -314,16 +1282,17 @@ m.querySelector('[aria-current]').addEventListener('click',e=>{e.preventDefault(
 let host=null;try{host=window.parent!==window&&window.parent.__dsHost}catch(e){}
 if(window.__DS_STATIC)m.querySelector('a[href="/dist/deck/"]').setAttribute('href','../deck/');/* 21 Dec: GitHub Pages copy sits at ops/docspace/, the deck at ops/deck/ */
 if(host)m.querySelector('a[href="/dist/deck/"]').addEventListener('click',e=>{e.preventDefault();set(false);host.switchApp('deck')});
+for(const app of ['design','handoff']){const dg=m.querySelector(`[data-app="${app}"]`);/* 24 Dec: Design documentation + Handoff */if(window.__DS_STATIC)dg.setAttribute('href',`../${app}/`);if(host)dg.addEventListener('click',e=>{e.preventDefault();set(false);host.switchApp(app)})}
 document.addEventListener('pointerdown',e=>{if(!m.hidden&&!w.contains(e.target))set(false)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){e.stopPropagation();set(false);b.focus()}},true);});
 </script>
 <main>
-  <aside id="pages" aria-label="Pages"><div class="pg-top"><div class="app-sw"><!-- 18 Dec: app switcher; the same component sits in deck.html --><button class="brand" type="button" aria-haspopup="menu" aria-expanded="false" title="Switch app"><span class="hx"><i>y</i></span><div><b>Doc space</b><span>Boards of live screens</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="app-menu" role="menu" hidden><a role="menuitem" href="/dist/deck/"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="at"><b>Ops control deck</b><small>Modules, workflows, YC flows</small></span></a><a role="menuitem" href="#" aria-current="page"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="11" rx="1.5"/><rect x="14" y="9" width="7" height="11" rx="1.5"/><path d="M10 9.5h4" stroke-linecap="round"/></svg></span><span class="at"><b>Doc space</b><small>Boards of live screens</small></span></a></div></div></div><select id="boardSel" title="Board" hidden></select><input id="boardTitle" spellcheck="false" title="Board title" hidden><div class="pg-h">Pages<button type="button" id="pgAdd" title="Add page" aria-label="Add page">+</button></div><ul id="pgList"></ul><div class="pg-foot"><p class="pg-tip">Double-click a page to rename it.</p><label class="rel-dd" title="Which version of the app this board's screens show"><span>Version</span><select id="relSw" aria-label="App version"><option value="1">Version 1 · frozen</option><option value="2">Version 2 · in progress</option></select></label><button class="btn" id="reloadAll" title="Re-read the latest build and replay every screen">Reload screens</button><span id="saveSt"></span></div></aside>
+  <aside id="pages" aria-label="Pages"><div class="pg-top"><div class="app-sw"><!-- 18 Dec: app switcher; the same component sits in deck.html --><button class="brand" type="button" aria-haspopup="menu" aria-expanded="false" title="Switch app"><span class="hx"><i>y</i></span><div><b>Doc space</b><span>Boards of live screens</span></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="app-menu" role="menu" hidden><a role="menuitem" href="/dist/deck/"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="at"><b>Ops control deck</b><small>Modules, workflows, YC flows</small></span></a><a role="menuitem" href="#" aria-current="page"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="11" rx="1.5"/><rect x="14" y="9" width="7" height="11" rx="1.5"/><path d="M10 9.5h4" stroke-linecap="round"/></svg></span><span class="at"><b>Doc space</b><small>Boards of live screens</small></span></a><a role="menuitem" href="/dist/design/" data-app="design"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="M4 16.5h7M4 20h4M14 14l3.5 6h-7z"/></svg></span><span class="at"><b>Design documentation</b><small>Tokens and components</small></span></a><a role="menuitem" href="/dist/handoff/" data-app="handoff"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8M12 12v8"/></svg></span><span class="at"><b>Handoff</b><small>Deliverables for engineering</small></span></a></div></div></div><select id="boardSel" title="Board" hidden></select><input id="boardTitle" spellcheck="false" title="Board title" hidden><div class="pg-h">Pages<button type="button" id="pgAdd" title="Add page" aria-label="Add page">+</button></div><ul id="pgList"></ul><div class="pg-foot"><p class="pg-tip">Double-click a page to rename it.</p><label class="rel-dd" title="Which version of the app this board's screens show"><span>Version</span><select id="relSw" aria-label="App version"><option value="1">Version 1 · 17 Dec 2026 · frozen</option><option value="2" data-s2d>Version 2 · 24 Dec 2026 · in progress</option></select></label><button class="btn" id="reloadAll" title="Re-read the latest build and replay every screen">Reload screens</button><span id="saveSt"></span></div></aside>
   <div id="vp">
     <div id="world"><svg id="wires"><defs><marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1L10 6L2 11" fill="none" stroke="#003CE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g id="wg"></g></svg><div id="items"></div><div id="labels"></div><div id="gl"></div></div>
     <div id="marq"></div><div id="cmPop" class="cm-pop" hidden></div>
   </div>
-  <aside id="side"><div id="zrow"><b>Zoom</b><span class="zc"><button type="button" id="zOut" title="Zoom out  −" aria-label="Zoom out">−</button><span id="zoomPct" title="Zoom to fit  ⇧1"></span><button type="button" id="zIn" title="Zoom in  +" aria-label="Zoom in">+</button></span></div><div id="panel"></div></aside>
+  <aside id="side"><div id="zrow"><b>Zoom</b><span class="zc"><button type="button" id="zOut" title="Zoom out  −" aria-label="Zoom out">−</button><span id="zoomPct" title="Zoom to fit  ⇧1"></span><button type="button" id="zIn" title="Zoom in  +" aria-label="Zoom in">+</button></span><button type="button" id="zReset" title="Reset view: back to Contents (or fit everything)  ⇧0">Reset view</button></div><div id="panel"></div></aside>
 </main>
 <div id="dock" role="toolbar" aria-label="Tools">
   <div class="tools" id="tools">
@@ -429,7 +1398,7 @@ function applyView(){
   clearTimeout(viewT);viewT=setTimeout(()=>{try{localStorage.setItem('ds-view-'+boardName,JSON.stringify(V))}catch(e){}},300);
   queueVisible();
 }
-function zoomAt(cx,cy,f){const r=vp.getBoundingClientRect(),px=cx-r.left,py=cy-r.top,wx=(px-V.x)/V.z,wy=(py-V.y)/V.z;const nz=Math.min(4,Math.max(.04,V.z*f));V.x=px-wx*nz;V.y=py-wy*nz;V.z=nz;applyView()}
+function zoomAt(cx,cy,f){const r=vp.getBoundingClientRect(),px=cx-r.left,py=cy-r.top,wx=(px-V.x)/V.z,wy=(py-V.y)/V.z;const nz=Math.min(4,Math.max(.01,V.z*f));V.x=px-wx*nz;V.y=py-wy*nz;V.z=nz;applyView()}
 function toWorld(cx,cy){const r=vp.getBoundingClientRect();return{x:(cx-r.left-V.x)/V.z,y:(cy-r.top-V.y)/V.z}}
 function bbox(ids){let L=1e9,T=1e9,R=-1e9,Bt=-1e9,n=0;for(const it of B.items){if(it.type==='arrow'||(ids&&!ids.has(it.id)))continue;const r=rectOf(it.id);if(!r)continue;n++;L=Math.min(L,r.x);T=Math.min(T,r.y);R=Math.max(R,r.x+r.w);Bt=Math.max(Bt,r.y+r.h)}return n?{x:L,y:T,w:R-L,h:Bt-T}:null}
 function flyTo(id){const b=bbox(new Set([id]));if(!b)return;const r=vp.getBoundingClientRect(),pad=60,z=Math.min((r.width-pad*2)/b.w,(r.height-pad*2)/b.h,1.2),
@@ -438,6 +1407,8 @@ function flyTo(id){const b=bbox(new Set([id]));if(!b)return;const r=vp.getBoundi
 vp.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-go]');if(!g)return;e.stopPropagation();e.preventDefault();flyTo(g.dataset.go)},true);
 function fit(){const b=bbox(sel.size?sel:null)||bbox();if(!b)return;const r=vp.getBoundingClientRect(),pad=Math.min(90,r.width/6,r.height/6);const z=Math.max(.05,Math.min((r.width-pad*2)/b.w,(r.height-pad*2)/b.h,1.5));/* 22 Dec: a narrow window gave a negative zoom */V.z=z;V.x=(r.width-b.w*z)/2-b.x*z;V.y=(r.height-b.h*z)/2-b.y*z;applyView()}
 $('#zoomPct').onclick=fit;
+function resetView(){if(B&&B.items.some(i=>i.id==='ct_g'))flyTo('ct_g');else{sel.clear();fit()}}/* 24 Dec */$('#zReset').onclick=resetView;
+document.addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='Digit0'&&!/INPUT|TEXTAREA/.test((e.target.tagName||''))&&!e.target.isContentEditable){e.preventDefault();resetView()}});
 $('#zIn').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1.25)};$('#zOut').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1/1.25)};
 
 /* ---------- render ---------- */
@@ -726,7 +1697,8 @@ function attach(id,f){
   d.addEventListener('scroll',()=>{if(mode==='inspect'&&(insp.id===id||insp.pinId===id))drawOv(id);drawMarks(id)},true);
   d.addEventListener('keydown',e=>{if(isTyping(e.target))return;if(mode==='interact'){const k=e.key.toLowerCase();if(!(e.key.length===1&&'vidtanc'.includes(k))&&e.key!=='Escape'&&!(e.metaKey||e.ctrlKey))return}onKey(e)},true);
   d.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;vp.classList.remove('panning')}},true);
-  d.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=f.iframe.getBoundingClientRect();zoomAt(r.left+e.clientX*V.z,r.top+e.clientY*V.z,Math.exp(-e.deltaY*.01))}},{passive:false,capture:true});
+  d.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const r=f.iframe.getBoundingClientRect();zoomAt(r.left+e.clientX*V.z,r.top+e.clientY*V.z,Math.exp(-e.deltaY*.01))}
+    else if(mode!=='interact'){e.preventDefault();V.x-=e.deltaX;V.y-=e.deltaY;applyView()}/* 24 Dec: over a screen the board still pans (the canvas never stops); Interact mode scrolls inside the app */},{passive:false,capture:true});
 }
 const px=v=>parseFloat(v)||0, r1=v=>Math.round(v*10)/10;
 /* 21 Dec: what kind of thing an element is, shown as a Figma-style badge */
@@ -855,6 +1827,20 @@ function align(k){const its=[...sel].map(item).filter(i=>i&&i.type!=='arrow');if
   for(const {i,r} of rs){if(k==='l')i.x=b.x;if(k==='r')i.x=b.x+b.w-r.w;if(k==='ch')i.x=Math.round(b.x+b.w/2-r.w/2);if(k==='t')i.y=b.y;if(k==='b')i.y=b.y+b.h-r.h;if(k==='cv')i.y=Math.round(b.y+b.h/2-r.h/2)}
   if(k==='dh'||k==='dv'){const H=k==='dh',s=rs.slice().sort((a,c)=>H?a.r.x-c.r.x:a.r.y-c.r.y),tot=s.reduce((t,o)=>t+(H?o.r.w:o.r.h),0),gap=((H?b.w:b.h)-tot)/(s.length-1);let p=H?b.x:b.y;for(const o of s){if(H)o.i.x=Math.round(p);else o.i.y=Math.round(p);p+=(H?o.r.w:o.r.h)+gap}}
   render();save()}
+/* 24 Dec: design tokens in Inspect. Same source as the Design documentation (designdoc/tokens.json): the company design system's names
+   (content/primary, Label/Medium700, spacing-4…) plus the Ops additions. Values that match no token are flagged "off-system". */
+let TOK=window.DS_TOKENS||null;if(!TOK)fetch('/designdoc/tokens.json').then(r=>r.ok?r.json():null).then(j=>{TOK=j}).catch(()=>{});
+function tkB(t,src){return `<span class="tk tk-${src==='ops'?'ops':src==='off'?'off':'ds'}" title="${src==='ops'?'Ops addition':src==='off'?'Not a token':'Design system'}">${esc(t)}</span>`}
+function tkColor(h,kind){if(!TOK||!TOK.colors)return '';h=(h||'').split(' ')[0].toUpperCase();if(!/^#[0-9A-F]{6}$/.test(h))return '';
+  const pref={text:['content'],fill:['surface','canvas'],border:['border']}[kind]||[],S=(TOK.colors.semantic||[]).filter(t=>(t.hex||'').toUpperCase()===h);
+  const best=S.filter(t=>pref.includes(t.group));const pick=(best.length?best:S).slice(0,2);if(pick.length)return pick.map(t=>tkB(t.token,t.source)).join(' ');
+  const c=(TOK.colors.core||[]).find(t=>(t.hex||'').toUpperCase()===h);return c?tkB(c.name+' (core)',c.source):tkB('off-system','off')}
+function tkType(size,weight,lh){if(!TOK||!TOK.typography)return '';const L=lh==='normal'?null:Math.round(lh);
+  const m=TOK.typography.find(t=>t.size===Math.round(size)&&t.weight===+weight&&(L==null||t.lineHeight===L));if(m)return tkB(m.token,m.source);
+  const n=TOK.typography.filter(t=>t.size===Math.round(size)&&t.weight===+weight)[0];return n?tkB(n.token+' · line height '+(L??'normal')+' ≠ '+n.lineHeight,'off'):tkB('off-system','off')}
+function tkSp(v){if(!TOK||!TOK.spacing||!v)return '';const t=TOK.spacing.find(x=>x.value===Math.round(v));return t?tkB(t.token,t.source):tkB(v+' off-scale','off')}
+function tkRad(v){if(!TOK||!TOK.radius||!v)return '';const t=TOK.radius.find(x=>x.value===Math.round(v));return t?tkB(t.token,t.source):''}
+function tkTypeKey(k){const m=/ (\d+) · ([\d.]+)\/([\d.]+|normal) · (#[0-9A-Fa-f]{6})/.exec(k);return m?tkType(+m[2],+m[1],m[3]==='normal'?'normal':+m[3])+' '+tkColor(m[4],'text'):''}
 function inspTarget(){if(insp.pin&&insp.pinId&&insp.pin.isConnected)return{id:insp.pinId,f:frames.get(insp.pinId),e:insp.pin};return{id:insp.id,f:insp.id&&frames.get(insp.id),e:insp.hover}}
 function inspectPanel(){
   const {f,e}=inspTarget();
@@ -866,14 +1852,14 @@ function inspectPanel(){
     h+=sec(insp.pin?'Selected':'Hovered',kv([['Type',`<span class="kd">${KIND_IC[kd]}${KIND_NM[kd]}</span>`],['Element',esc(e.tagName.toLowerCase()+cls)],['Width',`${sz.w} · ${r1(r.width)}px`],['Height',`${sz.h} · ${r1(r.height)}px`],['Position',`x ${r1(r.left)}  y ${r1(r.top)}`],e.dataset&&e.dataset.pa?['Action',esc('data-pa="'+e.dataset.pa+'"')]:null]),`<small>${insp.pin?'Esc to deselect':'click to select'}</small>`);
     const txt=(e.innerText||'').trim();
     if(txt){const fam=c.fontFamily.split(',')[0].replace(/["']/g,''),lh=c.lineHeight==='normal'?'normal':r1(px(c.lineHeight))+'px';
-      h+=sec('Typography',kv([['Font',esc(fam)],['Weight',c.fontWeight],['Size',r1(px(c.fontSize))+'px'],['Line height',lh],['Letter spacing',c.letterSpacing==='normal'?'0':c.letterSpacing],['Colour',`<i class="sw" style="background:${c.color}"></i>${hex(c.color)}`],c.textAlign!=='start'?['Align',c.textAlign]:null,c.textTransform!=='none'?['Transform',c.textTransform]:null,['Text',esc(txt.slice(0,60))+(txt.length>60?'…':'')]]))}
+      h+=sec('Typography',kv([TOK?['Style',tkType(px(c.fontSize),c.fontWeight,lh==='normal'?'normal':px(c.lineHeight))]:null,['Font',esc(fam)],['Weight',c.fontWeight],['Size',r1(px(c.fontSize))+'px'],['Line height',lh],['Letter spacing',c.letterSpacing==='normal'?'0':c.letterSpacing],['Colour',`<i class="sw" style="background:${c.color}"></i>${hex(c.color)} ${tkColor(hex(c.color),'text')}`],c.textAlign!=='start'?['Align',c.textAlign]:null,c.textTransform!=='none'?['Transform',c.textTransform]:null,['Text',esc(txt.slice(0,60))+(txt.length>60?'…':'')]]))}
     const p=['Top','Right','Bottom','Left'].map(s=>r1(px(c['padding'+s]))),m=['Top','Right','Bottom','Left'].map(s=>r1(px(c['margin'+s]))),bw=r1(px(c.borderTopWidth));
     h+=sec('Spacing',`<div class="box"><div class="bm"><span class="tag">margin</span><div>${m[0]||'–'}</div><div class="l4"><span>${m[3]||'–'}</span><div class="bp" style="flex:1;margin:2px 6px;position:relative"><span class="tag">padding</span><div>${p[0]||'–'}</div><div class="l4"><span>${p[3]||'–'}</span><div class="bc" style="flex:1;margin:0 6px">${r1(r.width-px(c.paddingLeft)-px(c.paddingRight)-2*bw)} × ${r1(r.height-px(c.paddingTop)-px(c.paddingBottom)-2*bw)}</div><span>${p[1]||'–'}</span></div><div>${p[2]||'–'}</div></div><span>${m[1]||'–'}</span></div><div>${m[2]||'–'}</div></div></div>`+
-      kv([['Padding',p.join(' ')],['Margin',m.join(' ')]]));
+      kv([['Padding',p.join(' ')],['Margin',m.join(' ')],TOK&&(p.some(Boolean)||m.some(Boolean))?['Tokens',[...new Set(p.concat(m).filter(Boolean))].map(tkSp).join(' ')]:null]));
     const lay=/flex|grid/.test(c.display);
-    if(lay)h+=sec('Layout',kv([['Display',c.display],c.display.includes('flex')?['Direction',c.flexDirection]:null,['Gap',c.gap==='normal'?'0':c.gap],['Align',c.alignItems],['Justify',c.justifyContent]]));
+    if(lay)h+=sec('Layout',kv([['Display',c.display],c.display.includes('flex')?['Direction',c.flexDirection]:null,['Gap',(c.gap==='normal'?'0':c.gap)+(c.gap!=='normal'&&px(c.gap)?' '+tkSp(px(c.gap)):'')],['Align',c.alignItems],['Justify',c.justifyContent]]));
     const bg=c.backgroundColor,hasBg=!transparent(bg);
-    h+=sec('Fill & border',kv([['Background',hasBg?`<i class="sw" style="background:${bg}"></i>${hex(bg)}`:(c.backgroundImage!=='none'?'gradient / image':'none')],['Radius',c.borderRadius==='0px'?'0':c.borderRadius],['Border',bw?`${bw}px ${c.borderTopStyle} ${hex(c.borderTopColor)}`:'none'],c.boxShadow!=='none'?['Shadow',esc(c.boxShadow)]:null,c.opacity!=='1'?['Opacity',c.opacity]:null]),'<button class="pbtn" id="pCss">Copy CSS</button>');
+    h+=sec('Fill & border',kv([['Background',hasBg?`<i class="sw" style="background:${bg}"></i>${hex(bg)} ${tkColor(hex(bg),'fill')}`:(c.backgroundImage!=='none'?'gradient / image':'none')],['Radius',(c.borderRadius==='0px'?'0':c.borderRadius)+(c.borderRadius!=='0px'?' '+tkRad(px(c.borderRadius)):'')],['Border',bw?`${bw}px ${c.borderTopStyle} ${hex(c.borderTopColor)} ${tkColor(hex(c.borderTopColor),'border')}`:'none'],c.boxShadow!=='none'?['Shadow',esc(c.boxShadow)]:null,c.opacity!=='1'?['Opacity',c.opacity]:null]),'<button class="pbtn" id="pCss">Copy CSS</button>');
   }
   h+=sec('Text styles on this screen','<div id="pStyles"></div>',`<small>hover to highlight</small>`)+sec('Colours on this screen','<div id="pCols"></div>');
   return h;
@@ -893,8 +1879,8 @@ function wireInspect(){
     const t=L.filter(Boolean).join('\n');navigator.clipboard.writeText(t).then(()=>toast('CSS copied'),()=>toast('Copy blocked by the browser'))};
   if(!f.scan||Date.now()-f.scanT>2500){f.scan=screenScan(f);f.scanT=Date.now()}const s=f.scan;
   const row=(o,label,i,kind)=>`<div class="st-row" data-k="${kind}" data-i="${i}"><span class="s">${label}</span><span class="n">×${o.els.length}</span></div>`;
-  $('#pStyles').innerHTML=s.ty.map((o,i)=>row(o,esc(o.k),i,'t')).join('')||'<div class="hint">No text</div>';
-  $('#pCols').innerHTML=s.co.map((o,i)=>row(o,`<i class="sw" style="background:${o.raw}"></i>${esc(o.k)} <span class="n">${[...o.use].join(' + ')}</span>`,i,'c')).join('');
+  $('#pStyles').innerHTML=s.ty.map((o,i)=>row(o,(TOK?tkTypeKey(o.k)+'<br>':'')+esc(o.k),i,'t')).join('')||'<div class="hint">No text</div>';
+  $('#pCols').innerHTML=s.co.map((o,i)=>row(o,`<i class="sw" style="background:${o.raw}"></i>${esc(o.k)} ${tkColor(o.k,o.use.has('text')?'text':'fill')} <span class="n">${[...o.use].join(' + ')}</span>`,i,'c')).join('');
   $('#panel').querySelectorAll('.st-row').forEach(r=>{const o=(r.dataset.k==='t'?s.ty:s.co)[+r.dataset.i];r.onmouseenter=()=>{insp.hl=o.els;drawOv(T0.id)};r.onmouseleave=()=>{insp.hl=[];drawOv(T0.id)}});
 }
 window.addEventListener('resize',()=>applyView());
@@ -1009,6 +1995,45 @@ vp.addEventListener('pointerdown',e=>{if(e.button>0||spaceDown)return;if(e.targe
   const fx=()=>{const n=$('#cmPop #cmNm'),x=(n&&!n.value)?n:$('#cmPop #cmTx');if(x&&CM.draft)x.focus()};addEventListener('pointerup',()=>{fx();setTimeout(fx,0)},{once:true,capture:true});addEventListener('click',()=>setTimeout(fx,0),{once:true,capture:true})/* focus again after the click finishes, whatever the press length */},true);
 /* cmInit() runs from boot2, once boardName is known */
 
+})();
+</script>
+<script data-app="docspace">/* 24 Dec: one shared header for the Ops tools (Ops control deck · Doc space · Design documentation · Handoff).
+   Same dark bar + app switcher as the deck. Skipped when the page runs inside the deck (the deck's own header shows there). */
+(function(){
+  try{if(window.parent!==window&&window.parent.__appSwitch)return}catch(e){}
+  if(document.querySelector('.ops-shell'))return;
+  var cur=(document.currentScript&&document.currentScript.dataset.app)||window.__OPS_APP||'';
+  var local=location.port==='8440',H={
+    deck:local?'/dist/deck/':'../deck/', docspace:local?'/docspace/':'../docspace/',
+    design:local?'/dist/design/':'../design/', handoff:local?'/dist/handoff/':'../handoff/'};
+  var A=[['deck','Ops control deck','Modules, workflows, YC flows','<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'],
+    ['docspace','Doc space','Boards of live screens','<rect x="3" y="4" width="7" height="11" rx="1.5"/><rect x="14" y="9" width="7" height="11" rx="1.5"/><path d="M10 9.5h4"/>'],
+    ['design','Design documentation','Tokens and components','<rect x="4" y="4" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="M4 16.5h7M4 20h4M14 14l3.5 6h-7z"/>'],
+    ['handoff','Handoff','Deliverables for engineering','<path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8M12 12v8"/>']];
+  var me=A.filter(function(a){return a[0]===cur})[0]||A[0];
+  var css='.ops-shell{position:fixed;left:0;right:0;top:0;height:52px;z-index:1000;display:flex;align-items:center;gap:12px;padding:0 16px;background:#1F2025;border-bottom:1px solid #2E3038;font-family:Satoshi,system-ui,sans-serif;-webkit-font-smoothing:antialiased}'+
+   '.ops-shell .osw{position:relative}.ops-shell .ob{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;border:0;border-radius:12px;background:none;cursor:pointer;text-align:left}'+
+   '.ops-shell .ob:hover,.ops-shell .ob[aria-expanded="true"]{background:#2C2E35}'+
+   '.ops-shell .hx{width:26px;height:30px;flex:none;background:#EDB75A;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center}'+
+   '.ops-shell .hx i{width:21px;height:25px;background:linear-gradient(150deg,#6A21C9,#9B30E6);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px Satoshi,system-ui;font-style:normal}'+
+   '.ops-shell .bt{display:flex;flex-direction:column;line-height:1.1;white-space:nowrap}.ops-shell .bt b{font:700 15px Satoshi,system-ui;color:#fff}.ops-shell .bt span{font-size:10px;color:#9EA2AE;letter-spacing:.07em;text-transform:uppercase}'+
+   '.ops-shell .cv{width:16px;height:16px;color:#9EA2AE;transition:transform .15s}.ops-shell .ob[aria-expanded="true"] .cv{transform:rotate(180deg)}'+
+   '.ops-shell .om{position:absolute;top:calc(100% + 8px);left:-4px;min-width:280px;display:flex;flex-direction:column;gap:4px;padding:8px;background:#26282E;border:1px solid #3A3D46;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.35)}.ops-shell .om[hidden]{display:none}'+
+   '.ops-shell .om a{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;color:#fff;text-decoration:none}.ops-shell .om a:hover{background:#2C2E35}.ops-shell .om a[aria-current="page"]{background:#333640}'+
+   '.ops-shell .ai{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:8px;background:#2C2E35;color:#C9CBD3}.ops-shell a[aria-current="page"] .ai{background:#5B3FD6;color:#fff}.ops-shell .ai svg{width:18px;height:18px}'+
+   '.ops-shell .at{display:flex;flex-direction:column;gap:2px}.ops-shell .at b{font-weight:600;font-size:14px}.ops-shell .at small{font-size:12px;color:#9EA2AE}'+
+   'html.has-shell body{padding-top:52px!important;box-sizing:border-box}html.has-shell .nav{top:52px!important}html.has-shell{scroll-padding-top:68px}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  var ic=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
+  var h=document.createElement('header');h.className='ops-shell';
+  h.innerHTML='<div class="osw"><button type="button" class="ob" aria-haspopup="menu" aria-expanded="false" title="Switch app"><span class="hx"><i>y</i></span><span class="bt"><b>'+me[1]+'</b><span>'+me[2]+'</span></span><svg class="cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button><div class="om" role="menu" hidden>'+
+    A.map(function(a){return '<a role="menuitem" href="'+H[a[0]]+'"'+(a[0]===me[0]?' aria-current="page"':'')+'><span class="ai">'+ic(a[3])+'</span><span class="at"><b>'+a[1]+'</b><small>'+a[2]+'</small></span></a>'}).join('')+'</div></div>';
+  document.body.insertBefore(h,document.body.firstChild);document.documentElement.classList.add('has-shell');
+  var b=h.querySelector('.ob'),m=h.querySelector('.om'),set=function(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o))};
+  b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+  document.addEventListener('pointerdown',function(e){if(!m.hidden&&!h.contains(e.target))set(false)},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)set(false)});
+  m.querySelector('[aria-current]').addEventListener('click',function(e){e.preventDefault();set(false)});
 })();
 </script>
 </body></html>
